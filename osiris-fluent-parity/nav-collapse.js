@@ -24,6 +24,11 @@
     '.app--collapsed .os-navtop{flex-direction:column;align-items:center;gap:8px;padding:10px 0}' +
     '.app--collapsed .nav__area__txt,.app--collapsed .nav__area .chev{display:none}' +
     '.app--collapsed .nav__area{justify-content:center;padding-left:0;padding-right:0}' +
+    /* collapsed = the icon is the only identifier, so make it big (2x the 18px base) on a wider rail */
+    '.app--collapsed{--nav-w-collapsed:64px}' +
+    '.app--collapsed .nav__item{padding:8px 0}' +
+    '.app--collapsed .nav__item .ico{width:36px;height:36px}' +
+    '.app--collapsed .nav__area svg{width:30px;height:30px}' +
     /* tooltips so the icon rail stays navigable */
     '.nav__item{position:relative}' +
     '.app--collapsed .nav__item[title]:hover::after{content:attr(title);position:absolute;left:calc(100% + 6px);top:50%;transform:translateY(-50%);' +

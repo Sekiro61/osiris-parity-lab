@@ -119,7 +119,9 @@
     flu: { 'stage': STAGE_FLU, 'status': ['Active', 'In Progress', 'On Hold', 'Completed', 'Cancelled'], 'priority': ['High', 'Normal', 'Low'], 'rating': [] }
   };
 
-  var STATUS_HDR = { 'stage': 1, 'status': 1, 'lead status': 1, 'case status': 1, 'priority': 1, 'rating': 1, 'state': 1, 'phase': 1, 'pipeline': 1 };
+  // Only true status/stage/priority/rating headers. NOT 'pipeline' / 'state' / 'phase' —
+  // those alias to money columns ("Pipeline" = forecast $), geo columns ("State"), etc.
+  var STATUS_HDR = { 'stage': 1, 'status': 1, 'lead status': 1, 'case status': 1, 'priority': 1, 'rating': 1 };
   function isStatusHeader(h) { h = low(h); if (STATUS_HDR[h]) return true; return /(^| )(status|stage)$/.test(h); }
   function headerKey(h) {
     h = low(h);
@@ -127,7 +129,7 @@
     if (h.indexOf('priorit') >= 0) return 'priority';
     if (h.indexOf('rating') >= 0) return 'rating';
     if (h.indexOf('lead status') >= 0) return 'lead status';
-    if (h.indexOf('status') >= 0 || h.indexOf('state') >= 0 || h.indexOf('phase') >= 0 || h.indexOf('pipeline') >= 0) return 'status';
+    if (h.indexOf('status') >= 0) return 'status';
     return h;
   }
   function kitOf(table) { return table && table.classList.contains('grid') ? 'flu' : 'sos'; }
@@ -138,13 +140,36 @@
     return alias[p] || p;
   }
 
+  function thFor(table, ci) {
+    var ths = table.querySelectorAll('thead th');
+    for (var i = 0; i < ths.length; i++) { if (ths[i].cellIndex === ci) return ths[i]; }
+    return ths[ci] || null;
+  }
+  // A column is money/number if a clear majority of its non-empty cells look numeric/currency.
+  // (Rating "4.8 / 5" does NOT match — it has a slash — so ratings stay status columns.)
+  function colIsNumeric(table, ci) {
+    var n = 0, num = 0;
+    [].forEach.call(table.querySelectorAll('tbody tr'), function (tr) {
+      var c = tr.children[ci]; if (!c) return; var t = norm(c.textContent); if (!t) return; n++;
+      if (/[$€£¥]/.test(t) || /^[\d.,]+%?$/.test(t)) num++;
+    });
+    return n > 0 && (num / n) >= 0.6;
+  }
+  // The status key for a column, or null if it isn't a real status/stage/priority/rating column.
+  function statusKeyAt(table, ci, headerText) {
+    if (!isStatusHeader(headerText)) return null;
+    var key = headerKey(headerText);
+    if (key !== 'rating' && colIsNumeric(table, ci)) return null;   // spare money/number columns named "Status" etc.
+    return key;
+  }
+
   // {opts, key} for a status cell, or null if the cell's column isn't a status column.
   function statusMeta(td) {
     var table = td.closest('.sf-table, .grid'); if (!table) return null;
     var ci = td.cellIndex;
-    var th = table.querySelector('thead th:nth-child(' + (ci + 1) + ')'); if (!th) return null;
-    if (!isStatusHeader(th.textContent)) return null;
-    var kit = kitOf(table), obj = objOf(), key = headerKey(th.textContent);
+    var th = thFor(table, ci); if (!th) return null;
+    var key = statusKeyAt(table, ci, th.textContent); if (!key) return null;
+    var kit = kitOf(table), obj = objOf();
     var set = (kit === 'flu') ? FLU : SOS;
     var canon = (set[obj] && set[obj][key]) || (GEN[kit] && GEN[kit][key]) || [];
     var have = {}, opts = [];
@@ -172,9 +197,9 @@
   function enhanceStatus(table) {
     var ths = table.querySelectorAll('thead th'); if (!ths.length) return;
     [].forEach.call(ths, function (th) {
-      if (!isStatusHeader(th.textContent)) return;
-      if (headerKey(th.textContent) === 'rating') return; // ratings stay plain text (still select-editable)
       var ci = th.cellIndex;
+      var key = statusKeyAt(table, ci, th.textContent);
+      if (!key || key === 'rating') return; // not a status col, or rating stays plain text (still select-editable)
       [].forEach.call(table.querySelectorAll('tbody tr'), function (tr) {
         var c = tr.children[ci]; if (!c || c.__tcChip) return;
         if (c.querySelector('a, svg, .tc-chip, .oa-av, input, select')) return; // keep links/icons/avatars/editors
@@ -257,6 +282,7 @@
       grip.addEventListener('mousedown', function (e) {
         e.preventDefault(); e.stopPropagation();
         var startX = e.clientX, wA = th.offsetWidth, wB = next.offsetWidth, total = wA + wB;
+        if (total < 2 * MINW) return;                       // not enough room for both columns to honour MINW
         grip.classList.add('tc-drag'); document.body.classList.add('tc-resizing');
         function mm(ev) {
           var a = Math.max(MINW, Math.min(total - MINW, wA + (ev.clientX - startX)));
