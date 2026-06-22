@@ -2,8 +2,7 @@
    Guided stage advance — when a deal's Stage (or a lead's pipeline
    status) is changed, ask what NEW INFORMATION advanced it: what
    moved it forward (a call, a demo, a product added…) plus the
-   key fields for that stage. Mirrors D365/Salesforce "Path guidance"
-   + stage gating.
+   key fields for that stage. A guided sales-path / stage-gating pattern.
 
    Self-contained, lock-safe: self-loaded by table-cells.js; exposes
    window.osStageAdvance.open(opts). table-cells calls it when a
