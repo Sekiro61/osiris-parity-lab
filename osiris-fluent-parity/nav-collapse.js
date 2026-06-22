@@ -30,8 +30,9 @@
     '.nav__item{height:40px}' +
     /* collapsed = the icon is the only identifier, so make it big (2x the 18px base) on a wider rail */
     '.app--collapsed{--nav-w-collapsed:64px}' +
-    '.app--collapsed .nav__group{gap:6px}' +
-    '.app--collapsed .nav__item{height:auto;min-height:54px;padding:8px 0;justify-content:center;gap:0}' +
+    /* even, uniform rhythm in the icon rail: identical gap WITHIN and BETWEEN groups + uniform rows */
+    '.app--collapsed .nav__group{margin-top:8px;gap:8px}' +
+    '.app--collapsed .nav__item{height:48px;min-height:0;padding:0;justify-content:center;gap:0}' +
     '.app--collapsed .nav__item .ico{width:36px;height:36px}' +
     '.app--collapsed .nav__area svg{width:30px;height:30px}' +
     /* tooltips so the icon rail stays navigable */
