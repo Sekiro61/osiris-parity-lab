@@ -1,0 +1,395 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Store Settings</title>
+<link rel="stylesheet" href="../tokens.css">
+<link rel="stylesheet" href="../base.css">
+<link rel="stylesheet" href="../components.css">
+<link rel="stylesheet" href="../views.css">
+<script src="../theme.js"></script>
+<link rel="stylesheet" href="../app.css">
+<script src="../app.js" defer></script>
+<style>
+  .cc{display:flex;flex-direction:column;flex:1;min-height:0}
+  .cc__bar{display:flex;align-items:center;gap:10px;padding:0 var(--s-5);height:48px;border-bottom:1px solid var(--stroke);background:var(--bg)}
+  .cc__store{display:flex;align-items:center;gap:8px;height:32px;padding:0 12px;border:1px solid var(--stroke-strong);border-radius:var(--r-sm);font-size:13px;color:var(--text);background:var(--bg)}
+  .cc__store .ico{width:14px;height:14px;color:var(--text-3)}
+  .cc__status{margin-left:auto;display:flex;align-items:center;gap:8px;font-size:13px;color:var(--text-2)}
+  .cc-sub{display:flex;gap:0;border-bottom:1px solid var(--stroke);padding:0 var(--s-5);background:var(--bg);overflow-x:auto}
+  .cc-sub__t{position:relative;display:inline-flex;align-items:center;gap:6px;height:40px;padding:0 14px;font-size:13px;color:var(--text-2);text-decoration:none;white-space:nowrap}
+  .cc-sub__t:hover{color:var(--text);text-decoration:none}
+  .cc-sub__t.is-active{color:var(--text);font-weight:var(--fw-semibold)}
+  .cc-sub__t.is-active::after{content:"";position:absolute;left:12px;right:12px;bottom:-1px;height:2px;background:var(--accent)}
+  .cc-sub__t .ico{width:15px;height:15px}
+</style>
+</head>
+<body data-entity="store-settings">
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+<symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></symbol>
+<symbol id="i-settings" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 13.5a7.8 7.8 0 0 0 0-3l1.7-1.3-1.8-3.1-2 .8a7.6 7.6 0 0 0-2.6-1.5l-.3-2.1H7.6l-.3 2.1a7.6 7.6 0 0 0-2.6 1.5l-2-.8L.9 9.2l1.7 1.3a7.8 7.8 0 0 0 0 3L.9 14.8l1.8 3.1 2-.8a7.6 7.6 0 0 0 2.6 1.5l.3 2.1h3.8l.3-2.1a7.6 7.6 0 0 0 2.6-1.5l2 .8 1.8-3.1-1.7-1.3z"/></symbol>
+<symbol id="i-home" viewBox="0 0 24 24"><path d="M3.5 11.5L12 4l8.5 7.5"/><path d="M5.5 10v9.5h4.5v-6h4v6h4.5V10"/></symbol>
+<symbol id="i-chev-down" viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></symbol>
+<symbol id="i-chev-left" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+<symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M20 20l-4.4-4.4"/></symbol>
+<symbol id="i-save" viewBox="0 0 24 24"><path d="M5 4h11l3 3v13H5V4z"/><path d="M8 4v5h6V4M8 20v-6h8v6"/></symbol>
+<symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+<symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5M12 7.5v.5"/></symbol>
+<symbol id="i-cart" viewBox="0 0 24 24"><path d="M3 4h2.2l2 12h10l2-8H7"/><circle cx="9.5" cy="19" r="1.4"/><circle cx="16.5" cy="19" r="1.4"/></symbol>
+<symbol id="i-truck" viewBox="0 0 24 24"><rect x="2.5" y="6.5" width="11" height="9" rx="1"/><path d="M13.5 9.5H18l3 3v3h-7.5"/><circle cx="7" cy="17" r="1.6"/><circle cx="17" cy="17" r="1.6"/></symbol>
+<symbol id="i-tax" viewBox="0 0 24 24"><path d="M7 17L17 7"/><circle cx="8" cy="8" r="2"/><circle cx="16" cy="16" r="2"/><rect x="3.5" y="3.5" width="17" height="17" rx="3"/></symbol>
+<symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.6 2.4 2.6 14.7 0 17M12 3.5c-2.6 2.4-2.6 14.7 0 17"/></symbol>
+<symbol id="i-dashboard" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7" height="7" rx="1.2"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.2"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.2"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.2"/></symbol>
+<symbol id="i-rocket" viewBox="0 0 24 24"><path d="M12 3c2.8 0 5.5 2.8 5.5 6.6 0 2-.9 4-2.8 5.9l-2.7 1.8-2.7-1.8C7.4 13.6 6.5 11.6 6.5 9.6 6.5 5.8 9.2 3 12 3z"/><circle cx="12" cy="9" r="1.6"/><path d="M9 16l-2.5 3M15 16l2.5 3"/></symbol>
+<symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 9.5h17M8 3v4M16 3v4"/></symbol>
+<symbol id="i-tasks" viewBox="0 0 24 24"><path d="M10 7h10M10 12h10M10 17h10"/><path d="M4 6.5l1.3 1.3L7.5 5.5M4 16.5l1.3 1.3L7.5 15.5"/></symbol>
+<symbol id="i-phone" viewBox="0 0 24 24"><path d="M5.5 4h3.2l1.5 4-2.1 1.5a12.5 12.5 0 0 0 5.9 5.9l1.5-2.1 4 1.5v3.2a1.8 1.8 0 0 1-1.9 1.8A15.5 15.5 0 0 1 3.7 5.9 1.8 1.8 0 0 1 5.5 4z"/></symbol>
+<symbol id="i-leads" viewBox="0 0 24 24"><circle cx="8.5" cy="8.5" r="3"/><path d="M3 19c0-3 2.5-5.2 5.5-5.2S14 16 14 19"/><path d="M15.5 6.5a3 3 0 0 1 0 6M17.5 19c0-2.2-1.1-3.9-2.8-4.8"/></symbol>
+<symbol id="i-opportunities" viewBox="0 0 24 24"><path d="M4 8l3.2 3L12 5l4.8 6L20 8l-1.4 9.5H5.4L4 8z"/><path d="M5.4 17.5h13.2"/></symbol>
+<symbol id="i-forecast" viewBox="0 0 24 24"><path d="M4 17l5-5 3 3 7-7"/><path d="M15.5 8H20v4.5"/></symbol>
+<symbol id="i-contacts" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="11" r="2.3"/><path d="M5.5 16.4c.6-1.6 2-2.5 3.5-2.5s2.9.9 3.5 2.5M15.5 9.5H19M15.5 12.5H19M15.5 15.5h2.5"/></symbol>
+<symbol id="i-accounts" viewBox="0 0 24 24"><path d="M5 20.5V5a1 1 0 0 1 1-1h7a1 1 0 0 1 1 1v15.5M14 20.5V9h4.5a1 1 0 0 1 1 1v10.5M3.5 20.5h17"/><path d="M7.5 8h2.5M7.5 11.5h2.5M7.5 15h2.5M16.5 12.5h1M16.5 16h1"/></symbol>
+<symbol id="i-resources" viewBox="0 0 24 24"><path d="M4 5.2A2 2 0 0 1 6 3.2h6v16.6H6a2 2 0 0 0-2 2V5.2z"/><path d="M20 5.2a2 2 0 0 0-2-2h-6v16.6h6a2 2 0 0 1 2 2V5.2z"/></symbol>
+<symbol id="i-quote" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h4"/></symbol>
+<symbol id="i-order" viewBox="0 0 24 24"><path d="M6.5 7h11l-1 12.5H7.5L6.5 7z"/><path d="M9 7V5.5a3 3 0 0 1 6 0V7"/></symbol>
+<symbol id="i-invoice" viewBox="0 0 24 24"><path d="M6 3h12v18l-2-1.4L14 21l-2-1.4L10 21l-2-1.4L6 21V3z"/><path d="M9 8h6M9 12h6"/></symbol>
+<symbol id="i-product" viewBox="0 0 24 24"><path d="M12 3l8 4-8 4-8-4 8-4z"/><path d="M4 7v10l8 4 8-4V7M12 11v10"/></symbol>
+<symbol id="i-case" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5.5A2.5 2.5 0 0 1 10.5 3h3A2.5 2.5 0 0 1 16 5.5V7"/></symbol>
+<symbol id="i-store" viewBox="0 0 24 24"><path d="M4 9.5V20h16V9.5"/><path d="M3 4h18l1 5.5a3 3 0 0 1-6 0 3 3 0 0 1-6 0 3 3 0 0 1-6 0L3 4z"/><path d="M9.5 20v-5h5v5"/></symbol>
+<symbol id="i-curation" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/><circle cx="19" cy="18" r="2.2"/></symbol>
+<symbol id="i-content" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M4 9h16M8 13h8M8 16h5"/></symbol>
+<symbol id="i-builder" viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="15" rx="2"/><path d="M9 4.5v15M3.5 9.5h17"/></symbol>
+<symbol id="i-pay" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M3 10h18M7 14h4"/></symbol>
+</svg>
+
+<div class="app" id="app">
+  <div class="banner">
+    <span>Welcome to Business Suite! You have 30 days left in your free trial.</span>
+    <button class="btn btn--subtle btn--sm banner__cta">Compare plans</button>
+  </div>
+
+  <nav class="nav">
+    <div class="nav__top"><button class="btn btn--icon" id="hamburger" aria-label="Collapse"><svg class="ico"><use href="#i-menu"/></svg></button><a class="btn btn--icon" href="desktop-settings.html" aria-label="Settings"><svg class="ico"><use href="#i-settings"/></svg></a></div>
+    <div class="nav__group"><div class="nav__group-title">My work</div>
+      <a class="nav__item" href="desktop-home.html"><svg class="ico"><use href="#i-home"/></svg><span>Home</span></a>
+      <a class="nav__item" href="desktop-dashboard.html"><svg class="ico"><use href="#i-dashboard"/></svg><span>Dashboard</span></a>
+      <a class="nav__item" href="desktop-accelerator.html"><svg class="ico"><use href="#i-rocket"/></svg><span>Sales accelerator</span></a>
+    </div>
+    <div class="nav__group"><div class="nav__group-title">Activities</div>
+      <a class="nav__item" href="desktop-calendar.html"><svg class="ico"><use href="#i-calendar"/></svg><span>Calendar</span></a>
+      <a class="nav__item" href="desktop-tasks.html"><svg class="ico"><use href="#i-tasks"/></svg><span>Tasks</span></a>
+      <a class="nav__item" href="desktop-calls.html"><svg class="ico"><use href="#i-phone"/></svg><span>Calls</span></a>
+    </div>
+    <div class="nav__group"><div class="nav__group-title">Pipeline</div>
+      <a class="nav__item" href="desktop-leads.html"><svg class="ico"><use href="#i-leads"/></svg><span>Leads</span></a>
+      <a class="nav__item" href="desktop-grid.html"><svg class="ico"><use href="#i-opportunities"/></svg><span>Opportunities</span></a>
+      <a class="nav__item" href="desktop-forecasts.html"><svg class="ico"><use href="#i-forecast"/></svg><span>Forecasts</span></a>
+    </div>
+    <div class="nav__group"><div class="nav__group-title">Customers</div>
+      <a class="nav__item" href="desktop-contacts.html"><svg class="ico"><use href="#i-contacts"/></svg><span>Contacts</span></a>
+      <a class="nav__item" href="desktop-accounts.html"><svg class="ico"><use href="#i-accounts"/></svg><span>Accounts</span></a>
+    </div>
+    <div class="nav__group"><div class="nav__group-title">Collateral</div>
+      <a class="nav__item" href="desktop-quotes.html"><svg class="ico"><use href="#i-quote"/></svg><span>Quotes</span></a>
+      <a class="nav__item" href="desktop-orders.html"><svg class="ico"><use href="#i-order"/></svg><span>Orders</span></a>
+      <a class="nav__item" href="desktop-invoices.html"><svg class="ico"><use href="#i-invoice"/></svg><span>Invoices</span></a>
+      <a class="nav__item" href="desktop-products.html"><svg class="ico"><use href="#i-product"/></svg><span>Products</span></a>
+    </div>
+    <div class="nav__group"><div class="nav__group-title">Commerce</div>
+      <a class="nav__item nav__item--active" href="desktop-store.html"><svg class="ico"><use href="#i-store"/></svg><span>Store</span></a>
+    </div>
+    <div class="nav__group"><div class="nav__group-title">Service</div>
+      <a class="nav__item" href="desktop-cases.html"><svg class="ico"><use href="#i-case"/></svg><span>Cases</span></a>
+    </div>
+    <div class="nav__group"><div class="nav__group-title">Learn</div>
+      <a class="nav__item" href="desktop-resources.html"><svg class="ico"><use href="#i-resources"/></svg><span>Resources</span></a>
+    </div>
+  </nav>
+
+  <div class="app__content">
+    <div class="cmdbar">
+      <button class="btn btn--icon btn--subtle" aria-label="Back"><svg class="ico"><use href="#i-chev-left"/></svg></button>
+      <span class="cmdbar__sep"></span>
+      <span style="font-weight:var(--fw-semibold);color:var(--text)">Store Settings</span>
+      <span class="cmdbar__spacer"></span>
+      <button class="btn btn--primary"><svg class="ico"><use href="#i-save"/></svg> Save</button>
+      <button class="btn btn--subtle"><svg class="ico"><use href="#i-close"/></svg> Cancel</button>
+    </div>
+
+    <!-- ===== Store console ===== -->
+    <div class="cc">
+      <div class="cc__bar">
+        <div class="cc__store"><svg class="ico"><use href="#i-store"/></svg> Osiris Coffee Equipment Co. <svg class="ico"><use href="#i-chev-down"/></svg></div>
+        <div class="cc__status">Administrator: Nguyen Tam · CA$</div>
+      </div>
+      <nav class="cc-sub">
+        <a class="cc-sub__t" href="desktop-store.html"><svg class="ico"><use href="#i-home"/></svg> Store</a>
+        <a class="cc-sub__t" href="desktop-products.html"><svg class="ico"><use href="#i-product"/></svg> Products</a>
+        <a class="cc-sub__t" href="desktop-curation.html"><svg class="ico"><use href="#i-curation"/></svg> Product Curation</a>
+        <a class="cc-sub__t" href="desktop-content-manager.html"><svg class="ico"><use href="#i-content"/></svg> Content Manager</a>
+        <a class="cc-sub__t" href="desktop-experience-builder.html"><svg class="ico"><use href="#i-builder"/></svg> Experience Builder</a>
+        <a class="cc-sub__t" href="desktop-payment-links.html"><svg class="ico"><use href="#i-pay"/></svg> Payment Links</a>
+        <a class="cc-sub__t is-active" href="desktop-store-settings.html"><svg class="ico"><use href="#i-settings"/></svg> Store Settings</a>
+      </nav>
+
+      <div class="gridwrap">
+        <div class="gridview">
+          <div class="set">
+
+            <!-- LEFT: section navigation -->
+            <nav class="set__nav" id="setNav">
+              <div class="set__navitem is-active" data-target="sec-general"><svg class="ico"><use href="#i-store"/></svg><span>General</span></div>
+              <div class="set__navitem" data-target="sec-checkout"><svg class="ico"><use href="#i-cart"/></svg><span>Checkout</span></div>
+              <div class="set__navitem" data-target="sec-shipping"><svg class="ico"><use href="#i-truck"/></svg><span>Shipping</span></div>
+              <div class="set__navitem" data-target="sec-taxes"><svg class="ico"><use href="#i-tax"/></svg><span>Taxes</span></div>
+              <div class="set__navitem" data-target="sec-domains"><svg class="ico"><use href="#i-globe"/></svg><span>Domains</span></div>
+            </nav>
+
+            <!-- RIGHT: panes -->
+            <div class="set__pane">
+
+              <!-- GENERAL -->
+              <section class="set__section" id="sec-general">
+                <h3>General</h3>
+                <p class="set__hint">Store identity and basic localization.</p>
+
+                <div class="set__row">
+                  <div>Store name</div>
+                  <div class="field" style="width:280px;flex:none">
+                    <div class="field__control"><input type="text" value="Osiris Coffee Equipment Co." aria-label="Store name"></div>
+                  </div>
+                </div>
+                <div class="set__row">
+                  <div>Storefront URL</div>
+                  <div style="color:var(--text-2)">store.osiris.one</div>
+                </div>
+                <div class="set__row">
+                  <div>Store administrator</div>
+                  <div style="color:var(--text-2)">Nguyen Tam</div>
+                </div>
+                <div class="set__row">
+                  <div>Support email</div>
+                  <div class="field" style="width:280px;flex:none">
+                    <div class="field__control"><input type="email" value="support@osiris.one" aria-label="Support email"></div>
+                  </div>
+                </div>
+                <div class="set__row">
+                  <div>Default currency</div>
+                  <div class="field" style="width:240px;flex:none">
+                    <div class="field__control">
+                      <select aria-label="Default currency">
+                        <option selected>CAD — Canadian Dollar (CA$)</option>
+                        <option>USD — US Dollar</option>
+                        <option>EUR — Euro</option>
+                      </select>
+                      <svg class="ico ico--sm"><use href="#i-chev-down"/></svg>
+                    </div>
+                  </div>
+                </div>
+                <div class="set__row">
+                  <div>Time zone</div>
+                  <div class="field" style="width:280px;flex:none">
+                    <div class="field__control">
+                      <select aria-label="Time zone">
+                        <option selected>(GMT−07:00) America/Edmonton</option>
+                        <option>(GMT−05:00) America/Toronto</option>
+                        <option>(GMT−08:00) America/Vancouver</option>
+                      </select>
+                      <svg class="ico ico--sm"><use href="#i-chev-down"/></svg>
+                    </div>
+                  </div>
+                </div>
+              </section>
+
+              <!-- CHECKOUT -->
+              <section class="set__section" id="sec-checkout" hidden>
+                <h3>Checkout</h3>
+                <p class="set__hint">How shoppers complete their purchase.</p>
+
+                <div class="set__row">
+                  <div>
+                    <div>Guest checkout</div>
+                    <span class="set__hint">Allow purchases without an account.</span>
+                  </div>
+                  <span class="toggle is-on" role="switch" aria-checked="true" tabindex="0"><span class="toggle__dot"></span></span>
+                </div>
+                <div class="set__row">
+                  <div>
+                    <div>Require company name</div>
+                    <span class="set__hint">B2B orders must include a business name.</span>
+                  </div>
+                  <span class="toggle is-on" role="switch" aria-checked="true" tabindex="0"><span class="toggle__dot"></span></span>
+                </div>
+                <div class="set__row">
+                  <div>
+                    <div>Net 30 terms</div>
+                    <span class="set__hint">Offer invoiced payment to approved accounts.</span>
+                  </div>
+                  <span class="toggle is-on" role="switch" aria-checked="true" tabindex="0"><span class="toggle__dot"></span></span>
+                </div>
+                <div class="set__row">
+                  <div>Accepted payment methods</div>
+                  <div style="color:var(--text-2)">Card · PayPal · Bank transfer</div>
+                </div>
+                <div class="set__row">
+                  <div>Order minimum</div>
+                  <div class="field" style="width:160px;flex:none">
+                    <div class="field__control"><input type="text" value="CA$50.00" aria-label="Order minimum"></div>
+                  </div>
+                </div>
+              </section>
+
+              <!-- SHIPPING -->
+              <section class="set__section" id="sec-shipping" hidden>
+                <h3>Shipping</h3>
+                <p class="set__hint">Rates and zones for delivering equipment.</p>
+
+                <div class="set__row">
+                  <div>
+                    <div>Free shipping threshold</div>
+                    <span class="set__hint">Orders above this ship free within Canada.</span>
+                  </div>
+                  <div class="field" style="width:160px;flex:none">
+                    <div class="field__control"><input type="text" value="CA$750.00" aria-label="Free shipping threshold"></div>
+                  </div>
+                </div>
+                <div class="set__row">
+                  <div>Default carrier</div>
+                  <div class="field" style="width:220px;flex:none">
+                    <div class="field__control">
+                      <select aria-label="Default carrier">
+                        <option selected>Canada Post — Expedited</option>
+                        <option>Purolator — Ground</option>
+                        <option>FedEx — Economy</option>
+                      </select>
+                      <svg class="ico ico--sm"><use href="#i-chev-down"/></svg>
+                    </div>
+                  </div>
+                </div>
+                <div class="set__row">
+                  <div>Shipping zones</div>
+                  <div style="color:var(--text-2)">Canada (CA$14.95) · United States (CA$29.95) · Rest of world (calculated)</div>
+                </div>
+                <div class="set__row">
+                  <div>
+                    <div>Local pickup</div>
+                    <span class="set__hint">Allow pickup at the Edmonton warehouse.</span>
+                  </div>
+                  <span class="toggle is-on" role="switch" aria-checked="true" tabindex="0"><span class="toggle__dot"></span></span>
+                </div>
+              </section>
+
+              <!-- TAXES -->
+              <section class="set__section" id="sec-taxes" hidden>
+                <h3>Taxes</h3>
+                <p class="set__hint">How tax is calculated and displayed.</p>
+
+                <div class="set__row">
+                  <div>Tax calculation</div>
+                  <div class="field" style="width:260px;flex:none">
+                    <div class="field__control">
+                      <select aria-label="Tax calculation">
+                        <option selected>Net (prices exclude tax)</option>
+                        <option>Gross (prices include tax)</option>
+                      </select>
+                      <svg class="ico ico--sm"><use href="#i-chev-down"/></svg>
+                    </div>
+                  </div>
+                </div>
+                <div class="set__row">
+                  <div>GST / HST registration</div>
+                  <div class="field" style="width:240px;flex:none">
+                    <div class="field__control"><input type="text" value="GST 8472 91035 RT0001" aria-label="GST registration"></div>
+                  </div>
+                </div>
+                <div class="set__row">
+                  <div>Default tax rate (AB)</div>
+                  <div style="color:var(--text-2)">5% GST</div>
+                </div>
+                <div class="set__row">
+                  <div>
+                    <div>Charge tax on shipping</div>
+                    <span class="set__hint">Apply tax to shipping charges.</span>
+                  </div>
+                  <span class="toggle is-on" role="switch" aria-checked="true" tabindex="0"><span class="toggle__dot"></span></span>
+                </div>
+              </section>
+
+              <!-- DOMAINS -->
+              <section class="set__section" id="sec-domains" hidden>
+                <h3>Domains</h3>
+                <p class="set__hint">Connect and manage storefront domains.</p>
+
+                <div class="set__row">
+                  <div>Primary domain</div>
+                  <div style="color:var(--text-2)">store.osiris.one</div>
+                </div>
+                <div class="set__row">
+                  <div>
+                    <div>SSL certificate</div>
+                    <span class="set__hint">Auto-renewed via Let's Encrypt.</span>
+                  </div>
+                  <div style="color:var(--success)">Active</div>
+                </div>
+                <div class="set__row">
+                  <div>
+                    <div>Redirect www</div>
+                    <span class="set__hint">Send www.store.osiris.one to the primary domain.</span>
+                  </div>
+                  <span class="toggle is-on" role="switch" aria-checked="true" tabindex="0"><span class="toggle__dot"></span></span>
+                </div>
+                <div class="set__row">
+                  <div>Connected domains</div>
+                  <div style="color:var(--text-2)">store.osiris.one · shop.osiriscoffee.ca</div>
+                </div>
+                <div class="set__row">
+                  <div></div>
+                  <button class="btn btn--outline"><svg class="ico"><use href="#i-plus"/></svg> Connect domain</button>
+                </div>
+              </section>
+
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  /* shell: hamburger collapse */
+  document.getElementById('hamburger').addEventListener('click', () =>
+    document.getElementById('app').classList.toggle('app--collapsed'));
+
+  (function () {
+    /* toggles */
+    document.querySelectorAll('.toggle').forEach(function (t) {
+      function flip() {
+        var on = t.classList.toggle('is-on');
+        t.setAttribute('aria-checked', on ? 'true' : 'false');
+      }
+      t.addEventListener('click', flip);
+      t.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); flip(); }
+      });
+    });
+
+    /* left nav: switch visible section */
+    var nav = document.getElementById('setNav');
+    var items = Array.prototype.slice.call(nav.querySelectorAll('.set__navitem'));
+    items.forEach(function (it) {
+      it.addEventListener('click', function () {
+        items.forEach(function (x) { x.classList.remove('is-active'); });
+        it.classList.add('is-active');
+        var target = it.getAttribute('data-target');
+        document.querySelectorAll('.set__pane > .set__section').forEach(function (sec) {
+          sec.hidden = (sec.id !== target);
+        });
+      });
+    });
+  })();
+</script>
+</body>
+</html>

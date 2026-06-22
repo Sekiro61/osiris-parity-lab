@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reports | SalesOS</title>
+<link rel="stylesheet" href="../slds.css">
+<script src="../sf.js" defer></script>
+</head>
+<body data-app="analytics" data-tab="Reports">
+<div id="sf-main" class="sf-main">
+
+  <div class="sf-pagehead">
+    <span class="sf-objicon sf-objicon--lg sf-objicon--report"><svg class="i" viewBox="0 0 24 24"><rect x="4.5" y="3.5" width="15" height="17" rx="2"/><path d="M8.5 16v-3M12 16v-6M15.5 16v-4"/></svg></span>
+    <div><div class="sf-pagehead__eyebrow">Reports</div><div class="sf-pagehead__title">All Reports</div></div>
+    <div class="sf-pagehead__actions">
+      <button class="sf-btn">New Folder</button>
+      <button class="sf-btn sf-btn--brand">New Report</button>
+    </div>
+  </div>
+
+  <div style="display:grid;grid-template-columns:240px minmax(0,1fr);gap:12px;align-items:start">
+
+    <!-- folders sidebar -->
+    <aside class="sf-card">
+      <div class="sf-card__head"><span class="sf-card__title">Folders</span></div>
+      <div style="padding:6px 0">
+        <a class="sf-menu__item" href="#" style="font-weight:700;color:var(--sf-brand)"><span class="sf-objicon sf-objicon--report" style="width:1.25rem;height:1.25rem"><svg class="i" viewBox="0 0 24 24"><rect x="4.5" y="3.5" width="15" height="17" rx="2"/><path d="M8.5 16v-3M12 16v-6M15.5 16v-4"/></svg></span>All Reports</a>
+        <a class="sf-menu__item" href="#">Recently Viewed</a>
+        <a class="sf-menu__item" href="#">Created by Me</a>
+        <a class="sf-menu__item" href="#">Private Reports</a>
+        <div class="sf-menu__head">Folders</div>
+        <a class="sf-menu__item" href="#">Sales</a>
+        <a class="sf-menu__item" href="#">Finance</a>
+        <a class="sf-menu__item" href="#">Inventory</a>
+        <a class="sf-menu__item" href="#">Marketing</a>
+        <a class="sf-menu__item" href="#">Service</a>
+      </div>
+    </aside>
+
+    <!-- reports list -->
+    <div class="sf-card">
+      <div class="sf-listhead" style="border:0;border-bottom:1px solid var(--sf-border);border-radius:0">
+        <div class="sf-listhead__view">All Reports <svg class="i" viewBox="0 0 24 24" style="width:14px;height:14px"><path d="M5 9l7 7 7-7"/></svg></div>
+        <div class="sf-listtools">
+          <span class="sf-search-list"><svg class="i" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M20 20l-4.4-4.4"/></svg><input data-list-search placeholder="Search reports..."></span>
+          <button class="sf-btn sf-btn--icon">⚙</button>
+          <button class="sf-btn sf-btn--icon">⟳</button>
+        </div>
+      </div>
+      <div style="display:flex;align-items:center;gap:8px;padding:7px 14px;border-bottom:1px solid var(--sf-border)">
+        <span class="sf-listhead__meta">12 items • Sorted by Last Run • Updated a few seconds ago</span>
+      </div>
+      <div style="overflow:auto">
+        <table class="sf-table">
+          <thead><tr>
+            <th class="sf-check"><span class="sf-cbx"></span></th>
+            <th>Report Name <svg class="i caret" viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></svg></th>
+            <th>Folder <svg class="i caret" viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></svg></th>
+            <th>Created By <svg class="i caret" viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></svg></th>
+            <th>Last Run <svg class="i caret" viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></svg></th>
+            <th class="sf-check"></th>
+          </tr></thead>
+          <tbody>
+            <tr><td class="sf-check"><span class="sf-cbx"></span></td><td><a href="#">Pipeline by Stage</a></td><td>Sales</td><td>Nguyen Tam</td><td>21/06/2026 9:42 AM</td><td class="sf-rowmenu">▾</td></tr>
+            <tr><td class="sf-check"><span class="sf-cbx"></span></td><td><a href="#">Win / Loss Analysis</a></td><td>Sales</td><td>Nguyen Tam</td><td>20/06/2026 4:15 PM</td><td class="sf-rowmenu">▾</td></tr>
+            <tr><td class="sf-check"><span class="sf-cbx"></span></td><td><a href="#">Rep Leaderboard</a></td><td>Sales</td><td>Nguyen Tam</td><td>20/06/2026 8:00 AM</td><td class="sf-rowmenu">▾</td></tr>
+            <tr><td class="sf-check"><span class="sf-cbx"></span></td><td><a href="#">Accounts Receivable Aging</a></td><td>Finance</td><td>Nguyen Tam</td><td>19/06/2026 6:30 PM</td><td class="sf-rowmenu">▾</td></tr>
+            <tr><td class="sf-check"><span class="sf-cbx"></span></td><td><a href="#">Profit &amp; Loss</a></td><td>Finance</td><td>Nguyen Tam</td><td>19/06/2026 6:00 PM</td><td class="sf-rowmenu">▾</td></tr>
+            <tr><td class="sf-check"><span class="sf-cbx"></span></td><td><a href="#">Expense Summary</a></td><td>Finance</td><td>Nguyen Tam</td><td>18/06/2026 5:10 PM</td><td class="sf-rowmenu">▾</td></tr>
+            <tr><td class="sf-check"><span class="sf-cbx"></span></td><td><a href="#">Stock on Hand</a></td><td>Inventory</td><td>Nguyen Tam</td><td>18/06/2026 7:00 AM</td><td class="sf-rowmenu">▾</td></tr>
+            <tr><td class="sf-check"><span class="sf-cbx"></span></td><td><a href="#">Inventory Turnover</a></td><td>Inventory</td><td>Nguyen Tam</td><td>17/06/2026 7:00 AM</td><td class="sf-rowmenu">▾</td></tr>
+            <tr><td class="sf-check"><span class="sf-cbx"></span></td><td><a href="#">Reorder Forecast</a></td><td>Inventory</td><td>Nguyen Tam</td><td>17/06/2026 6:45 AM</td><td class="sf-rowmenu">▾</td></tr>
+            <tr><td class="sf-check"><span class="sf-cbx"></span></td><td><a href="#">Campaign Performance</a></td><td>Marketing</td><td>Nguyen Tam</td><td>21/06/2026 8:30 AM</td><td class="sf-rowmenu">▾</td></tr>
+            <tr><td class="sf-check"><span class="sf-cbx"></span></td><td><a href="#">Lead Source Attribution</a></td><td>Marketing</td><td>Nguyen Tam</td><td>20/06/2026 11:20 AM</td><td class="sf-rowmenu">▾</td></tr>
+            <tr><td class="sf-check"><span class="sf-cbx"></span></td><td><a href="#">Email Engagement</a></td><td>Marketing</td><td>Nguyen Tam</td><td>20/06/2026 9:05 AM</td><td class="sf-rowmenu">▾</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+  </div>
+
+</div>
+</body>
+</html>

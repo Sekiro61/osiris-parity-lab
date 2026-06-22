@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Financial Reports | SalesOS</title>
+<link rel="stylesheet" href="../slds.css">
+<script src="../sf.js" defer></script>
+</head>
+<body data-app="finance" data-tab="Financial Reports">
+<div id="sf-main" class="sf-main">
+
+  <div class="sf-pagehead">
+    <span class="sf-objicon sf-objicon--lg sf-objicon--report"><svg class="i" viewBox="0 0 24 24"><rect x="4.5" y="3.5" width="15" height="17" rx="2"/><path d="M8.5 16v-3M12 16v-6M15.5 16v-4"/></svg></span>
+    <div><div class="sf-pagehead__eyebrow">Financial Reports</div><div class="sf-pagehead__title">Profit, AR &amp; Revenue</div></div>
+    <div class="sf-pagehead__actions">
+      <button class="sf-btn">Refresh</button>
+      <button class="sf-btn">Export</button>
+      <button class="sf-btn sf-btn--brand">Subscribe</button>
+    </div>
+  </div>
+
+  <div class="sf-dashbar">
+    <span style="color:var(--sf-text-weakest);font-size:12px">As of Today at 10:01 · Viewing as Nguyen Tam · CA$</span>
+    <span class="sf-dashbar__spacer"></span>
+    <span style="display:inline-flex;gap:6px">
+      <button class="sf-btn">This month</button>
+      <button class="sf-btn sf-btn--brand">This quarter</button>
+      <button class="sf-btn">Year to date</button>
+      <button class="sf-btn">Last 12 months</button>
+    </span>
+  </div>
+
+  <!-- KPI strip -->
+  <div class="sf-dash" style="--sf-dash-cols:3;margin-bottom:12px">
+    <section class="sf-board" data-id="k1" style="--sf-board-h:120px">
+      <div class="sf-board__body" style="align-items:flex-start;justify-content:center"><div class="sf-metric__sub">Total Revenue</div><div class="sf-metric" style="font-size:30px">CA$486,200</div></div>
+    </section>
+    <section class="sf-board" data-id="k2" style="--sf-board-h:120px">
+      <div class="sf-board__body" style="align-items:flex-start;justify-content:center"><div class="sf-metric__sub">Net Profit</div><div class="sf-metric" style="font-size:30px">CA$118,450</div></div>
+    </section>
+    <section class="sf-board" data-id="k3" style="--sf-board-h:120px">
+      <div class="sf-board__body" style="align-items:flex-start;justify-content:center"><div class="sf-metric__sub">Total AR · Overdue</div><div class="sf-metric" style="font-size:30px">CA$142.9k</div><div class="sf-metric__sub" style="color:#d83b01">CA$38,650 overdue</div></div>
+    </section>
+  </div>
+
+  <div class="sf-dash" style="--sf-dash-cols:3">
+
+    <!-- P&L summary (wide) -->
+    <section class="sf-board sf-board--w2" data-id="b1">
+      <div class="sf-board__head"><span class="sf-board__grip"></span><span class="sf-board__title">Profit &amp; Loss Summary — this quarter</span><button class="sf-board__menu">⋯</button></div>
+      <div class="sf-board__body" style="align-items:stretch;justify-content:flex-start;padding:0">
+        <table class="sf-table">
+          <thead><tr><th>Line Item</th><th class="num">This Quarter</th><th class="num">Prior Quarter</th><th class="num">% of Revenue</th></tr></thead>
+          <tbody>
+            <tr><td>Revenue</td><td class="num">CA$486,200</td><td class="num">CA$451,800</td><td class="num">100.0%</td></tr>
+            <tr><td>Cost of goods sold</td><td class="num">CA$194,480</td><td class="num">CA$185,240</td><td class="num">40.0%</td></tr>
+            <tr style="font-weight:700"><td>Gross profit</td><td class="num">CA$291,720</td><td class="num">CA$266,560</td><td class="num">60.0%</td></tr>
+            <tr><td>Operating expenses</td><td class="num">CA$173,270</td><td class="num">CA$161,940</td><td class="num">35.6%</td></tr>
+            <tr style="font-weight:700"><td>Net profit</td><td class="num">CA$118,450</td><td class="num">CA$104,620</td><td class="num">24.4%</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="sf-board__foot">Net margin 24.4% · +13.2% vs prior quarter</div>
+    </section>
+
+    <!-- Net margin gauge -->
+    <section class="sf-board" data-id="b2">
+      <div class="sf-board__head"><span class="sf-board__grip"></span><span class="sf-board__title">Net Margin</span><button class="sf-board__menu">⋯</button></div>
+      <div class="sf-board__body"><div class="sf-gauge"></div><div class="sf-metric" style="font-size:28px;margin-top:8px">24.4%</div><div class="sf-metric__sub">Target 22%</div></div>
+      <div class="sf-board__foot">Gross 60.0% · Net 24.4%</div>
+    </section>
+
+    <!-- Revenue vs expenses bars (wide) -->
+    <section class="sf-board sf-board--w2" data-id="b3">
+      <div class="sf-board__head"><span class="sf-board__grip"></span><span class="sf-board__title">Revenue vs. Expenses (3 mo)</span><button class="sf-board__menu">⋯</button></div>
+      <div class="sf-board__body" style="align-items:stretch;justify-content:flex-start">
+        <div class="sf-bars" style="height:160px">
+          <span class="sf-bar" style="height:88%;background:#0078d4"></span><span class="sf-bar" style="height:70%;background:#9aa0a6"></span>
+          <span class="sf-bar" style="height:96%;background:#0078d4"></span><span class="sf-bar" style="height:73%;background:#9aa0a6"></span>
+          <span class="sf-bar" style="height:100%;background:#0078d4"></span><span class="sf-bar" style="height:75%;background:#9aa0a6"></span>
+        </div>
+        <div class="sf-legend" style="justify-content:flex-start"><span><i style="background:#0078d4"></i>Revenue</span><span><i style="background:#9aa0a6"></i>Expenses</span></div>
+        <div class="sf-legend" style="justify-content:space-around;margin-top:2px"><span>Apr</span><span>May</span><span>Jun</span></div>
+      </div>
+      <div class="sf-board__foot">Apr CA$148k · May CA$162k · Jun CA$176k</div>
+    </section>
+
+    <!-- AR aging donut -->
+    <section class="sf-board" data-id="b4">
+      <div class="sf-board__head"><span class="sf-board__grip"></span><span class="sf-board__title">AR by Age Bucket</span><button class="sf-board__menu">⋯</button></div>
+      <div class="sf-board__body"><div class="sf-donut"></div><div class="sf-legend"><span><i style="background:#0078d4"></i>Current</span><span><i style="background:#5c2e91"></i>1-30</span><span><i style="background:#d83b01"></i>31-60</span><span><i style="background:#008272"></i>60+</span></div></div>
+      <div class="sf-board__foot">Total due CA$142,900</div>
+    </section>
+
+    <!-- AR aging table (full width) -->
+    <section class="sf-board sf-board--w3" data-id="b5">
+      <div class="sf-board__head"><span class="sf-board__grip"></span><span class="sf-board__title">Accounts Receivable Aging</span><button class="sf-board__menu">⋯</button></div>
+      <div class="sf-board__body" style="align-items:stretch;justify-content:flex-start;padding:0">
+        <table class="sf-table">
+          <thead><tr>
+            <th>Account</th><th class="num">Current</th><th class="num">1–30 days</th><th class="num">31–60 days</th><th class="num">61–90 days</th><th class="num">90+ days</th><th class="num">Total Due</th>
+          </tr></thead>
+          <tbody>
+            <tr><td><a href="accounts.html">Northwind Traders</a></td><td class="num">CA$22,400</td><td class="num">CA$6,800</td><td class="num">CA$0</td><td class="num">CA$0</td><td class="num">CA$0</td><td class="num">CA$29,200</td></tr>
+            <tr><td><a href="accounts.html">Fabrikam Industries</a></td><td class="num">CA$14,100</td><td class="num">CA$9,250</td><td class="num">CA$5,500</td><td class="num">CA$0</td><td class="num">CA$0</td><td class="num">CA$28,850</td></tr>
+            <tr><td><a href="accounts.html">Contoso Retail Group</a></td><td class="num">CA$18,600</td><td class="num">CA$0</td><td class="num">CA$4,200</td><td class="num">CA$3,100</td><td class="num">CA$0</td><td class="num">CA$25,900</td></tr>
+            <tr><td><a href="accounts.html">Adventure Works</a></td><td class="num">CA$9,300</td><td class="num">CA$2,400</td><td class="num">CA$0</td><td class="num">CA$2,800</td><td class="num">CA$7,200</td><td class="num">CA$21,700</td></tr>
+            <tr><td><a href="accounts.html">Tailspin Toys</a></td><td class="num">CA$5,100</td><td class="num">CA$0</td><td class="num">CA$1,900</td><td class="num">CA$0</td><td class="num">CA$11,400</td><td class="num">CA$18,400</td></tr>
+            <tr><td><a href="accounts.html">Wide World Importers</a></td><td class="num">CA$4,200</td><td class="num">CA$3,100</td><td class="num">CA$0</td><td class="num">CA$0</td><td class="num">CA$3,550</td><td class="num">CA$10,850</td></tr>
+            <tr style="font-weight:700"><td>Total</td><td class="num">CA$73,700</td><td class="num">CA$21,550</td><td class="num">CA$11,600</td><td class="num">CA$5,900</td><td class="num">CA$22,150</td><td class="num">CA$142,900</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="sf-board__foot">6 accounts · CA$38,650 overdue (31+ days)</div>
+    </section>
+
+  </div>
+</div>
+</body>
+</html>

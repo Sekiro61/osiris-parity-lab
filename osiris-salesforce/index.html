@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SalesOS — Osiris CRM skeleton</title>
+<link rel="stylesheet" href="slds.css">
+<style>
+  body{padding:0;background:var(--sf-bg)}
+  .top{display:flex;align-items:center;gap:14px;padding:20px 32px;background:var(--sf-card);border-bottom:1px solid var(--sf-border)}
+  .top .sym{width:34px;height:16px;flex:none}
+  .top .sym svg{width:100%;height:100%;display:block}
+  .top h1{font-size:18px;font-weight:600;margin:0;letter-spacing:-.01em}
+  .top .pill{display:inline-flex;align-items:center;height:22px;padding:0 10px;border-radius:999px;background:var(--sf-selected);color:var(--sf-brand);font-size:12px;font-weight:600;margin-left:2px}
+  .top .right{margin-left:auto;font-size:13px;color:var(--sf-text-weakest)}
+  .wrap{max-width:1040px;margin:0 auto;padding:6px 32px 80px}
+  .lead{color:var(--sf-text-weak);margin:22px 0 4px;font-size:14px;max-width:680px}
+  h2{font-size:12px;text-transform:uppercase;letter-spacing:.6px;color:var(--sf-text-weakest);margin:26px 0 10px;font-weight:600}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(232px,1fr));gap:10px}
+  .tile{display:flex;align-items:center;gap:12px;padding:13px 15px;border:1px solid var(--sf-border);border-radius:var(--sf-radius-lg);background:var(--sf-card);box-shadow:var(--sf-shadow);text-decoration:none;color:var(--sf-text);transition:box-shadow .12s,border-color .12s}
+  .tile:hover{text-decoration:none;border-color:var(--sf-brand);box-shadow:var(--sf-shadow-pop)}
+  .tile b{font-size:13px;font-weight:600;display:block}
+  .tile small{display:block;color:var(--sf-text-weakest);font-size:12px;margin-top:1px}
+  .tile .sf-objicon{width:34px;height:34px}
+  .tile .sf-objicon .i{width:20px;height:20px}
+</style>
+</head>
+<body>
+  <div class="top">
+    <span class="sym"><svg  viewBox="0 0 102 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path fill-rule="evenodd" clip-rule="evenodd" d="M65.5385 33.0769C62.3077 33.8461 58.4182 34.0121 58.4182 34.0121C64.1281 30.4405 67.6923 12 48.5048 10.417C41.878 9.87029 31.7088 11.9064 26.4189 14.1523C28.7202 9.65426 33.3751 4.0056 35.5382 1.85777C40.7866 0.447716 45.2491 0 48.5048 0C57.9461 0 66.2007 4.23851 70.9231 12.6154C74.1785 18.3901 72.0534 28.2038 71.3846 30.9231C71.3846 30.9231 68.7692 32.3077 65.5385 33.0769ZM30.4368 3.53846C25.1735 9.71068 17.9598 16.0637 14.634 23.8462C23.1312 36.6478 31.9705 44.8559 41.1996 47.6923C22.8856 45.9294 5.66479 31 0 23.8462C9.64323 13.9017 21.9827 7.00457 30.4368 3.53846Z" fill="#EC5F0F"></path>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M35.6925 14.9231C38.9233 14.1539 42.8128 13.9879 42.8128 13.9879C37.1029 17.5595 33.5387 36 52.7262 37.583C59.3529 38.1297 69.5221 36.0936 74.8121 33.8477C72.5108 38.3457 67.8558 43.9944 65.6928 46.1422C60.4444 47.5523 55.9819 48 52.7262 48C43.2849 48 35.0302 43.7615 30.3079 35.3846C27.0525 29.6099 29.1776 19.7962 29.8463 17.0769C29.8463 17.0769 32.4617 15.6923 35.6925 14.9231ZM70.7941 44.4615C76.0574 38.2893 83.2712 31.9363 86.5969 24.1538C78.0997 11.3522 69.2605 3.14405 60.0314 0.307693C78.3454 2.07056 95.5662 17 101.231 24.1538C91.5877 34.0983 79.2483 40.9954 70.7941 44.4615Z" fill="#EC5F0F"></path>
+<circle cx="50.6753" cy="24.0481" r="8.30987" fill="#1F1E1E"></circle>
+</svg></span>
+    <h1>SalesOS</h1><span class="pill">Osiris CRM</span>
+    <span class="right">SalesOS-structured skeleton · sibling theme to Fluent</span>
+  </div>
+  <div class="wrap">
+    <p class="lead">The SalesOS information architecture, built out as <b>SalesOS</b> — the Osiris CRM skeleton and sibling to the Fluent theme. Every screen, list view, record page and dropdown is wired. Open any screen; switch apps from the App Launcher (waffle, top-left) or the left rail.</p>
+
+  <h2>Sales</h2>
+  <div class="grid">
+    <a class="tile" href="screens/home.html"><span class="sf-objicon sf-objicon--home"><svg class="i" viewBox="0 0 24 24"><path d="M3.5 11.5L12 4l8.5 7.5"/><path d="M5.5 10v9.5h4.5v-6h4v6h4.5V10"/></svg></span><span><b>Home</b><small>Report cards + recent records</small></span></a>
+    <a class="tile" href="screens/dashboard.html"><span class="sf-objicon sf-objicon--dashboard"><svg class="i" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7" height="7" rx="1.2"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.2"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.2"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.2"/></svg></span><span><b>Dashboard</b><small>Equal, adjustable boards</small></span></a>
+    <a class="tile" href="screens/leads.html"><span class="sf-objicon sf-objicon--lead"><svg class="i" viewBox="0 0 24 24"><circle cx="10.5" cy="8" r="3.3"/><path d="M4.5 19.5c0-3.4 2.7-5.6 6-5.6 1.05 0 2.05.23 2.95.66"/><path d="M18 14.3v5.4M15.3 17h5.4"/></svg></span><span><b>Leads</b><small>List view</small></span></a>
+    <a class="tile" href="screens/contacts.html"><span class="sf-objicon sf-objicon--contact"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="11" r="2.3"/><path d="M5.5 16.4c.6-1.6 2-2.5 3.5-2.5s2.9.9 3.5 2.5M15.5 9.5H19M15.5 12.5H19"/></svg></span><span><b>Contacts</b><small>List view</small></span></a>
+    <a class="tile" href="screens/accounts.html"><span class="sf-objicon sf-objicon--account"><svg class="i" viewBox="0 0 24 24"><path d="M5 20.5V5a1 1 0 0 1 1-1h7a1 1 0 0 1 1 1v15.5M14 20.5V9h4.5a1 1 0 0 1 1 1v10.5M3.5 20.5h17"/><path d="M7.5 8h2.5M7.5 11.5h2.5M7.5 15h2.5"/></svg></span><span><b>Accounts</b><small>List view</small></span></a>
+    <a class="tile" href="screens/opportunities.html"><span class="sf-objicon sf-objicon--opportunity"><svg class="i" viewBox="0 0 24 24"><circle cx="5" cy="7" r="1.2"/><circle cx="12" cy="5" r="1.2"/><circle cx="19" cy="7" r="1.2"/><path d="M4.2 16l-1-7.5 4 3.2L12 6l4.8 5.7 4-3.2-1 7.5z"/><path d="M6 19h12"/></svg></span><span><b>Opportunities</b><small>Pipeline list</small></span></a>
+    <a class="tile" href="screens/pricebooks.html"><span class="sf-objicon sf-objicon--pricebook"><svg class="i" viewBox="0 0 24 24"><path d="M4 11.5l7.5-7.5H20v8.5L12.5 20 4 11.5z"/><circle cx="16" cy="8" r="1.3"/></svg></span><span><b>Price Books</b><small>List view</small></span></a>
+    <a class="tile" href="screens/products.html"><span class="sf-objicon sf-objicon--product"><svg class="i" viewBox="0 0 24 24"><path d="M12 3l8 4-8 4-8-4 8-4z"/><path d="M4 7v10l8 4 8-4V7M12 11v10"/></svg></span><span><b>Products</b><small>List view</small></span></a>
+    <a class="tile" href="screens/calendar.html"><span class="sf-objicon sf-objicon--calendar"><svg class="i" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 9.5h17M8 3v4M16 3v4"/></svg></span><span><b>Calendar</b><small>Month grid</small></span></a>
+    <a class="tile" href="screens/invoices.html"><span class="sf-objicon sf-objicon--invoice"><svg class="i" viewBox="0 0 24 24"><path d="M6 3h12v18l-2-1.4L14 21l-2-1.4L10 21l-2-1.4L6 21V3z"/><path d="M9 8h6M9 12h6"/></svg></span><span><b>Invoices</b><small>List view</small></span></a>
+  </div>
+
+  <h2>Service</h2>
+  <div class="grid">
+    <a class="tile" href="screens/cases.html"><span class="sf-objicon sf-objicon--case"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="11.5" rx="2"/><path d="M8 8V6.2A2.2 2.2 0 0 1 10.2 4h3.6A2.2 2.2 0 0 1 16 6.2V8"/><path d="M12 12v3"/></svg></span><span><b>Cases</b><small>List view</small></span></a>
+    <a class="tile" href="screens/quicktext.html"><span class="sf-objicon sf-objicon--quicktext"><svg class="i" viewBox="0 0 24 24"><path d="M4.5 5h15v10H10l-4 3.4V15H4.5z"/><path d="M8 9h8M8 12h5"/></svg></span><span><b>Quick Text</b><small>List view</small></span></a>
+    <a class="tile" href="screens/knowledge.html"><span class="sf-objicon sf-objicon--knowledge"><svg class="i" viewBox="0 0 24 24"><path d="M5 4.5h9a2 2 0 0 1 2 2V20H7a2 2 0 0 1-2-2V4.5z"/><path d="M16 6.5h3V20H7"/><path d="M8 8.5h5M8 11.5h5"/></svg></span><span><b>Knowledge</b><small>List view</small></span></a>
+  </div>
+
+  <h2>Marketing</h2>
+  <div class="grid">
+    <a class="tile" href="screens/marketing.html"><span class="sf-objicon sf-objicon--marketing"><svg class="i" viewBox="0 0 24 24"><path d="M4 10v3l10 4.5V5.5L4 10z"/><path d="M14 8.5a3 3 0 0 1 0 6"/><path d="M6 13.5V17a1.5 1.5 0 0 0 3 0v-2.2"/></svg></span><span><b>Marketing</b><small>Activation hub</small></span></a>
+    <a class="tile" href="screens/listemails.html"><span class="sf-objicon sf-objicon--email"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="5.5" width="18" height="13" rx="2"/><path d="M3.5 7l8.5 6 8.5-6"/></svg></span><span><b>List Emails</b><small>List view</small></span></a>
+  </div>
+
+  <h2>Commerce</h2>
+  <div class="grid">
+    <a class="tile" href="screens/store.html"><span class="sf-objicon sf-objicon--store"><svg class="i" viewBox="0 0 24 24"><path d="M4 9.5l1.4-5h13.2L20 9.5"/><path d="M4.5 9.5a2 2 0 0 0 3.7 0 2 2 0 0 0 3.7 0 2 2 0 0 0 3.7 0 2 2 0 0 0 3.7 0"/><path d="M5 12v8h14v-8M10 20v-5h4v5"/></svg></span><span><b>Store</b><small>Create-store empty state</small></span></a>
+  </div>
+
+  <h2>Sales · more</h2>
+  <div class="grid">
+    <a class="tile" href="screens/quotes.html"><span class="sf-objicon sf-objicon--quote"><svg class="i" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h4"/></svg></span><span><b>Quotes</b><small>List → quote record (Path)</small></span></a>
+    <a class="tile" href="screens/orders.html"><span class="sf-objicon sf-objicon--order"><svg class="i" viewBox="0 0 24 24"><path d="M6.5 7h11l-1 12.5H7.5L6.5 7z"/><path d="M9 7V5.5a3 3 0 0 1 6 0V7"/></svg></span><span><b>Orders</b><small>List → order record (Path)</small></span></a>
+    <a class="tile" href="screens/forecasts.html"><span class="sf-objicon sf-objicon--report"><svg class="i" viewBox="0 0 24 24"><rect x="4.5" y="3.5" width="15" height="17" rx="2"/><path d="M8.5 16v-3M12 16v-6M15.5 16v-4"/></svg></span><span><b>Forecasts</b><small>Pipeline roll-up · quota</small></span></a>
+    <a class="tile" href="screens/tasks.html"><span class="sf-objicon sf-objicon--report"><svg class="i" viewBox="0 0 24 24"><path d="M10 7h10M10 12h10M10 17h10"/><path d="M4 6.5l1.3 1.3L7.5 5.5"/></svg></span><span><b>Tasks</b><small>List view</small></span></a>
+    <a class="tile" href="screens/calls.html"><span class="sf-objicon sf-objicon--case"><svg class="i" viewBox="0 0 24 24"><path d="M6.5 3.5h3l1.5 4-2 1.5a11 11 0 0 0 5 5l1.5-2 4 1.5v3a2 2 0 0 1-2.2 2A16 16 0 0 1 4.5 5.7 2 2 0 0 1 6.5 3.5z"/></svg></span><span><b>Calls</b><small>Call log</small></span></a>
+    <a class="tile" href="screens/accelerator.html"><span class="sf-objicon sf-objicon--opportunity"><svg class="i" viewBox="0 0 24 24"><path d="M12 3c2.8 0 5.5 2.8 5.5 6.6 0 2-.9 4-2.8 5.9L12 17l-2.7-1.5C7.4 13.6 6.5 11.6 6.5 9.6 6.5 5.8 9.2 3 12 3z"/><circle cx="12" cy="9" r="1.6"/></svg></span><span><b>Sales Accelerator</b><small>Prioritized work list</small></span></a>
+    <a class="tile" href="screens/resources.html"><span class="sf-objicon sf-objicon--knowledge"><svg class="i" viewBox="0 0 24 24"><path d="M5 4.5h9a2 2 0 0 1 2 2V20H7a2 2 0 0 1-2-2V4.5z"/><path d="M16 6.5h3V20H7"/></svg></span><span><b>Resources</b><small>Playbooks · documents</small></span></a>
+    <a class="tile" href="screens/team.html"><span class="sf-objicon sf-objicon--contact"><svg class="i" viewBox="0 0 24 24"><circle cx="9" cy="8.5" r="2.6"/><path d="M3.8 18c0-2.7 2.3-4.3 5.2-4.3s5.2 1.6 5.2 4.3"/><circle cx="16.6" cy="9" r="2"/></svg></span><span><b>Team</b><small>Users · roles · seats</small></span></a>
+  </div>
+
+  <h2>Finance</h2>
+  <div class="grid">
+    <a class="tile" href="screens/finance.html"><span class="sf-objicon sf-objicon--report"><svg class="i" viewBox="0 0 24 24"><rect x="4.5" y="3.5" width="15" height="17" rx="2"/><path d="M8.5 16v-3M12 16v-6M15.5 16v-4"/></svg></span><span><b>Finance</b><small>Accounting hub</small></span></a>
+    <a class="tile" href="screens/estimates.html"><span class="sf-objicon sf-objicon--quote"><svg class="i" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h4"/></svg></span><span><b>Estimates</b><small>List → estimate (convert)</small></span></a>
+    <a class="tile" href="screens/expenses.html"><span class="sf-objicon sf-objicon--invoice"><svg class="i" viewBox="0 0 24 24"><path d="M6 3h12v18l-2-1.4L14 21l-2-1.4L10 21l-2-1.4L6 21V3z"/><path d="M9 8h6M9 12h6"/></svg></span><span><b>Expenses</b><small>List → expense record</small></span></a>
+    <a class="tile" href="screens/payments.html"><span class="sf-objicon sf-objicon--invoice"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M3 10h18"/></svg></span><span><b>Payments</b><small>Received · applied</small></span></a>
+    <a class="tile" href="screens/recurring.html"><span class="sf-objicon sf-objicon--invoice"><svg class="i" viewBox="0 0 24 24"><path d="M4.5 12a7.5 7.5 0 0 1 12.9-5.2L20 9M20 3.5V9h-5.5"/><path d="M19.5 12a7.5 7.5 0 0 1-12.9 5.2L4 15M4 20.5V15h5.5"/></svg></span><span><b>Recurring</b><small>List → plan (schedule)</small></span></a>
+    <a class="tile" href="screens/finreport.html"><span class="sf-objicon sf-objicon--report"><svg class="i" viewBox="0 0 24 24"><path d="M4 17l5-5 3 3 7-7"/><path d="M15.5 8H20v4.5"/></svg></span><span><b>Financial Reports</b><small>P&amp;L · AR aging</small></span></a>
+  </div>
+
+  <h2>Supply Chain</h2>
+  <div class="grid">
+    <a class="tile" href="screens/inventory.html"><span class="sf-objicon sf-objicon--product"><svg class="i" viewBox="0 0 24 24"><path d="M12 3l8 4-8 4-8-4 8-4z"/><path d="M4 7v10l8 4 8-4V7M12 11v10"/></svg></span><span><b>Inventory</b><small>Stock · reorder</small></span></a>
+    <a class="tile" href="screens/suppliers.html"><span class="sf-objicon sf-objicon--account"><svg class="i" viewBox="0 0 24 24"><path d="M5 20.5V5a1 1 0 0 1 1-1h7a1 1 0 0 1 1 1v15.5M14 20.5V9h4.5a1 1 0 0 1 1 1v10.5M3.5 20.5h17"/></svg></span><span><b>Suppliers</b><small>List → supplier (scorecard)</small></span></a>
+    <a class="tile" href="screens/purchaseorders.html"><span class="sf-objicon sf-objicon--order"><svg class="i" viewBox="0 0 24 24"><path d="M6.5 7h11l-1 12.5H7.5L6.5 7z"/><path d="M9 7V5.5a3 3 0 0 1 6 0V7"/></svg></span><span><b>Purchase Orders</b><small>List → PO (receive)</small></span></a>
+    <a class="tile" href="screens/warehouse.html"><span class="sf-objicon sf-objicon--product"><svg class="i" viewBox="0 0 24 24"><path d="M3 9.5l9-5 9 5V20H3z"/><path d="M8 20v-6h8v6"/></svg></span><span><b>Warehouse</b><small>Pick · pack · ship board</small></span></a>
+    <a class="tile" href="screens/dispatch.html"><span class="sf-objicon sf-objicon--calendar"><svg class="i" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 9.5h17M8 3v4M16 3v4"/></svg></span><span><b>Dispatch</b><small>Jobs · technicians</small></span></a>
+    <a class="tile" href="screens/bookings.html"><span class="sf-objicon sf-objicon--calendar"><svg class="i" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 9.5h17M8 3v4M16 3v4"/></svg></span><span><b>Bookings</b><small>Appointments · status</small></span></a>
+  </div>
+
+  <h2>Marketing · more</h2>
+  <div class="grid">
+    <a class="tile" href="screens/campaigns.html"><span class="sf-objicon sf-objicon--marketing"><svg class="i" viewBox="0 0 24 24"><path d="M4 10v3l10 4.5V5.5L4 10z"/><path d="M14 8.5a3 3 0 0 1 0 6"/></svg></span><span><b>Campaigns</b><small>List → campaign record</small></span></a>
+    <a class="tile" href="screens/outreach.html"><span class="sf-objicon sf-objicon--marketing"><svg class="i" viewBox="0 0 24 24"><path d="M3 11l18-7-7 18-3-7-8-4z"/></svg></span><span><b>Outreach</b><small>Sequences · steps</small></span></a>
+    <a class="tile" href="screens/studio.html"><span class="sf-objicon sf-objicon--marketing"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 8v8M8 12h8"/></svg></span><span><b>Marketing Studio</b><small>AI creative · credits</small></span></a>
+  </div>
+
+  <h2>Analytics</h2>
+  <div class="grid">
+    <a class="tile" href="screens/analytics.html"><span class="sf-objicon sf-objicon--dashboard"><svg class="i" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7" height="7" rx="1.2"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.2"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.2"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.2"/></svg></span><span><b>Analytics</b><small>KPIs · trends · conversion</small></span></a>
+    <a class="tile" href="screens/reports.html"><span class="sf-objicon sf-objicon--report"><svg class="i" viewBox="0 0 24 24"><rect x="4.5" y="3.5" width="15" height="17" rx="2"/><path d="M8.5 16v-3M12 16v-6M15.5 16v-4"/></svg></span><span><b>Reports</b><small>Report gallery</small></span></a>
+  </div>
+
+  <h2>Productivity</h2>
+  <div class="grid">
+    <a class="tile" href="screens/inbox.html"><span class="sf-objicon sf-objicon--email"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="5.5" width="18" height="13" rx="2"/><path d="M3.5 7l8.5 6 8.5-6"/></svg></span><span><b>Inbox</b><small>Unified messages</small></span></a>
+    <a class="tile" href="screens/templates.html"><span class="sf-objicon sf-objicon--knowledge"><svg class="i" viewBox="0 0 24 24"><path d="M5 4.5h9a2 2 0 0 1 2 2V20H7a2 2 0 0 1-2-2V4.5z"/><path d="M16 6.5h3V20H7"/></svg></span><span><b>Templates</b><small>Email · message templates</small></span></a>
+    <a class="tile" href="screens/automations.html"><span class="sf-objicon sf-objicon--report"><svg class="i" viewBox="0 0 24 24"><circle cx="6" cy="12" r="2.4"/><circle cx="18" cy="6" r="2.4"/><circle cx="18" cy="18" r="2.4"/><path d="M8.1 10.9l7.8-3.7M8.1 13.1l7.8 3.7"/></svg></span><span><b>Automations</b><small>Triggers → actions</small></span></a>
+    <a class="tile" href="screens/copilot.html"><span class="sf-objicon sf-objicon--marketing"><svg class="i" viewBox="0 0 24 24"><rect x="5" y="8" width="14" height="10" rx="3"/><path d="M12 8V4M9 13h.01M15 13h.01"/><circle cx="12" cy="3" r="1.2"/></svg></span><span><b>Copilot</b><small>AI assistant</small></span></a>
+    <a class="tile" href="screens/notifications.html"><span class="sf-objicon sf-objicon--case"><svg class="i" viewBox="0 0 24 24"><path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.8 1.8H4.2L6 16.5z"/><path d="M10 20.3a2 2 0 0 0 4 0"/></svg></span><span><b>Notifications</b><small>Activity feed</small></span></a>
+    <a class="tile" href="screens/search.html"><span class="sf-objicon sf-objicon--report"><svg class="i" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M20 20l-4.4-4.4"/></svg></span><span><b>Search</b><small>Global results</small></span></a>
+  </div>
+
+  <h2>Settings &amp; system</h2>
+  <div class="grid">
+    <a class="tile" href="screens/settings.html"><span class="sf-objicon sf-objicon--dashboard"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></svg></span><span><b>Settings</b><small>Workspace configuration</small></span></a>
+    <a class="tile" href="screens/profile.html"><span class="sf-objicon sf-objicon--contact"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.2"/><path d="M5 20c0-3.5 3-5.5 7-5.5s7 2 7 5.5"/></svg></span><span><b>Profile</b><small>Personal details · password</small></span></a>
+    <a class="tile" href="screens/integrations.html"><span class="sf-objicon sf-objicon--dashboard"><svg class="i" viewBox="0 0 24 24"><path d="M10 3v6M14 3v6M7 9h10v3a5 5 0 0 1-10 0V9zM12 17v4"/></svg></span><span><b>Integrations</b><small>Connected apps · API keys</small></span></a>
+    <a class="tile" href="screens/billing.html"><span class="sf-objicon sf-objicon--invoice"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M3 10h18"/></svg></span><span><b>Billing</b><small>Plan · payment method</small></span></a>
+    <a class="tile" href="screens/notfound.html"><span class="sf-objicon sf-objicon--home"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9 9l6 6M15 9l-6 6"/></svg></span><span><b>Page not found</b><small>404 state</small></span></a>
+    <a class="tile" href="screens/error.html"><span class="sf-objicon sf-objicon--case"><svg class="i" viewBox="0 0 24 24"><path d="M12 4l9 16H3z"/><path d="M12 10v4M12 17v.1"/></svg></span><span><b>Something went wrong</b><small>500 state</small></span></a>
+    <a class="tile" href="screens/empty.html"><span class="sf-objicon sf-objicon--lead"><svg class="i" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="14" rx="2"/><path d="M8 12h8"/></svg></span><span><b>Empty state</b><small>No records yet</small></span></a>
+    <a class="tile" href="screens/loading.html"><span class="sf-objicon sf-objicon--dashboard"><svg class="i" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 9 9"/></svg></span><span><b>Loading skeleton</b><small>Placeholder shimmer</small></span></a>
+  </div>
+
+  <h2>Sign in &amp; onboarding</h2>
+  <div class="grid">
+    <a class="tile" href="screens/login.html"><span class="sf-objicon sf-objicon--account"><svg class="i" viewBox="0 0 24 24"><rect x="4.5" y="10.5" width="15" height="10" rx="2"/><path d="M7.5 10.5V8a4.5 4.5 0 0 1 9 0v2.5"/></svg></span><span><b>Sign in</b><small>Email → password + SSO</small></span></a>
+    <a class="tile" href="screens/signup.html"><span class="sf-objicon sf-objicon--lead"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.2"/><path d="M5 20c0-3.5 3-5.5 7-5.5s7 2 7 5.5"/></svg></span><span><b>Create account</b><small>Name · company · email</small></span></a>
+    <a class="tile" href="screens/forgot-password.html"><span class="sf-objicon sf-objicon--report"><svg class="i" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M20 20l-4.4-4.4"/></svg></span><span><b>Recover account</b><small>Email → reset code</small></span></a>
+    <a class="tile" href="screens/verify.html"><span class="sf-objicon sf-objicon--invoice"><svg class="i" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 6.5"/></svg></span><span><b>Verify code</b><small>6-digit, auto-advance</small></span></a>
+    <a class="tile" href="screens/onboarding.html"><span class="sf-objicon sf-objicon--opportunity"><svg class="i" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 6.5"/></svg></span><span><b>Onboarding</b><small>Welcome wizard</small></span></a>
+  </div>
+
+  <h2>Operations</h2>
+  <div class="grid">
+    <a class="tile" href="screens/projects.html"><span class="sf-objicon sf-objicon--report"><svg class="i" viewBox="0 0 24 24"><rect x="4.5" y="3.5" width="15" height="17" rx="2"/><path d="M8.5 16v-3M12 16v-6M15.5 16v-4"/></svg></span><span><b>Projects</b><small>List → project (milestones)</small></span></a>
+    <a class="tile" href="screens/contracts.html"><span class="sf-objicon sf-objicon--quote"><svg class="i" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h4"/></svg></span><span><b>Contracts</b><small>List → contract (Path + lines)</small></span></a>
+    <a class="tile" href="screens/assets.html"><span class="sf-objicon sf-objicon--product"><svg class="i" viewBox="0 0 24 24"><path d="M12 3l8 4-8 4-8-4 8-4z"/><path d="M4 7v10l8 4 8-4V7M12 11v10"/></svg></span><span><b>Assets</b><small>List → asset (warranty)</small></span></a>
+  </div>
+
+  <h2>Commerce console</h2>
+  <div class="grid">
+    <a class="tile" href="screens/curation.html"><span class="sf-objicon sf-objicon--store"><svg class="i" viewBox="0 0 24 24"><path d="M4 9.5l1.4-5h13.2L20 9.5"/><path d="M5 12v8h14v-8M10 20v-5h4v5"/></svg></span><span><b>Product Curation</b><small>Storefront ordering rules</small></span></a>
+    <a class="tile" href="screens/content-manager.html"><span class="sf-objicon sf-objicon--knowledge"><svg class="i" viewBox="0 0 24 24"><path d="M5 4.5h9a2 2 0 0 1 2 2V20H7a2 2 0 0 1-2-2V4.5z"/><path d="M16 6.5h3V20H7"/></svg></span><span><b>Content Manager</b><small>Pages &amp; content blocks</small></span></a>
+    <a class="tile" href="screens/experience-builder.html"><span class="sf-objicon sf-objicon--dashboard"><svg class="i" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="2"/><path d="M3.5 9h17M9 9v11"/></svg></span><span><b>Experience Builder</b><small>Page builder canvas</small></span></a>
+    <a class="tile" href="screens/payment-links.html"><span class="sf-objicon sf-objicon--invoice"><svg class="i" viewBox="0 0 24 24"><path d="M10 13a4 4 0 0 0 5.7 0l2.3-2.3a4 4 0 0 0-5.7-5.7L11 6"/><path d="M14 11a4 4 0 0 0-5.7 0L6 13.3a4 4 0 0 0 5.7 5.7L13 18"/></svg></span><span><b>Payment Links</b><small>Shareable checkout links</small></span></a>
+    <a class="tile" href="screens/store-settings.html"><span class="sf-objicon sf-objicon--dashboard"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></svg></span><span><b>Store Settings</b><small>Checkout · shipping · taxes</small></span></a>
+    <a class="tile" href="screens/grid.html"><span class="sf-objicon sf-objicon--opportunity"><svg class="i" viewBox="0 0 24 24"><circle cx="5" cy="7" r="1.2"/><circle cx="12" cy="5" r="1.2"/><circle cx="19" cy="7" r="1.2"/><path d="M4.2 16l-1-7.5 4 3.2L12 6l4.8 5.7 4-3.2-1 7.5z"/><path d="M6 19h12"/></svg></span><span><b>Opportunities · grid</b><small>Deal-tracker chart + data grid</small></span></a>
+  </div>
+
+  <h2>Mobile app <span style="font-weight:400;text-transform:none;letter-spacing:0">— the SalesOS phone experience (open at ≤460px; bottom tab bar + Menu)</span></h2>
+  <div class="grid">
+    <a class="tile" href="screens/mobile-home.html"><span class="sf-objicon sf-objicon--home"><svg class="i" viewBox="0 0 24 24"><path d="M3.5 11.5L12 4l8.5 7.5"/><path d="M5.5 10v9.5h4.5v-6h4v6h4.5V10"/></svg></span><span><b>Mobile · Home</b><small>Card feed</small></span></a>
+    <a class="tile" href="screens/mobile-leads.html"><span class="sf-objicon sf-objicon--lead"><svg class="i" viewBox="0 0 24 24"><circle cx="10.5" cy="8" r="3.3"/><path d="M4.5 19.5c0-3.4 2.7-5.6 6-5.6 1.05 0 2.05.23 2.95.66"/><path d="M18 14.3v5.4M15.3 17h5.4"/></svg></span><span><b>Mobile · Leads</b><small>List → record</small></span></a>
+    <a class="tile" href="screens/mobile-opportunities.html"><span class="sf-objicon sf-objicon--opportunity"><svg class="i" viewBox="0 0 24 24"><circle cx="5" cy="7" r="1.2"/><circle cx="12" cy="5" r="1.2"/><circle cx="19" cy="7" r="1.2"/><path d="M4.2 16l-1-7.5 4 3.2L12 6l4.8 5.7 4-3.2-1 7.5z"/><path d="M6 19h12"/></svg></span><span><b>Mobile · Opportunities</b><small>Pipeline + Path record</small></span></a>
+    <a class="tile" href="screens/mobile-dashboard.html"><span class="sf-objicon sf-objicon--dashboard"><svg class="i" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7" height="7" rx="1.2"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.2"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.2"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.2"/></svg></span><span><b>Mobile · Dashboard</b><small>KPIs + charts</small></span></a>
+    <a class="tile" href="screens/mobile-calendar.html"><span class="sf-objicon sf-objicon--calendar"><svg class="i" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 9.5h17M8 3v4M16 3v4"/></svg></span><span><b>Mobile · Calendar</b><small>Day agenda</small></span></a>
+    <a class="tile" href="screens/mobile-search.html"><span class="sf-objicon sf-objicon--report"><svg class="i" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M20 20l-4.4-4.4"/></svg></span><span><b>Mobile · Search</b><small>Grouped results</small></span></a>
+    <a class="tile" href="screens/mobile-settings.html"><span class="sf-objicon sf-objicon--dashboard"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></svg></span><span><b>Mobile · Settings</b><small>Account · appearance</small></span></a>
+    <a class="tile" href="screens/mobile-more.html"><span class="sf-objicon sf-objicon--home"><svg class="i" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></span><span><b>Mobile · Menu</b><small>All 45 mobile screens</small></span></a>
+  </div>
+  </div>
+</body>
+</html>

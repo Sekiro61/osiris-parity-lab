@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EST-2041 | Estimate | SalesOS</title>
+<link rel="stylesheet" href="../slds.css">
+<script src="../sf.js" defer></script>
+</head>
+<body data-app="finance" data-tab="Estimates">
+<div id="sf-main" class="sf-main">
+
+  <div class="sf-highlights">
+    <span class="sf-objicon sf-objicon--lg sf-objicon--quote"><svg class="i" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h4"/></svg></span>
+    <div class="sf-highlights__main"><div class="sf-highlights__eyebrow">Estimate</div><div class="sf-highlights__title">EST-2041</div></div>
+    <div class="sf-highlights__facts">
+      <div class="sf-fact"><div class="sf-fact__label">Account</div><div class="sf-fact__val">Proseware, Inc.</div></div>
+      <div class="sf-fact"><div class="sf-fact__label">Status</div><div class="sf-fact__val">Sent</div></div>
+      <div class="sf-fact"><div class="sf-fact__label">Valid Until</div><div class="sf-fact__val">14/07/2026</div></div>
+      <div class="sf-fact"><div class="sf-fact__label">Total</div><div class="sf-fact__val">CA$24,995.00</div></div>
+    </div>
+    <div class="sf-highlights__actions">
+      <button class="sf-btn">Edit</button>
+      <button class="sf-btn">Send</button>
+      <button class="sf-btn sf-btn--brand">Convert to Invoice</button>
+      <button class="sf-btn sf-btn--icon"><svg class="i" viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></svg></button>
+    </div>
+  </div>
+
+  <!-- Path -->
+  <div class="sf-path">
+    <span class="sf-path__exp"><svg class="i" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></span>
+    <div class="sf-path__track">
+      <div class="sf-path__stage sf-path__stage--done" title="Draft"><svg class="i" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 6.5"/></svg></div>
+      <div class="sf-path__stage sf-path__stage--current">Sent</div>
+      <div class="sf-path__stage">Accepted</div>
+      <div class="sf-path__stage">Invoiced</div>
+    </div>
+    <button class="sf-btn sf-btn--brand sf-path__mark"><svg class="i" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 6.5"/></svg> Mark Stage as Complete</button>
+  </div>
+
+  <div class="sf-reccols">
+    <!-- left: details -->
+    <div class="sf-card" style="padding:4px 16px 12px">
+      <div class="sf-section"><div class="sf-section__h"><svg class="i caret" viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></svg> Estimate Information</div>
+        <div class="sf-field"><div class="sf-field__label">Estimate Number</div><div class="sf-field__val">EST-2041</div></div>
+        <div class="sf-field"><div class="sf-field__label">Name</div><div class="sf-field__val">5 Café Lite Espresso Machines<svg class="i pencil" viewBox="0 0 24 24"><path d="M4 20l4.2-1L19 8.2 15.8 5 5 15.8 4 20z"/></svg></div></div>
+        <div class="sf-field"><div class="sf-field__label">Account Name</div><div class="sf-field__val"><a href="account-record.html">Proseware, Inc.</a></div></div>
+        <div class="sf-field"><div class="sf-field__label">Contact</div><div class="sf-field__val"><a href="contact-record.html">Dana Whitlock</a></div></div>
+        <div class="sf-field"><div class="sf-field__label">Status</div><div class="sf-field__val">Sent<svg class="i pencil" viewBox="0 0 24 24"><path d="M4 20l4.2-1L19 8.2 15.8 5 5 15.8 4 20z"/></svg></div></div>
+        <div class="sf-field"><div class="sf-field__label">Owner</div><div class="sf-field__val">Nguyen Tam</div></div>
+      </div>
+      <div class="sf-section"><div class="sf-section__h"><svg class="i caret" viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></svg> Dates &amp; Amount</div>
+        <div class="sf-field"><div class="sf-field__label">Issued On</div><div class="sf-field__val">14/06/2026</div></div>
+        <div class="sf-field"><div class="sf-field__label">Valid Until</div><div class="sf-field__val">14/07/2026<svg class="i pencil" viewBox="0 0 24 24"><path d="M4 20l4.2-1L19 8.2 15.8 5 5 15.8 4 20z"/></svg></div></div>
+        <div class="sf-field"><div class="sf-field__label">Total Amount</div><div class="sf-field__val">CA$24,995.00</div></div>
+      </div>
+
+      <!-- Line items table -->
+      <div class="sf-section" style="border-bottom:0"><div class="sf-section__h"><svg class="i caret" viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></svg> Line Items</div>
+        <table class="sf-table" style="margin-top:4px">
+          <thead><tr>
+            <th>Product</th>
+            <th class="num">Qty</th>
+            <th class="num">Unit Price</th>
+            <th class="num">Total</th>
+          </tr></thead>
+          <tbody>
+            <tr><td>Café Lite Espresso Machine</td><td class="num">5</td><td class="num">CA$3,899.00</td><td class="num">CA$19,495.00</td></tr>
+            <tr><td>Grind Pro Burr Grinder</td><td class="num">5</td><td class="num">CA$720.00</td><td class="num">CA$3,600.00</td></tr>
+            <tr><td>Installation &amp; calibration</td><td class="num">1</td><td class="num">CA$650.00</td><td class="num">CA$650.00</td></tr>
+            <tr><td>12-month service plan</td><td class="num">1</td><td class="num">CA$480.00</td><td class="num">CA$480.00</td></tr>
+          </tbody>
+        </table>
+        <div style="padding:10px 0 2px">
+          <div class="sf-field"><div class="sf-field__label">Subtotal</div><div class="sf-field__val">CA$24,225.00</div></div>
+          <div class="sf-field"><div class="sf-field__label">Discount</div><div class="sf-field__val">CA$0.00</div></div>
+          <div class="sf-field"><div class="sf-field__label">Tax (GST/PST 13%)</div><div class="sf-field__val">CA$770.00</div></div>
+          <div class="sf-field"><div class="sf-field__label" style="font-weight:700;color:var(--sf-text)">Total</div><div class="sf-field__val" style="font-weight:700">CA$24,995.00</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- middle: activity -->
+    <div class="sf-card" style="padding:14px">
+      <div class="sf-actbar">
+        <div class="sf-actbtn" title="Email"><button class="sf-actbtn__main"><span class="sf-actbtn__ic" style="background:#5b6b7c"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="5.5" width="18" height="13" rx="2"/><path d="M3.5 7l8.5 6 8.5-6"/></svg></span></button><button class="sf-actbtn__caret"><svg class="i" viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></svg></button></div>
+        <div class="sf-actbtn" title="New Event"><button class="sf-actbtn__main"><span class="sf-actbtn__ic" style="background:#b4009e"><svg class="i" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 9.5h17M8 3v4M16 3v4"/></svg></span></button><button class="sf-actbtn__caret"><svg class="i" viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></svg></button></div>
+        <div class="sf-actbtn" title="Log a Call"><button class="sf-actbtn__main"><span class="sf-actbtn__ic" style="background:#008272"><svg class="i" viewBox="0 0 24 24"><path d="M6.5 3.5h3l1.5 4-2 1.5a11 11 0 0 0 5 5l1.5-2 4 1.5v3a2 2 0 0 1-2.2 2A16 16 0 0 1 4.5 5.7 2 2 0 0 1 6.5 3.5z"/></svg></span></button><button class="sf-actbtn__caret"><svg class="i" viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></svg></button></div>
+        <div class="sf-actbtn" title="New Task"><button class="sf-actbtn__main"><span class="sf-actbtn__ic" style="background:#107c10"><svg class="i" viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M8.5 12l2 2 4-4"/></svg></span></button><button class="sf-actbtn__caret"><svg class="i" viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></svg></button></div>
+      </div>
+      <div style="display:flex;align-items:center;gap:8px;color:var(--sf-text-weak);font-size:13px;margin-bottom:10px"><span style="width:34px;height:18px;border-radius:999px;background:#e5e5e5;display:inline-block;position:relative"></span> Only show activities with insights</div>
+      <div style="text-align:right;font-size:12px;color:var(--sf-text-weakest);margin-bottom:6px">Filters: Within 2 months • All activities • All types</div>
+      <div style="text-align:right;font-size:12px;margin-bottom:10px"><a href="#">Refresh</a> • <a href="#">Expand All</a></div>
+      <div style="border-top:1px solid var(--sf-border);padding:10px 0;font-size:13px;font-weight:700">Upcoming &amp; Overdue</div>
+      <div class="sf-empty" style="padding:24px"><div>No activities to show.</div><div style="color:var(--sf-text-weakest)">Get started by sending an email, scheduling a task, and more.</div><button class="sf-btn sf-btn--brand">Show All Activities</button></div>
+    </div>
+
+    <!-- right: rail -->
+    <div>
+      <section class="sf-card" style="margin-bottom:12px"><div class="sf-card__head"><span class="sf-card__title">Related</span></div>
+        <div style="padding:4px 0">
+          <div class="sf-rl__item" style="padding:8px 14px"><span class="sf-objicon sf-objicon--invoice" style="width:1.25rem;height:1.25rem"><svg class="i" viewBox="0 0 24 24"><path d="M6 3h12v18l-2-1.4L14 21l-2-1.4L10 21l-2-1.4L6 21V3z"/><path d="M9 8h6M9 12h6"/></svg></span> Invoices (0)</div>
+          <div class="sf-rl__item" style="padding:8px 14px"><span class="sf-objicon sf-objicon--product" style="width:1.25rem;height:1.25rem"><svg class="i" viewBox="0 0 24 24"><path d="M12 3l8 4-8 4-8-4 8-4z"/><path d="M4 7v10l8 4 8-4V7M12 11v10"/></svg></span> Products (4)</div>
+          <div class="sf-rl__item" style="padding:8px 14px;border-bottom:0"><span class="sf-objicon sf-objicon--contact" style="width:1.25rem;height:1.25rem"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="11" r="2.3"/><path d="M5.5 16.4c.6-1.6 2-2.5 3.5-2.5s2.9.9 3.5 2.5"/></svg></span> Contacts (1)</div>
+        </div>
+      </section>
+      <section class="sf-card"><div class="sf-card__head"><span class="sf-card__title">✨ AI Summary</span></div>
+        <div class="sf-empty" style="padding:26px 16px"><div style="color:var(--sf-text-weak)">This tool uses generative AI. Review responses to ensure they're accurate, valid, and harmless.</div><button class="sf-btn">Estimate Summary</button></div></section>
+    </div>
+  </div>
+
+</div>
+</body>
+</html>

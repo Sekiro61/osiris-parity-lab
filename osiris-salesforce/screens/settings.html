@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Settings | SalesOS</title>
+<link rel="stylesheet" href="../slds.css">
+<script src="../sf.js" defer></script>
+</head>
+<body data-app="settings" data-tab="Settings">
+<div id="sf-main" class="sf-main">
+
+  <div class="sf-pagehead">
+    <span class="sf-objicon sf-objicon--lg sf-objicon--dashboard"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></span>
+    <div><div class="sf-pagehead__eyebrow">Settings</div><div class="sf-pagehead__title">Settings</div></div>
+    <div class="sf-pagehead__actions">
+      <button class="sf-btn">Cancel</button>
+      <button class="sf-btn sf-btn--brand">Save</button>
+    </div>
+  </div>
+
+  <div style="display:grid;grid-template-columns:240px minmax(0,1fr);gap:12px;align-items:start">
+
+    <!-- LEFT: category nav -->
+    <nav class="sf-card" id="setNav" style="padding:6px 0">
+      <button class="sf-menu__item is-active" data-target="sec-company" style="width:100%">Company</button>
+      <button class="sf-menu__item" data-target="sec-users" style="width:100%">Users &amp; Roles</button>
+      <button class="sf-menu__item" data-target="sec-appearance" style="width:100%">Appearance</button>
+      <button class="sf-menu__item" data-target="sec-notifications" style="width:100%">Notifications</button>
+      <button class="sf-menu__item" data-target="sec-security" style="width:100%">Security</button>
+      <button class="sf-menu__item" data-target="sec-about" style="width:100%">About</button>
+    </nav>
+
+    <!-- RIGHT: panels -->
+    <div class="sf-card" style="padding:4px 18px 16px">
+
+      <!-- COMPANY -->
+      <section class="sf-setsec" id="sec-company">
+        <div class="sf-section" style="border-bottom:0"><div class="sf-section__h">Company</div>
+          <div style="font-size:12px;color:var(--sf-text-weakest);margin-bottom:6px">Your organization's details across the workspace.</div>
+          <div class="sf-field"><div class="sf-field__label">Company name</div><div class="sf-field__val">Osiris One</div></div>
+          <div class="sf-field"><div class="sf-field__label">Industry</div><div class="sf-field__val">Software &amp; Services</div></div>
+          <div class="sf-field"><div class="sf-field__label">Default currency</div><div class="sf-field__val">CAD — Canadian Dollar</div></div>
+          <div class="sf-field"><div class="sf-field__label">Fiscal year start</div><div class="sf-field__val">January</div></div>
+          <div class="sf-field"><div class="sf-field__label">Primary address</div><div class="sf-field__val">48 Tran Hung Dao, Hanoi</div></div>
+        </div>
+      </section>
+
+      <!-- USERS -->
+      <section class="sf-setsec" id="sec-users" hidden>
+        <div class="sf-section" style="border-bottom:0"><div class="sf-section__h">Users &amp; Roles</div>
+          <div style="font-size:12px;color:var(--sf-text-weakest);margin-bottom:10px">Manage who has access and what they can do.</div>
+          <table class="sf-table">
+            <thead><tr><th>Name</th><th>Email</th><th>Role</th><th>Status</th></tr></thead>
+            <tbody>
+              <tr><td>Nguyen Tam</td><td>nguyen.tam@osiris.one</td><td>Administrator</td><td><span style="color:#0b6a0b;font-weight:700">Active</span></td></tr>
+              <tr><td>Ismail Günaydin</td><td>ismail@osiris.one</td><td>Sales Manager</td><td><span style="color:#0b6a0b;font-weight:700">Active</span></td></tr>
+              <tr><td>Kevin Martin</td><td>kevin.m@osiris.one</td><td>Sales Rep</td><td><span style="color:#0b6a0b;font-weight:700">Active</span></td></tr>
+              <tr><td>Cacilia Viera</td><td>cacilia.v@osiris.one</td><td>Support Agent</td><td><span style="color:var(--sf-text-weakest)">Invited</span></td></tr>
+            </tbody>
+          </table>
+          <div style="margin-top:12px"><button class="sf-btn sf-btn--brand"><svg class="i" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg> Invite User</button></div>
+        </div>
+      </section>
+
+      <!-- APPEARANCE -->
+      <section class="sf-setsec" id="sec-appearance" hidden>
+        <div class="sf-section" style="border-bottom:0"><div class="sf-section__h">Appearance</div>
+          <div style="font-size:12px;color:var(--sf-text-weakest);margin-bottom:10px">Tailor the look and feel of your workspace.</div>
+          <div class="sf-field"><div class="sf-field__label">Theme accent</div>
+            <div class="sf-field__val" style="gap:8px">
+              <span style="width:22px;height:22px;border-radius:999px;background:#0078d4;outline:2px solid var(--sf-brand);outline-offset:2px"></span>
+              <span style="width:22px;height:22px;border-radius:999px;background:#d9540b"></span>
+              <span style="width:22px;height:22px;border-radius:999px;background:#5c2e91"></span>
+              <span style="width:22px;height:22px;border-radius:999px;background:#107c10"></span>
+              <span style="width:22px;height:22px;border-radius:999px;background:#008272"></span>
+            </div>
+          </div>
+          <div class="sf-field"><div class="sf-field__label">Density</div><div class="sf-field__val">Comfortable</div></div>
+          <div class="sf-field"><div class="sf-field__label">Language</div><div class="sf-field__val">English</div></div>
+        </div>
+      </section>
+
+      <!-- NOTIFICATIONS -->
+      <section class="sf-setsec" id="sec-notifications" hidden>
+        <div class="sf-section" style="border-bottom:0"><div class="sf-section__h">Notifications</div>
+          <div style="font-size:12px;color:var(--sf-text-weakest);margin-bottom:10px">Decide how and when your team is notified.</div>
+          <div class="sf-field"><div class="sf-field__label">Email notifications</div><div class="sf-field__val" style="color:#0b6a0b;font-weight:700">On</div></div>
+          <div class="sf-field"><div class="sf-field__label">Desktop notifications</div><div class="sf-field__val" style="color:#0b6a0b;font-weight:700">On</div></div>
+          <div class="sf-field"><div class="sf-field__label">Weekly digest</div><div class="sf-field__val" style="color:var(--sf-text-weakest)">Off</div></div>
+        </div>
+      </section>
+
+      <!-- SECURITY -->
+      <section class="sf-setsec" id="sec-security" hidden>
+        <div class="sf-section" style="border-bottom:0"><div class="sf-section__h">Security</div>
+          <div style="font-size:12px;color:var(--sf-text-weakest);margin-bottom:10px">Protect your account and active sessions.</div>
+          <div class="sf-field"><div class="sf-field__label">Multi-factor authentication</div><div class="sf-field__val" style="color:#0b6a0b;font-weight:700">Required</div></div>
+          <div class="sf-field"><div class="sf-field__label">Single sign-on</div><div class="sf-field__val">Sign in with Osiris (SSO)</div></div>
+          <div class="sf-field"><div class="sf-field__label">Session timeout</div><div class="sf-field__val">8 hours</div></div>
+          <div style="margin-top:12px"><button class="sf-btn">Sign out of all sessions</button></div>
+        </div>
+      </section>
+
+      <!-- ABOUT -->
+      <section class="sf-setsec" id="sec-about" hidden>
+        <div class="sf-section" style="border-bottom:0"><div class="sf-section__h">About</div>
+          <div style="font-size:12px;color:var(--sf-text-weakest);margin-bottom:10px">SalesOS — version 1.0.0</div>
+          <div class="sf-field"><div class="sf-field__label">Build</div><div class="sf-field__val">2026.06.21</div></div>
+          <div class="sf-field"><div class="sf-field__label">Plan</div><div class="sf-field__val">Professional</div></div>
+          <div class="sf-field"><div class="sf-field__label">Edition</div><div class="sf-field__val">Osiris Fluent skin</div></div>
+        </div>
+      </section>
+
+    </div>
+
+  </div>
+
+</div>
+<script>
+(function(){
+  var nav = document.getElementById('setNav');
+  var items = [].slice.call(nav.querySelectorAll('.sf-menu__item'));
+  items.forEach(function(it){
+    it.addEventListener('click', function(){
+      items.forEach(function(x){ x.classList.remove('is-active'); });
+      it.classList.add('is-active');
+      var t = it.getAttribute('data-target');
+      document.querySelectorAll('.sf-setsec').forEach(function(sec){ sec.hidden = (sec.id !== t); });
+    });
+  });
+})();
+</script>
+<style>.sf-menu__item.is-active{background:var(--sf-selected);font-weight:700}</style>
+</body>
+</html>

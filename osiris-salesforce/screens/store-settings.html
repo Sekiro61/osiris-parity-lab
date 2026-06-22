@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Store Settings | SalesOS</title>
+<link rel="stylesheet" href="../slds.css">
+<script src="../sf.js" defer></script>
+<script src="../commerce-console.js" defer></script>
+<style>
+  .set-tabs{display:flex;gap:0;border-bottom:1px solid var(--sf-border);margin-bottom:16px}
+  .set-tab{padding:9px 16px;font-size:13px;color:var(--sf-text-weak);text-decoration:none;position:relative}
+  .set-tab:hover{color:var(--sf-text);text-decoration:none}
+  .set-tab--active{color:var(--sf-text);font-weight:700}
+  .set-tab--active::after{content:"";position:absolute;left:10px;right:10px;bottom:-1px;height:2px;background:var(--sf-brand)}
+  .set-card{background:var(--sf-card);border:1px solid var(--sf-border);border-radius:var(--sf-radius-lg);box-shadow:var(--sf-shadow);margin-bottom:14px}
+  .set-card__head{display:flex;align-items:center;gap:8px;padding:12px 18px;border-bottom:1px solid var(--sf-border);font-size:14px;font-weight:700}
+  .set-card__head .sf-btn{margin-left:auto}
+  .set-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 40px;padding:8px 18px 16px}
+  .set-field{padding:10px 0;border-bottom:1px solid var(--sf-border)}
+  .set-field__label{font-size:12px;color:var(--sf-text-weakest);font-weight:700;margin-bottom:3px}
+  .set-field__val{font-size:13px;display:flex;align-items:center;gap:8px;min-height:20px}
+  .set-badge{display:inline-flex;align-items:center;height:20px;padding:0 9px;border:1px solid var(--sf-border-strong);border-radius:999px;font-size:12px;color:var(--sf-text-weak);background:var(--sf-shell)}
+  @media(max-width:760px){.set-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body data-app="commerce" data-tab="Store" data-cc-active="settings">
+<div id="sf-main" class="sf-main">
+  <div class="cc-console">
+    <section class="cc-main">
+      <div class="cc-head">
+        <div class="cc-head__title">Settings</div>
+      </div>
+
+      <nav class="set-tabs">
+        <a class="set-tab set-tab--active" href="store-settings.html">General</a>
+        <a class="set-tab" href="store-settings.html#checkout">Checkout</a>
+        <a class="set-tab" href="store-settings.html#shipping">Shipping</a>
+        <a class="set-tab" href="store-settings.html#taxes">Taxes</a>
+      </nav>
+
+      <div class="set-card">
+        <div class="set-card__head">Store Details
+          <button class="sf-btn">Edit</button>
+        </div>
+        <div class="set-grid">
+          <div class="set-field"><div class="set-field__label">Store Name</div><div class="set-field__val">osiris</div></div>
+          <div class="set-field"><div class="set-field__label">Status</div><div class="set-field__val"><span class="set-badge">In Progress</span></div></div>
+          <div class="set-field"><div class="set-field__label">Storefront URL</div><div class="set-field__val"><a href="#">store.osiris.one</a></div></div>
+          <div class="set-field"><div class="set-field__label">Store Administrator</div><div class="set-field__val">Nguyen Tam</div></div>
+          <div class="set-field"><div class="set-field__label">Default Currency</div><div class="set-field__val">USD — US Dollar</div></div>
+          <div class="set-field"><div class="set-field__label">Support Email</div><div class="set-field__val"><a href="#">support@osiris.one</a></div></div>
+        </div>
+      </div>
+
+      <div class="set-card">
+        <div class="set-card__head">Localization
+          <button class="sf-btn">Edit</button>
+        </div>
+        <div class="set-grid">
+          <div class="set-field"><div class="set-field__label">Language</div><div class="set-field__val">English (United States)</div></div>
+          <div class="set-field"><div class="set-field__label">Time Zone</div><div class="set-field__val">(GMT−07:00) America/Edmonton</div></div>
+          <div class="set-field"><div class="set-field__label">Default Locale</div><div class="set-field__val">en-US</div></div>
+          <div class="set-field"><div class="set-field__label">Tax Calculation</div><div class="set-field__val">Net (prices exclude tax)</div></div>
+        </div>
+      </div>
+    </section>
+  </div>
+</div>
+</body>
+</html>

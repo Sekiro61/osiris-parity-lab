@@ -1,0 +1,85 @@
+/* ============================================================
+   osiris-fluent — TOKENS
+   The single source of truth. Override --accent to rebrand the
+   entire system in one line. Ships 1:1 Microsoft Dynamics blue.
+   ============================================================ */
+:root{
+  /* ===== Accent — the one swappable knob ===== */
+  --accent:#0078d4;
+  --accent-hover:#106ebe;
+  --accent-pressed:#005a9e;
+  --accent-selected-bg:#eff6fc;
+  --accent-link:var(--accent);
+
+  /* ===== Surfaces ===== */
+  --bg:#ffffff;        /* content surfaces, mobile background */
+  --canvas:#faf9f8;    /* desktop app canvas behind cards      */
+  --shell:#f3f2f1;     /* desktop left nav                     */
+  --bg-hover:#f3f2f1;
+  --bg-pressed:#edebe9;
+  --bg-selected:var(--accent-selected-bg);
+
+  /* ===== Strokes ===== */
+  --stroke:#edebe9;
+  --stroke-strong:#d2d0ce;
+  --divider:#e1dfdd;
+
+  /* ===== Text ===== */
+  --text:#242424;
+  --text-2:#605e5c;
+  --text-3:#a19f9d;
+  --text-on-accent:#ffffff;
+
+  /* ===== Semantic ===== */
+  --success:#107c10;
+  --warn:#ffaa44;
+  --danger:#d13438;
+  --hot:#d13438;
+  --warm:#d9740b;
+  --cold:#605e5c;
+
+  /* ===== Typography ===== */
+  --font:'Segoe UI', system-ui, -apple-system, 'Segoe UI Web (West European)',
+         Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --fs-caption:12px;
+  --fs-body:14px;
+  --fs-subtitle:16px;
+  --fs-title3:20px;
+  --fs-title:28px;
+  --fw-regular:400;
+  --fw-semibold:600;
+  --fw-bold:700;
+  --lh:1.4;
+
+  /* ===== Space (4px base) ===== */
+  --s-1:4px;  --s-2:8px;  --s-3:12px; --s-4:16px;
+  --s-5:20px; --s-6:24px; --s-7:28px; --s-8:32px;
+
+  /* ===== Radius ===== */
+  --r-sm:2px;     /* buttons & inputs — true Fluent */
+  --r-md:4px;
+  --r-card:8px;
+  --r-mcard:12px; /* mobile cards */
+  --r-pill:999px;
+
+  /* ===== Elevation (Fluent depth) ===== */
+  --depth-4:0 1.6px 3.6px rgba(0,0,0,.13), 0 .3px .9px rgba(0,0,0,.11);
+  --depth-8:0 3.2px 7.2px rgba(0,0,0,.13), 0 .6px 1.8px rgba(0,0,0,.11);
+  --depth-16:0 6.4px 14.4px rgba(0,0,0,.13), 0 1.2px 3.6px rgba(0,0,0,.11);
+
+  /* ===== Component sizes ===== */
+  --h-cmdbar:44px;
+  --h-navitem:36px;
+  --h-gridrow:44px;
+  --h-mrow:56px;
+  --h-mtabbar:56px;
+  --h-mheader:56px;
+  --nav-w:230px;
+  --nav-w-collapsed:48px;
+  --rail-w:328px;
+
+  /* ===== Motion ===== */
+  --motion-fast:.1s;
+  --motion:.18s;
+  --ease:cubic-bezier(.33,0,.67,1);
+}

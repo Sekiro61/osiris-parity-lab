@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inbox</title>
+<link rel="stylesheet" href="../tokens.css">
+<link rel="stylesheet" href="../base.css">
+<link rel="stylesheet" href="../components.css">
+<script src="../theme.js"></script>
+<link rel="stylesheet" href="../app.css">
+<script src="../app.js" defer></script>
+</head>
+<body data-entity="email">
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+<symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></symbol>
+<symbol id="i-home" viewBox="0 0 24 24"><path d="M3.5 11.5L12 4l8.5 7.5"/><path d="M5.5 10v9.5h4.5v-6h4v6h4.5V10"/></symbol>
+<symbol id="i-chev-down" viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></symbol>
+<symbol id="i-chev-left" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+<symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M20 20l-4.4-4.4"/></symbol>
+<symbol id="i-delete" viewBox="0 0 24 24"><path d="M5 6.5h14M9.5 6.5V5a1 1 0 0 1 1-1h3a1 1 0 0 1 1 1v1.5M7 6.5l1 13.5h8l1-13.5M11 10.5v6M13 10.5v6"/></symbol>
+<symbol id="i-excel" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8l8 8M16 8l-8 8"/></symbol>
+<symbol id="i-link" viewBox="0 0 24 24"><path d="M9.5 14.5l5-5M8 11l-2.2 2.2a3.5 3.5 0 0 0 5 5L13 16M16 13l2.2-2.2a3.5 3.5 0 0 0-5-5L11 8"/></symbol>
+<symbol id="i-refresh" viewBox="0 0 24 24"><path d="M4.5 12a7.5 7.5 0 0 1 12.9-5.2L20 9M20 3.5V9h-5.5"/><path d="M19.5 12a7.5 7.5 0 0 1-12.9 5.2L4 15M4 20.5V15h5.5"/></symbol>
+<symbol id="i-columns" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="1.5"/><path d="M9 4v16M15 4v16"/></symbol>
+<symbol id="i-filter" viewBox="0 0 24 24"><path d="M4 5.5h16l-6.2 7.2v5.6l-3.6 1.7v-7.3L4 5.5z"/></symbol>
+<symbol id="i-share" viewBox="0 0 24 24"><circle cx="6" cy="12" r="2.4"/><circle cx="18" cy="6" r="2.4"/><circle cx="18" cy="18" r="2.4"/><path d="M8.1 10.9l7.8-3.7M8.1 13.1l7.8 3.7"/></symbol>
+<symbol id="i-dashboard" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7" height="7" rx="1.2"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.2"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.2"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.2"/></symbol>
+<symbol id="i-rocket" viewBox="0 0 24 24"><path d="M12 3c2.8 0 5.5 2.8 5.5 6.6 0 2-.9 4-2.8 5.9l-2.7 1.8-2.7-1.8C7.4 13.6 6.5 11.6 6.5 9.6 6.5 5.8 9.2 3 12 3z"/><circle cx="12" cy="9" r="1.6"/><path d="M9 16l-2.5 3M15 16l2.5 3"/></symbol>
+<symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 9.5h17M8 3v4M16 3v4"/></symbol>
+<symbol id="i-tasks" viewBox="0 0 24 24"><path d="M10 7h10M10 12h10M10 17h10"/><path d="M4 6.5l1.3 1.3L7.5 5.5M4 16.5l1.3 1.3L7.5 15.5"/></symbol>
+<symbol id="i-phone" viewBox="0 0 24 24"><path d="M5.5 4h3.2l1.5 4-2.1 1.5a12.5 12.5 0 0 0 5.9 5.9l1.5-2.1 4 1.5v3.2a1.8 1.8 0 0 1-1.9 1.8A15.5 15.5 0 0 1 3.7 5.9 1.8 1.8 0 0 1 5.5 4z"/></symbol>
+<symbol id="i-leads" viewBox="0 0 24 24"><circle cx="8.5" cy="8.5" r="3"/><path d="M3 19c0-3 2.5-5.2 5.5-5.2S14 16 14 19"/><path d="M15.5 6.5a3 3 0 0 1 0 6M17.5 19c0-2.2-1.1-3.9-2.8-4.8"/></symbol>
+<symbol id="i-opportunities" viewBox="0 0 24 24"><path d="M4 8l3.2 3L12 5l4.8 6L20 8l-1.4 9.5H5.4L4 8z"/><path d="M5.4 17.5h13.2"/></symbol>
+<symbol id="i-forecast" viewBox="0 0 24 24"><path d="M4 17l5-5 3 3 7-7"/><path d="M15.5 8H20v4.5"/></symbol>
+<symbol id="i-contacts" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="11" r="2.3"/><path d="M5.5 16.4c.6-1.6 2-2.5 3.5-2.5s2.9.9 3.5 2.5M15.5 9.5H19M15.5 12.5H19M15.5 15.5h2.5"/></symbol>
+<symbol id="i-accounts" viewBox="0 0 24 24"><path d="M5 20.5V5a1 1 0 0 1 1-1h7a1 1 0 0 1 1 1v15.5M14 20.5V9h4.5a1 1 0 0 1 1 1v10.5M3.5 20.5h17"/><path d="M7.5 8h2.5M7.5 11.5h2.5M7.5 15h2.5M16.5 12.5h1M16.5 16h1"/></symbol>
+<symbol id="i-resources" viewBox="0 0 24 24"><path d="M4 5.2A2 2 0 0 1 6 3.2h6v16.6H6a2 2 0 0 0-2 2V5.2z"/><path d="M20 5.2a2 2 0 0 0-2-2h-6v16.6h6a2 2 0 0 1 2 2V5.2z"/></symbol>
+<symbol id="i-settings" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 13.5a7.8 7.8 0 0 0 0-3l1.7-1.3-1.8-3.1-2 .8a7.6 7.6 0 0 0-2.6-1.5l-.3-2.1H7.6l-.3 2.1a7.6 7.6 0 0 0-2.6 1.5l-2-.8L.9 9.2l1.7 1.3a7.8 7.8 0 0 0 0 3L.9 14.8l1.8 3.1 2-.8a7.6 7.6 0 0 0 2.6 1.5l.3 2.1h3.8l.3-2.1a7.6 7.6 0 0 0 2.6-1.5l2 .8 1.8-3.1-1.7-1.3z"/></symbol>
+<symbol id="i-quote" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h4"/></symbol>
+<symbol id="i-order" viewBox="0 0 24 24"><path d="M6.5 7h11l-1 12.5H7.5L6.5 7z"/><path d="M9 7V5.5a3 3 0 0 1 6 0V7"/></symbol>
+<symbol id="i-invoice" viewBox="0 0 24 24"><path d="M6 3h12v18l-2-1.4L14 21l-2-1.4L10 21l-2-1.4L6 21V3z"/><path d="M9 8h6M9 12h6"/></symbol>
+<symbol id="i-product" viewBox="0 0 24 24"><path d="M12 3l8 4-8 4-8-4 8-4z"/><path d="M4 7v10l8 4 8-4V7M12 11v10"/></symbol>
+<symbol id="i-case" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5.5A2.5 2.5 0 0 1 10.5 3h3A2.5 2.5 0 0 1 16 5.5V7"/></symbol>
+<symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 6.5l8.5 6 8.5-6"/></symbol>
+<symbol id="i-reply" viewBox="0 0 24 24"><path d="M9 7L4 12l5 5"/><path d="M4 12h9a6 6 0 0 1 6 6v1"/></symbol>
+<symbol id="i-reply-all" viewBox="0 0 24 24"><path d="M7 7L2 12l5 5M12 7l-5 5 5 5"/><path d="M7 12h7a6 6 0 0 1 6 6v1"/></symbol>
+<symbol id="i-forward" viewBox="0 0 24 24"><path d="M15 7l5 5-5 5"/><path d="M20 12h-9a6 6 0 0 0-6 6v1"/></symbol>
+<symbol id="i-archive" viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="4" rx="1"/><path d="M5 8.5V19a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8.5M9.5 12.5h5"/></symbol>
+<symbol id="i-attach" viewBox="0 0 24 24"><path d="M20 11.5l-8.4 8.4a4.5 4.5 0 0 1-6.4-6.4l8.6-8.6a3 3 0 0 1 4.3 4.3l-8.5 8.5a1.5 1.5 0 0 1-2.2-2.1l7.8-7.8"/></symbol>
+<symbol id="i-send" viewBox="0 0 24 24"><path d="M21 4L3 11l6 2.5L11.5 20 21 4z"/><path d="M9 13.5L21 4"/></symbol>
+</svg>
+
+<div class="app" id="app">
+  <div class="banner">
+    <span>Welcome to Business Suite! You have 30 days left in your free trial.</span>
+    <button class="btn btn--subtle btn--sm banner__cta">Compare plans</button>
+  </div>
+
+  <nav class="nav">
+    <div class="nav__top"><button class="btn btn--icon" id="hamburger" aria-label="Collapse"><svg class="ico"><use href="#i-menu"/></svg></button><a class="btn btn--icon" href="desktop-settings.html" aria-label="Settings"><svg class="ico"><use href="#i-settings"/></svg></a></div>
+    <div class="nav__group"><div class="nav__group-title">My work</div>
+      <a class="nav__item" href="desktop-home.html"><svg class="ico"><use href="#i-home"/></svg><span>Home</span></a>
+      <a class="nav__item" href="desktop-dashboard.html"><svg class="ico"><use href="#i-dashboard"/></svg><span>Dashboard</span></a>
+      <a class="nav__item" href="desktop-accelerator.html"><svg class="ico"><use href="#i-rocket"/></svg><span>Sales accelerator</span></a>
+    </div>
+    <div class="nav__group"><div class="nav__group-title">Activities</div>
+      <a class="nav__item nav__item--active" href="desktop-inbox.html"><svg class="ico"><use href="#i-mail"/></svg><span>Inbox</span></a>
+      <a class="nav__item" href="desktop-calendar.html"><svg class="ico"><use href="#i-calendar"/></svg><span>Calendar</span></a>
+      <a class="nav__item" href="desktop-tasks.html"><svg class="ico"><use href="#i-tasks"/></svg><span>Tasks</span></a>
+      <a class="nav__item" href="desktop-calls.html"><svg class="ico"><use href="#i-phone"/></svg><span>Calls</span></a>
+    </div>
+    <div class="nav__group"><div class="nav__group-title">Pipeline</div>
+      <a class="nav__item" href="desktop-leads.html"><svg class="ico"><use href="#i-leads"/></svg><span>Leads</span></a>
+      <a class="nav__item" href="desktop-grid.html"><svg class="ico"><use href="#i-opportunities"/></svg><span>Opportunities</span></a>
+      <a class="nav__item" href="desktop-forecasts.html"><svg class="ico"><use href="#i-forecast"/></svg><span>Forecasts</span></a>
+    </div>
+    <div class="nav__group"><div class="nav__group-title">Customers</div>
+      <a class="nav__item" href="desktop-contacts.html"><svg class="ico"><use href="#i-contacts"/></svg><span>Contacts</span></a>
+      <a class="nav__item" href="desktop-accounts.html"><svg class="ico"><use href="#i-accounts"/></svg><span>Accounts</span></a>
+    </div>
+    <div class="nav__group"><div class="nav__group-title">Collateral</div>
+      <a class="nav__item" href="desktop-quotes.html"><svg class="ico"><use href="#i-quote"/></svg><span>Quotes</span></a>
+      <a class="nav__item" href="desktop-orders.html"><svg class="ico"><use href="#i-order"/></svg><span>Orders</span></a>
+      <a class="nav__item" href="desktop-invoices.html"><svg class="ico"><use href="#i-invoice"/></svg><span>Invoices</span></a>
+      <a class="nav__item" href="desktop-products.html"><svg class="ico"><use href="#i-product"/></svg><span>Products</span></a>
+    </div>
+    <div class="nav__group"><div class="nav__group-title">Service</div>
+      <a class="nav__item" href="desktop-cases.html"><svg class="ico"><use href="#i-case"/></svg><span>Cases</span></a>
+    </div>
+    <div class="nav__group"><div class="nav__group-title">Learn</div>
+      <a class="nav__item" href="desktop-resources.html"><svg class="ico"><use href="#i-resources"/></svg><span>Resources</span></a>
+    </div>
+  </nav>
+
+  <div class="app__content">
+    <div class="cmdbar">
+      <button class="btn btn--subtle"><svg class="ico"><use href="#i-plus"/></svg> New message</button>
+      <button class="btn btn--subtle"><svg class="ico"><use href="#i-reply"/></svg> Reply</button>
+      <button class="btn btn--subtle"><svg class="ico"><use href="#i-reply-all"/></svg> Reply all</button>
+      <button class="btn btn--subtle"><svg class="ico"><use href="#i-forward"/></svg> Forward</button>
+      <button class="btn btn--subtle"><svg class="ico"><use href="#i-archive"/></svg> Archive</button>
+      <button class="btn btn--subtle"><svg class="ico"><use href="#i-delete"/></svg> Delete</button>
+      <button class="btn btn--subtle"><svg class="ico"><use href="#i-refresh"/></svg> Refresh</button>
+      <span class="cmdbar__spacer"></span>
+      <button class="btn btn--subtle"><svg class="ico"><use href="#i-share"/></svg> Share</button>
+    </div>
+
+    <div class="gridwrap">
+      <div class="gridview" style="display:flex;flex-direction:column">
+        <div style="display:flex;align-items:center;justify-content:space-between;flex:none">
+          <div class="gridview__title">Inbox <svg class="ico ico--sm"><use href="#i-chev-down"/></svg></div>
+          <div style="display:flex;align-items:center;gap:14px;color:var(--accent);font-size:13px">
+            <span style="display:flex;align-items:center;gap:5px"><svg class="ico ico--sm"><use href="#i-filter"/></svg> Filter</span>
+            <span class="searchbox" style="width:200px;flex:none"><svg class="ico"><use href="#i-search"/></svg><input placeholder="Search mail"></span>
+          </div>
+        </div>
+
+        <!-- two-pane inbox -->
+        <div style="display:flex;gap:1px;flex:1;min-height:0;margin-top:12px;border:1px solid var(--stroke);border-radius:6px;overflow:hidden;background:var(--stroke)">
+
+          <!-- conversation list -->
+          <div style="width:340px;flex:none;background:var(--card,#fff);overflow:auto">
+            <a class="mailrow mailrow--active" style="display:flex;gap:10px;padding:11px 14px;text-decoration:none;color:inherit;border-bottom:1px solid var(--stroke);background:color-mix(in srgb,var(--accent) 9%,transparent)">
+              <span style="flex:none;width:36px;height:36px;border-radius:50%;background:#5b8def;color:#fff;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:600">HN</span>
+              <span style="flex:1;min-width:0">
+                <span style="display:flex;justify-content:space-between;gap:8px"><b style="font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Heriberto Nathan</b><span style="flex:none;color:var(--muted,#6b6b6b);font-size:11px">9:42 AM</span></span>
+                <span style="display:block;font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Re: Q3 renewal &amp; expanded seat count</span>
+                <span style="display:flex;align-items:center;gap:6px"><span style="flex:1;font-size:12px;color:var(--muted,#6b6b6b);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Thanks for the breakdown — looping in our ops lead.</span><span style="flex:none;width:8px;height:8px;border-radius:50%;background:var(--accent)"></span></span>
+              </span>
+            </a>
+            <a class="mailrow" style="display:flex;gap:10px;padding:11px 14px;text-decoration:none;color:inherit;border-bottom:1px solid var(--stroke)">
+              <span style="flex:none;width:36px;height:36px;border-radius:50%;background:#e08a3c;color:#fff;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:600">AB</span>
+              <span style="flex:1;min-width:0">
+                <span style="display:flex;justify-content:space-between;gap:8px"><b style="font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Alex Baker</b><span style="flex:none;color:var(--muted,#6b6b6b);font-size:11px">8:15 AM</span></span>
+                <span style="display:block;font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Demo follow-up + pricing sheet</span>
+                <span style="display:flex;align-items:center;gap:6px"><span style="flex:1;font-size:12px;color:var(--muted,#6b6b6b);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Could we move the call to Thursday?</span><span style="flex:none;width:8px;height:8px;border-radius:50%;background:var(--accent)"></span></span>
+              </span>
+            </a>
+            <a class="mailrow" style="display:flex;gap:10px;padding:11px 14px;text-decoration:none;color:inherit;border-bottom:1px solid var(--stroke)">
+              <span style="flex:none;width:36px;height:36px;border-radius:50%;background:#3aa17e;color:#fff;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:600">KM</span>
+              <span style="flex:1;min-width:0">
+                <span style="display:flex;justify-content:space-between;gap:8px"><span style="font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Kevin Martin</span><span style="flex:none;color:var(--muted,#6b6b6b);font-size:11px">Yesterday</span></span>
+                <span style="display:block;font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Signed order form attached</span>
+                <span style="display:block;font-size:12px;color:var(--muted,#6b6b6b);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">All approved on our side. PO to follow.</span>
+              </span>
+            </a>
+            <a class="mailrow" style="display:flex;gap:10px;padding:11px 14px;text-decoration:none;color:inherit;border-bottom:1px solid var(--stroke)">
+              <span style="flex:none;width:36px;height:36px;border-radius:50%;background:#9a6cd1;color:#fff;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:600">CV</span>
+              <span style="flex:1;min-width:0">
+                <span style="display:flex;justify-content:space-between;gap:8px"><span style="font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Cacilia Viera</span><span style="flex:none;color:var(--muted,#6b6b6b);font-size:11px">Yesterday</span></span>
+                <span style="display:block;font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Question about onboarding timeline</span>
+                <span style="display:block;font-size:12px;color:var(--muted,#6b6b6b);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">When can the new workspace go live?</span>
+              </span>
+            </a>
+            <a class="mailrow" style="display:flex;gap:10px;padding:11px 14px;text-decoration:none;color:inherit;border-bottom:1px solid var(--stroke)">
+              <span style="flex:none;width:36px;height:36px;border-radius:50%;background:#c2596b;color:#fff;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:600">ZS</span>
+              <span style="flex:1;min-width:0">
+                <span style="display:flex;justify-content:space-between;gap:8px"><span style="font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Zoltán Szabó</span><span style="flex:none;color:var(--muted,#6b6b6b);font-size:11px">Mon</span></span>
+                <span style="display:block;font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Invoice #INV-2048 paid</span>
+                <span style="display:block;font-size:12px;color:var(--muted,#6b6b6b);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Payment confirmation receipt enclosed.</span>
+              </span>
+            </a>
+            <a class="mailrow" style="display:flex;gap:10px;padding:11px 14px;text-decoration:none;color:inherit;border-bottom:1px solid var(--stroke)">
+              <span style="flex:none;width:36px;height:36px;border-radius:50%;background:#4a7c8c;color:#fff;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:600">RK</span>
+              <span style="flex:1;min-width:0">
+                <span style="display:flex;justify-content:space-between;gap:8px"><span style="font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Reuben Kidd</span><span style="flex:none;color:var(--muted,#6b6b6b);font-size:11px">Mon</span></span>
+                <span style="display:block;font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Intro — Proseware procurement</span>
+                <span style="display:block;font-size:12px;color:var(--muted,#6b6b6b);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Happy to connect you with the right team.</span>
+              </span>
+            </a>
+          </div>
+
+          <!-- reading pane -->
+          <div style="flex:1;min-width:0;background:var(--card,#fff);display:flex;flex-direction:column">
+
+            <div style="flex:none;padding:18px 22px 14px;border-bottom:1px solid var(--stroke)">
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:12px">
+                <h2 style="margin:0;font-size:17px;font-weight:600;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Re: Q3 renewal &amp; expanded seat count</h2>
+                <div style="display:flex;gap:6px;flex:none">
+                  <button class="btn btn--icon" aria-label="Reply"><svg class="ico"><use href="#i-reply"/></svg></button>
+                  <button class="btn btn--icon" aria-label="Reply all"><svg class="ico"><use href="#i-reply-all"/></svg></button>
+                  <button class="btn btn--icon" aria-label="Forward"><svg class="ico"><use href="#i-forward"/></svg></button>
+                  <button class="btn btn--icon" aria-label="Archive"><svg class="ico"><use href="#i-archive"/></svg></button>
+                </div>
+              </div>
+              <div style="margin-top:4px;font-size:12.5px;color:var(--muted,#6b6b6b)">Northwind Traders · 6 messages</div>
+            </div>
+
+            <div style="flex:1;overflow:auto;padding:18px 22px">
+
+              <!-- earlier message -->
+              <div style="display:flex;gap:12px;margin-bottom:20px">
+                <span style="flex:none;width:38px;height:38px;border-radius:50%;background:var(--accent);color:#fff;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:600">IG</span>
+                <div style="flex:1;min-width:0">
+                  <div style="display:flex;justify-content:space-between;gap:8px"><b style="font-size:13.5px">Ismail Günaydin</b><span style="flex:none;font-size:11.5px;color:var(--muted,#6b6b6b)">Yesterday, 4:30 PM</span></div>
+                  <div style="font-size:12px;color:var(--muted,#6b6b6b);margin-bottom:7px">to Heriberto Nathan</div>
+                  <div style="font-size:13.5px;line-height:1.6">Hi Heriberto,<br><br>Attached is the renewal breakdown for the 24-month term, including the expanded seat tier (50 → 80 seats) and the multi-year discount we discussed. The blended rate comes in about 12% below your current per-seat cost.<br><br>Let me know if you'd like me to walk the ops team through it.</div>
+                </div>
+              </div>
+
+              <!-- latest message -->
+              <div style="display:flex;gap:12px">
+                <span style="flex:none;width:38px;height:38px;border-radius:50%;background:#5b8def;color:#fff;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:600">HN</span>
+                <div style="flex:1;min-width:0">
+                  <div style="display:flex;justify-content:space-between;gap:8px"><b style="font-size:13.5px">Heriberto Nathan</b><span style="flex:none;font-size:11.5px;color:var(--muted,#6b6b6b)">Today, 9:42 AM</span></div>
+                  <div style="font-size:12px;color:var(--muted,#6b6b6b);margin-bottom:7px">to me</div>
+                  <div style="font-size:13.5px;line-height:1.6">Thanks for the breakdown — this looks great. The 12% saving on the blended rate is exactly what I needed to take upstairs.<br><br>I'm looping in our ops lead so she can confirm the seat ramp timing. Could we hold a 30-minute call later this week to finalize?<br><br>Best,<br>Heriberto</div>
+                  <div style="margin-top:12px;display:inline-flex;align-items:center;gap:7px;border:1px solid var(--stroke);border-radius:6px;padding:7px 11px;font-size:12.5px">
+                    <svg class="ico ico--sm"><use href="#i-attach"/></svg> renewal-terms-Q3.pdf <span style="color:var(--muted,#6b6b6b)">· 184 KB</span>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+
+            <!-- composer -->
+            <div style="flex:none;border-top:1px solid var(--stroke);padding:12px 22px 16px">
+              <div class="field" style="margin:0 0 8px">
+                <textarea rows="3" placeholder="Reply to Heriberto Nathan…" style="width:100%;resize:none;box-sizing:border-box"></textarea>
+              </div>
+              <div style="display:flex;align-items:center;gap:8px">
+                <button class="btn btn--primary"><svg class="ico"><use href="#i-send"/></svg> Send</button>
+                <button class="btn btn--icon" aria-label="Attach file"><svg class="ico"><use href="#i-attach"/></svg></button>
+                <span class="cmdbar__spacer" style="flex:1"></span>
+                <button class="btn btn--icon" aria-label="Discard draft"><svg class="ico"><use href="#i-delete"/></svg></button>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  document.getElementById('hamburger').addEventListener('click', () =>
+    document.getElementById('app').classList.toggle('app--collapsed'));
+  document.querySelectorAll('.mailrow').forEach(r => r.addEventListener('click', e => {
+    e.preventDefault();
+    document.querySelectorAll('.mailrow').forEach(x => {
+      x.classList.remove('mailrow--active');
+      x.style.background = '';
+    });
+    r.classList.add('mailrow--active');
+    r.style.background = 'color-mix(in srgb,var(--accent) 9%,transparent)';
+  }));
+</script>
+</body>
+</html>

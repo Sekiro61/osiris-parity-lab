@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Store | SalesOS</title>
+<link rel="stylesheet" href="../slds.css">
+<script src="../sf.js" defer></script>
+<script src="../commerce-console.js" defer></script>
+<style>
+  /* ----- store Home main (screen-specific; the console rail + base cc-* come from commerce-console.js) ----- */
+  .cc-banner{display:flex;align-items:center;gap:10px;background:#fdf3d8;border:1px solid #f1d68a;border-radius:var(--sf-radius);
+    padding:10px 14px;font-size:13px;color:#5a4a1a;margin-bottom:18px}
+  .cc-banner .i{width:18px;height:18px;color:#c79a25;flex:none}
+  .cc-banner a{color:var(--sf-link);font-weight:600;text-decoration:underline}
+  .cc-statusrow{display:flex;align-items:center;gap:10px;background:var(--sf-card);border:1px solid var(--sf-border);
+    border-radius:var(--sf-radius-lg);box-shadow:var(--sf-shadow);padding:14px 18px;margin-bottom:14px;font-size:16px}
+  .cc-statusrow b{font-weight:700}
+  .cc-badge{display:inline-flex;align-items:center;height:22px;padding:0 10px;border:1px solid var(--sf-border-strong);
+    border-radius:999px;font-size:12px;color:var(--sf-text-weak);background:var(--sf-shell)}
+  .cc-statusrow .sf-btn{margin-left:auto}
+  .cc-setup{background:var(--sf-card);border:1px solid var(--sf-border);border-radius:var(--sf-radius-lg);box-shadow:var(--sf-shadow);padding:20px 24px}
+  .cc-setup__h{font-size:16px;font-weight:700;margin:0 0 6px}
+  .cc-setuprow{display:flex;align-items:center;gap:14px;padding:16px 4px;border-bottom:1px solid var(--sf-border);text-decoration:none;color:inherit}
+  .cc-setuprow:last-child{border-bottom:0}
+  .cc-setuprow:hover{text-decoration:none;background:var(--sf-row-hover)}
+  .cc-setuprow__t{font-size:14px;font-weight:700;color:var(--sf-link)}
+  .cc-setuprow__d{font-size:13px;color:var(--sf-text-weak)}
+  .cc-setuprow__go{margin-left:auto;width:34px;height:34px;border-radius:999px;border:1px solid var(--sf-border-strong);
+    display:flex;align-items:center;justify-content:center;color:var(--sf-text-weak);flex:none}
+</style>
+</head>
+<body data-app="commerce" data-tab="Store" data-cc-active="home">
+<div id="sf-main" class="sf-main">
+  <div class="cc-console">
+    <section class="cc-main">
+      <div class="cc-banner">
+        <svg class="i" viewBox="0 0 24 24"><path d="M12 4l9 16H3z"/><path d="M12 10v5M12 17.5v.1"/></svg>
+        <span>Osiris now sends user-authored emails only from verified domains. Verify your email domains immediately to avoid delivery failures. <a href="#">Learn More in Help</a></span>
+      </div>
+
+      <div class="cc-statusrow">
+        <b>Status:</b> <span class="cc-badge">In Progress</span>
+        <button class="sf-btn">
+          <svg class="i" viewBox="0 0 24 24"><path d="M5 12.5l5 5 9-11"/></svg> Activate
+        </button>
+      </div>
+
+      <div class="cc-setup">
+        <h3 class="cc-setup__h">Set Up Your Store</h3>
+        <a class="cc-setuprow" href="#">
+          <div>
+            <div class="cc-setuprow__t">Brand your storefront</div>
+            <div class="cc-setuprow__d">Reflect your brand with just a few clicks.</div>
+          </div>
+          <span class="cc-setuprow__go"><svg class="i" viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span>
+        </a>
+        <a class="cc-setuprow" href="#">
+          <div>
+            <div class="cc-setuprow__t">Set up checkout</div>
+            <div class="cc-setuprow__d">Set up payment options for your shoppers.</div>
+          </div>
+          <span class="cc-setuprow__go"><svg class="i" viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span>
+        </a>
+      </div>
+    </section>
+  </div>
+</div>
+</body>
+</html>

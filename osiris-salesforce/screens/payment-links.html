@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Payment Links | SalesOS</title>
+<link rel="stylesheet" href="../slds.css">
+<script src="../sf.js" defer></script>
+<script src="../commerce-console.js" defer></script>
+<style>
+  .pl-pill{display:inline-flex;align-items:center;gap:6px;height:20px;padding:0 9px;border-radius:999px;font-size:12px;font-weight:600}
+  .pl-pill::before{content:"";width:6px;height:6px;border-radius:50%}
+  .pl-pill--active{background:#dff3df;color:#0b6a0b}.pl-pill--active::before{background:#0b6a0b}
+  .pl-pill--expired{background:var(--sf-shell);color:var(--sf-text-weak)}.pl-pill--expired::before{background:var(--sf-text-weakest)}
+  .pl-pill--draft{background:#fdf3d8;color:#8a6d18}.pl-pill--draft::before{background:#c79a25}
+  .pl-link{display:inline-flex;align-items:center;gap:8px;color:var(--sf-link)}
+  .pl-copy{width:24px;height:24px;border:0;background:transparent;border-radius:var(--sf-radius);color:var(--sf-text-weak);display:inline-flex;align-items:center;justify-content:center}
+  .pl-copy:hover{background:var(--sf-row-hover);color:var(--sf-text)}
+  .pl-copy .i{width:14px;height:14px}
+  .cc-table td .num{font-variant-numeric:tabular-nums}
+</style>
+</head>
+<body data-app="commerce" data-tab="Store" data-cc-active="payment-links">
+<div id="sf-main" class="sf-main">
+  <div class="cc-console">
+    <section class="cc-main">
+      <div class="cc-head">
+        <div class="cc-head__title">Payment Links</div>
+        <div class="cc-head__actions">
+          <button class="sf-btn">Import</button>
+          <button class="sf-btn sf-btn--brand">New Payment Link</button>
+        </div>
+      </div>
+
+      <div class="cc-meta">3 items</div>
+
+      <div class="cc-tablewrap" style="min-height:auto">
+        <table class="sf-table cc-table">
+          <thead>
+            <tr>
+              <th>Name <svg class="i caret" viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></svg></th>
+              <th>Status <svg class="i caret" viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></svg></th>
+              <th>Amount <svg class="i caret" viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></svg></th>
+              <th>Created Date <svg class="i caret" viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></svg></th>
+              <th>Link <svg class="i caret" viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></svg></th>
+              <th class="cc-th-end"></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><a href="#">Espresso Machine Deposit</a></td>
+              <td><span class="pl-pill pl-pill--active">Active</span></td>
+              <td class="num">$150.00</td>
+              <td>12/06/2026</td>
+              <td><span class="pl-link">pay.osiris.one/abc123<button class="pl-copy" title="Copy link"><svg class="i" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg></button></span></td>
+              <td><button class="sf-btn sf-btn--icon sf-rowmenu" aria-label="Row actions"><svg class="i" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.6" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.6" fill="currentColor" stroke="none"/><circle cx="19" cy="12" r="1.6" fill="currentColor" stroke="none"/></svg></button></td>
+            </tr>
+            <tr>
+              <td><a href="#">Repair — Invoice 1042</a></td>
+              <td><span class="pl-pill pl-pill--active">Active</span></td>
+              <td class="num">$89.99</td>
+              <td>10/06/2026</td>
+              <td><span class="pl-link">pay.osiris.one/r1042<button class="pl-copy" title="Copy link"><svg class="i" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg></button></span></td>
+              <td><button class="sf-btn sf-btn--icon sf-rowmenu" aria-label="Row actions"><svg class="i" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.6" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.6" fill="currentColor" stroke="none"/><circle cx="19" cy="12" r="1.6" fill="currentColor" stroke="none"/></svg></button></td>
+            </tr>
+            <tr>
+              <td><a href="#">Holiday Bundle</a></td>
+              <td><span class="pl-pill pl-pill--expired">Expired</span></td>
+              <td class="num">$249.00</td>
+              <td>01/05/2026</td>
+              <td><span class="pl-link">pay.osiris.one/hol24<button class="pl-copy" title="Copy link"><svg class="i" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg></button></span></td>
+              <td><button class="sf-btn sf-btn--icon sf-rowmenu" aria-label="Row actions"><svg class="i" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.6" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.6" fill="currentColor" stroke="none"/><circle cx="19" cy="12" r="1.6" fill="currentColor" stroke="none"/></svg></button></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+</div>
+<script>
+/* tiny demo: copy-link buttons flash a check */
+document.addEventListener('click', function (e) {
+  var b = e.target.closest('.pl-copy'); if (!b) return;
+  var prev = b.innerHTML;
+  b.innerHTML = '<svg class="i" viewBox="0 0 24 24"><path d="M5 12.5l5 5 9-11"/></svg>';
+  setTimeout(function () { b.innerHTML = prev; }, 1100);
+});
+</script>
+</body>
+</html>

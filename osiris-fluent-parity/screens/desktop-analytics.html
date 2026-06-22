@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Analytics</title>
+<link rel="stylesheet" href="../tokens.css">
+<link rel="stylesheet" href="../base.css">
+<link rel="stylesheet" href="../components.css">
+<link rel="stylesheet" href="../home.css">
+<script src="../theme.js"></script>
+<link rel="stylesheet" href="../app.css">
+<script src="../app.js" defer></script>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+<symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></symbol>
+<symbol id="i-settings" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 13.5a7.8 7.8 0 0 0 0-3l1.7-1.3-1.8-3.1-2 .8a7.6 7.6 0 0 0-2.6-1.5l-.3-2.1H7.6l-.3 2.1a7.6 7.6 0 0 0-2.6 1.5l-2-.8L.9 9.2l1.7 1.3a7.8 7.8 0 0 0 0 3L.9 14.8l1.8 3.1 2-.8a7.6 7.6 0 0 0 2.6 1.5l.3 2.1h3.8l.3-2.1a7.6 7.6 0 0 0 2.6-1.5l2 .8 1.8-3.1-1.7-1.3z"/></symbol>
+<symbol id="i-home" viewBox="0 0 24 24"><path d="M3.5 11.5L12 4l8.5 7.5"/><path d="M5.5 10v9.5h4.5v-6h4v6h4.5V10"/></symbol>
+<symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M20 20l-4.4-4.4"/></symbol>
+<symbol id="i-more" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></symbol>
+<symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+<symbol id="i-report" viewBox="0 0 24 24"><rect x="4" y="3.5" width="16" height="17" rx="2"/><path d="M8 13v4M12 9v8M16 11v6"/></symbol>
+<symbol id="i-chev-down" viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></symbol>
+<symbol id="i-chev-right" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 6.5"/></symbol>
+<symbol id="i-refresh" viewBox="0 0 24 24"><path d="M4.5 12a7.5 7.5 0 0 1 12.9-5.2L20 9M20 3.5V9h-5.5"/><path d="M19.5 12a7.5 7.5 0 0 1-12.9 5.2L4 15M4 20.5V15h5.5"/></symbol>
+<symbol id="i-share" viewBox="0 0 24 24"><circle cx="6" cy="12" r="2.4"/><circle cx="18" cy="6" r="2.4"/><circle cx="18" cy="18" r="2.4"/><path d="M8.1 10.9l7.8-3.7M8.1 13.1l7.8 3.7"/></symbol>
+<symbol id="i-save" viewBox="0 0 24 24"><path d="M5 3.5h11l3 3v14H5v-17z"/><path d="M8 3.5v6h7v-6M8.5 14h7v6.5h-7z"/></symbol>
+<symbol id="i-dashboard" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7" height="7" rx="1.2"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.2"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.2"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.2"/></symbol>
+<symbol id="i-rocket" viewBox="0 0 24 24"><path d="M12 3c2.8 0 5.5 2.8 5.5 6.6 0 2-.9 4-2.8 5.9l-2.7 1.8-2.7-1.8C7.4 13.6 6.5 11.6 6.5 9.6 6.5 5.8 9.2 3 12 3z"/><circle cx="12" cy="9" r="1.6"/><path d="M9 16l-2.5 3M15 16l2.5 3"/></symbol>
+<symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 9.5h17M8 3v4M16 3v4"/></symbol>
+<symbol id="i-tasks" viewBox="0 0 24 24"><path d="M10 7h10M10 12h10M10 17h10"/><path d="M4 6.5l1.3 1.3L7.5 5.5M4 16.5l1.3 1.3L7.5 15.5"/></symbol>
+<symbol id="i-phone" viewBox="0 0 24 24"><path d="M5.5 4h3.2l1.5 4-2.1 1.5a12.5 12.5 0 0 0 5.9 5.9l1.5-2.1 4 1.5v3.2a1.8 1.8 0 0 1-1.9 1.8A15.5 15.5 0 0 1 3.7 5.9 1.8 1.8 0 0 1 5.5 4z"/></symbol>
+<symbol id="i-leads" viewBox="0 0 24 24"><circle cx="8.5" cy="8.5" r="3"/><path d="M3 19c0-3 2.5-5.2 5.5-5.2S14 16 14 19"/><path d="M15.5 6.5a3 3 0 0 1 0 6M17.5 19c0-2.2-1.1-3.9-2.8-4.8"/></symbol>
+<symbol id="i-opportunities" viewBox="0 0 24 24"><path d="M4 8l3.2 3L12 5l4.8 6L20 8l-1.4 9.5H5.4L4 8z"/><path d="M5.4 17.5h13.2"/></symbol>
+<symbol id="i-forecast" viewBox="0 0 24 24"><path d="M4 17l5-5 3 3 7-7"/><path d="M15.5 8H20v4.5"/></symbol>
+<symbol id="i-contacts" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="11" r="2.3"/><path d="M5.5 16.4c.6-1.6 2-2.5 3.5-2.5s2.9.9 3.5 2.5M15.5 9.5H19M15.5 12.5H19M15.5 15.5h2.5"/></symbol>
+<symbol id="i-accounts" viewBox="0 0 24 24"><path d="M5 20.5V5a1 1 0 0 1 1-1h7a1 1 0 0 1 1 1v15.5M14 20.5V9h4.5a1 1 0 0 1 1 1v10.5M3.5 20.5h17"/><path d="M7.5 8h2.5M7.5 11.5h2.5M7.5 15h2.5M16.5 12.5h1M16.5 16h1"/></symbol>
+<symbol id="i-resources" viewBox="0 0 24 24"><path d="M4 5.2A2 2 0 0 1 6 3.2h6v16.6H6a2 2 0 0 0-2 2V5.2z"/><path d="M20 5.2a2 2 0 0 0-2-2h-6v16.6h6a2 2 0 0 1 2 2V5.2z"/></symbol>
+<symbol id="i-phone-out" viewBox="0 0 24 24"><path d="M5.5 4h3.2l1.5 4-2.1 1.5a12.5 12.5 0 0 0 5.9 5.9l1.5-2.1 4 1.5v3.2a1.8 1.8 0 0 1-1.9 1.8A15.5 15.5 0 0 1 3.7 5.9 1.8 1.8 0 0 1 5.5 4z"/></symbol>
+<symbol id="i-expand" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-7 7M10 20H4v-6M4 20l7-7"/></symbol>
+<symbol id="i-quote" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h4"/></symbol>
+<symbol id="i-order" viewBox="0 0 24 24"><path d="M6.5 7h11l-1 12.5H7.5L6.5 7z"/><path d="M9 7V5.5a3 3 0 0 1 6 0V7"/></symbol>
+<symbol id="i-invoice" viewBox="0 0 24 24"><path d="M6 3h12v18l-2-1.4L14 21l-2-1.4L10 21l-2-1.4L6 21V3z"/><path d="M9 8h6M9 12h6"/></symbol>
+<symbol id="i-product" viewBox="0 0 24 24"><path d="M12 3l8 4-8 4-8-4 8-4z"/><path d="M4 7v10l8 4 8-4V7M12 11v10"/></symbol>
+<symbol id="i-case" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5.5A2.5 2.5 0 0 1 10.5 3h3A2.5 2.5 0 0 1 16 5.5V7"/></symbol>
+<symbol id="i-revenue" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M14.5 9a3 3 0 0 0-2.5-1.3c-1.5 0-2.5.9-2.5 2s1 1.7 2.5 2 2.6.9 2.6 2.1-1.1 2.1-2.6 2.1A3 3 0 0 1 9.5 16M12 6v1.6M12 16.4V18"/></symbol>
+<symbol id="i-customers" viewBox="0 0 24 24"><circle cx="9" cy="8.5" r="3.2"/><path d="M3.5 19c0-3.2 2.6-5.4 5.5-5.4s5.5 2.2 5.5 5.4"/><path d="M16 7a3 3 0 0 1 0 6M18 19c0-2.3-1.1-4-2.8-4.9"/></symbol>
+<symbol id="i-pct" viewBox="0 0 24 24"><path d="M6 18L18 6"/><circle cx="7.5" cy="7.5" r="2.4"/><circle cx="16.5" cy="16.5" r="2.4"/></symbol>
+<symbol id="i-churn" viewBox="0 0 24 24"><path d="M4 7l5 5 3-3 8 8"/><path d="M20 12v5h-5"/></symbol>
+</svg>
+
+<div class="app" id="app">
+  <div class="banner">
+    <span>Welcome to Business Suite! You have 30 days left in your free trial.</span>
+    <button class="btn btn--subtle btn--sm banner__cta">Compare plans</button>
+  </div>
+
+  <nav class="nav">
+    <div class="nav__top"><button class="btn btn--icon" id="hamburger" aria-label="Collapse"><svg class="ico"><use href="#i-menu"/></svg></button><a class="btn btn--icon" href="desktop-settings.html" aria-label="Settings"><svg class="ico"><use href="#i-settings"/></svg></a></div>
+    <div class="nav__group"><div class="nav__group-title">My work</div>
+      <a class="nav__item" href="desktop-home.html"><svg class="ico"><use href="#i-home"/></svg><span>Home</span></a>
+      <a class="nav__item" href="desktop-dashboard.html"><svg class="ico"><use href="#i-dashboard"/></svg><span>Dashboard</span></a>
+      <a class="nav__item nav__item--active" href="desktop-analytics.html"><svg class="ico"><use href="#i-dashboard"/></svg><span>Analytics</span></a>
+      <a class="nav__item" href="desktop-accelerator.html"><svg class="ico"><use href="#i-rocket"/></svg><span>Sales accelerator</span></a>
+    </div>
+    <div class="nav__group"><div class="nav__group-title">Activities</div>
+      <a class="nav__item" href="desktop-calendar.html"><svg class="ico"><use href="#i-calendar"/></svg><span>Calendar</span></a>
+      <a class="nav__item" href="desktop-tasks.html"><svg class="ico"><use href="#i-tasks"/></svg><span>Tasks</span></a>
+      <a class="nav__item" href="desktop-calls.html"><svg class="ico"><use href="#i-phone"/></svg><span>Calls</span></a>
+    </div>
+    <div class="nav__group"><div class="nav__group-title">Pipeline</div>
+      <a class="nav__item" href="desktop-leads.html"><svg class="ico"><use href="#i-leads"/></svg><span>Leads</span></a>
+      <a class="nav__item" href="desktop-grid.html"><svg class="ico"><use href="#i-opportunities"/></svg><span>Opportunities</span></a>
+      <a class="nav__item" href="desktop-forecasts.html"><svg class="ico"><use href="#i-forecast"/></svg><span>Forecasts</span></a>
+    </div>
+    <div class="nav__group"><div class="nav__group-title">Customers</div>
+      <a class="nav__item" href="desktop-contacts.html"><svg class="ico"><use href="#i-contacts"/></svg><span>Contacts</span></a>
+      <a class="nav__item" href="desktop-accounts.html"><svg class="ico"><use href="#i-accounts"/></svg><span>Accounts</span></a>
+    </div>
+    <div class="nav__group"><div class="nav__group-title">Collateral</div>
+      <a class="nav__item" href="desktop-quotes.html"><svg class="ico"><use href="#i-quote"/></svg><span>Quotes</span></a>
+      <a class="nav__item" href="desktop-orders.html"><svg class="ico"><use href="#i-order"/></svg><span>Orders</span></a>
+      <a class="nav__item" href="desktop-invoices.html"><svg class="ico"><use href="#i-invoice"/></svg><span>Invoices</span></a>
+      <a class="nav__item" href="desktop-products.html"><svg class="ico"><use href="#i-product"/></svg><span>Products</span></a>
+    </div>
+    <div class="nav__group"><div class="nav__group-title">Service</div>
+      <a class="nav__item" href="desktop-cases.html"><svg class="ico"><use href="#i-case"/></svg><span>Cases</span></a>
+    </div>
+    <div class="nav__group"><div class="nav__group-title">Learn</div>
+      <a class="nav__item" href="desktop-resources.html"><svg class="ico"><use href="#i-resources"/></svg><span>Resources</span></a>
+    </div>
+  </nav>
+
+  <div class="app__content">
+    <div class="cmdbar">
+      <button class="btn btn--subtle"><svg class="ico"><use href="#i-save"/></svg> Save As</button>
+      <button class="btn btn--subtle"><svg class="ico"><use href="#i-calendar"/></svg> Last 30 days <svg class="ico ico--sm"><use href="#i-chev-down"/></svg></button>
+      <button class="btn btn--subtle"><svg class="ico"><use href="#i-refresh"/></svg> Refresh All</button>
+      <span class="cmdbar__spacer"></span>
+      <button class="btn btn--subtle"><svg class="ico"><use href="#i-report"/></svg> Export</button>
+      <button class="btn btn--subtle"><svg class="ico"><use href="#i-share"/></svg> Share</button>
+    </div>
+
+    <div class="dash">
+      <div class="dash__title">Analytics <svg class="ico ico--sm"><use href="#i-chev-down"/></svg></div>
+
+      <!-- KPI tiles -->
+      <div class="tiles">
+
+        <section class="tile">
+          <div class="tile__body" style="display:flex;align-items:center;gap:14px">
+            <span class="home-recent__tile home-recent__tile--teal" style="flex:0 0 auto"><svg class="ico"><use href="#i-revenue"/></svg></span>
+            <div>
+              <div class="subhead">Revenue</div>
+              <div style="font-size:26px;font-weight:700;line-height:1.1">$482,900</div>
+              <div style="color:#107c10;font-size:var(--fs-caption)">▲ 12.4% vs prev. period</div>
+            </div>
+          </div>
+        </section>
+
+        <section class="tile">
+          <div class="tile__body" style="display:flex;align-items:center;gap:14px">
+            <span class="home-recent__tile home-recent__tile--blue" style="flex:0 0 auto"><svg class="ico"><use href="#i-customers"/></svg></span>
+            <div>
+              <div class="subhead">New customers</div>
+              <div style="font-size:26px;font-weight:700;line-height:1.1">1,284</div>
+              <div style="color:#107c10;font-size:var(--fs-caption)">▲ 8.1% vs prev. period</div>
+            </div>
+          </div>
+        </section>
+
+        <section class="tile">
+          <div class="tile__body" style="display:flex;align-items:center;gap:14px">
+            <span class="home-recent__tile home-recent__tile--orange" style="flex:0 0 auto"><svg class="ico"><use href="#i-pct"/></svg></span>
+            <div>
+              <div class="subhead">Conversion</div>
+              <div style="font-size:26px;font-weight:700;line-height:1.1">3.92%</div>
+              <div style="color:#d83b01;font-size:var(--fs-caption)">▼ 0.3 pts vs prev. period</div>
+            </div>
+          </div>
+        </section>
+
+        <section class="tile">
+          <div class="tile__body" style="display:flex;align-items:center;gap:14px">
+            <span class="home-recent__tile home-recent__tile--purple" style="flex:0 0 auto"><svg class="ico"><use href="#i-churn"/></svg></span>
+            <div>
+              <div class="subhead">Churn</div>
+              <div style="font-size:26px;font-weight:700;line-height:1.1">2.1%</div>
+              <div style="color:#107c10;font-size:var(--fs-caption)">▼ 0.4 pts vs prev. period</div>
+            </div>
+          </div>
+        </section>
+
+      </div>
+
+      <div class="tiles">
+
+        <!-- Multi-series trend chart -->
+        <section class="tile tile--wide">
+          <div class="tile__head"><span class="tile__title">Revenue &amp; new customers trend</span><a class="tile__link">Show all <svg class="ico"><use href="#i-expand"/></svg></a></div>
+          <div class="tile__body">
+            <div class="legend" style="justify-content:flex-start;margin-bottom:8px">
+              <span class="legend__i"><span class="legend__sw" style="background:#0078d4"></span>Revenue</span>
+              <span class="legend__i"><span class="legend__sw" style="background:#d83b01"></span>New customers</span>
+            </div>
+            <svg viewBox="0 0 640 220" preserveAspectRatio="none" style="width:100%;height:220px;display:block">
+              <line x1="40" y1="20" x2="40" y2="190" stroke="var(--stroke,#e1dfdd)"/>
+              <line x1="40" y1="190" x2="630" y2="190" stroke="var(--stroke,#e1dfdd)"/>
+              <line x1="40" y1="148" x2="630" y2="148" stroke="var(--stroke,#e1dfdd)" stroke-dasharray="3 4"/>
+              <line x1="40" y1="106" x2="630" y2="106" stroke="var(--stroke,#e1dfdd)" stroke-dasharray="3 4"/>
+              <line x1="40" y1="64" x2="630" y2="64" stroke="var(--stroke,#e1dfdd)" stroke-dasharray="3 4"/>
+              <polyline fill="none" stroke="#0078d4" stroke-width="2.5" points="40,150 122,132 204,140 286,96 368,108 450,70 532,58 614,38"/>
+              <polyline fill="none" stroke="#d83b01" stroke-width="2.5" points="40,172 122,160 204,166 286,150 368,158 450,140 532,132 614,118"/>
+              <g fill="#0078d4"><circle cx="40" cy="150" r="3"/><circle cx="204" cy="140" r="3"/><circle cx="368" cy="108" r="3"/><circle cx="532" cy="58" r="3"/><circle cx="614" cy="38" r="3"/></g>
+              <g fill="#d83b01"><circle cx="40" cy="172" r="3"/><circle cx="204" cy="166" r="3"/><circle cx="368" cy="158" r="3"/><circle cx="532" cy="132" r="3"/><circle cx="614" cy="118" r="3"/></g>
+              <g fill="var(--text-2,#605e5c)" font-size="11">
+                <text x="36" y="205">W1</text><text x="118" y="205">W2</text><text x="200" y="205">W3</text><text x="282" y="205">W4</text><text x="364" y="205">W5</text><text x="446" y="205">W6</text><text x="528" y="205">W7</text><text x="606" y="205">W8</text>
+              </g>
+            </svg>
+          </div>
+          <div class="tile__foot"><span>Weekly · last 8 weeks</span><span>Updated at 9:42 AM</span></div>
+        </section>
+
+        <!-- Conversion funnel -->
+        <section class="tile">
+          <div class="tile__head"><span class="tile__title">Conversion funnel</span><a class="tile__link">Show all <svg class="ico"><use href="#i-expand"/></svg></a></div>
+          <div class="tile__body">
+            <div style="display:flex;flex-direction:column;gap:8px">
+              <div style="display:flex;align-items:center;gap:10px"><div style="height:26px;width:100%;background:#0a2a5e;border-radius:2px"></div><span style="flex:0 0 60px;text-align:right;font-size:var(--fs-caption)">48,200</span></div>
+              <div style="display:flex;align-items:center;gap:10px"><div style="height:26px;width:74%;background:#0078d4;border-radius:2px"></div><span style="flex:0 0 60px;text-align:right;font-size:var(--fs-caption)">35,600</span></div>
+              <div style="display:flex;align-items:center;gap:10px"><div style="height:26px;width:41%;background:#008272;border-radius:2px"></div><span style="flex:0 0 60px;text-align:right;font-size:var(--fs-caption)">19,800</span></div>
+              <div style="display:flex;align-items:center;gap:10px"><div style="height:26px;width:18%;background:#107c10;border-radius:2px"></div><span style="flex:0 0 60px;text-align:right;font-size:var(--fs-caption)">8,650</span></div>
+              <div style="display:flex;align-items:center;gap:10px"><div style="height:26px;width:8%;background:#5c2e91;border-radius:2px"></div><span style="flex:0 0 60px;text-align:right;font-size:var(--fs-caption)">1,890</span></div>
+            </div>
+            <div class="legend" style="justify-content:flex-start;margin-top:12px;flex-direction:column;gap:4px;align-items:flex-start">
+              <span class="legend__i"><span class="legend__sw" style="background:#0a2a5e"></span>Visited</span>
+              <span class="legend__i"><span class="legend__sw" style="background:#0078d4"></span>Viewed product</span>
+              <span class="legend__i"><span class="legend__sw" style="background:#008272"></span>Added to cart</span>
+              <span class="legend__i"><span class="legend__sw" style="background:#107c10"></span>Checkout</span>
+              <span class="legend__i"><span class="legend__sw" style="background:#5c2e91"></span>Purchased</span>
+            </div>
+          </div>
+          <div class="tile__foot"><span>3.92% end-to-end</span><span>Page 1</span></div>
+        </section>
+
+        <!-- Top products / channels table -->
+        <section class="tile tile--wide">
+          <div class="tile__head"><span class="tile__title">Top products &amp; channels</span><a class="tile__link">Show all <svg class="ico"><use href="#i-expand"/></svg></a></div>
+          <div class="tile__body" style="padding:0">
+            <table class="home-mini"><thead><tr><th>Product</th><th>Channel</th><th>Orders</th><th>Revenue</th><th>Share</th></tr></thead>
+            <tbody>
+              <tr><td><a>Aurora Wireless Earbuds</a></td><td>Organic search</td><td>1,204</td><td>$98,400</td><td>20.4%</td></tr>
+              <tr><td><a>Helix Standing Desk</a></td><td>Paid social</td><td>642</td><td>$86,700</td><td>18.0%</td></tr>
+              <tr><td><a>Nimbus Smart Lamp</a></td><td>Email</td><td>1,510</td><td>$61,250</td><td>12.7%</td></tr>
+              <tr><td><a>Vertex Travel Backpack</a></td><td>Referral</td><td>988</td><td>$54,300</td><td>11.2%</td></tr>
+              <tr><td><a>Lumen Coffee Grinder</a></td><td>Direct</td><td>1,332</td><td>$47,900</td><td>9.9%</td></tr>
+              <tr><td><a>Cobalt Mechanical Keyboard</a></td><td>Paid search</td><td>754</td><td>$42,150</td><td>8.7%</td></tr>
+            </tbody></table>
+          </div>
+          <div class="tile__foot"><span>1 - 6 of 38</span><span>Page 1 →</span></div>
+        </section>
+
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  document.getElementById('hamburger').addEventListener('click', () =>
+    document.getElementById('app').classList.toggle('app--collapsed'));
+</script>
+</body>
+</html>

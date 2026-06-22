@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inventory | SalesOS</title>
+<link rel="stylesheet" href="../slds.css">
+<script src="../sf.js" defer></script>
+</head>
+<body data-app="supply" data-tab="Inventory">
+<div id="sf-main" class="sf-main">
+
+  <div class="sf-card">
+    <div class="sf-listhead" style="border:0;border-bottom:1px solid var(--sf-border);border-radius:0">
+      <span class="sf-objicon sf-objicon--lg sf-objicon--product"><svg class="i" viewBox="0 0 24 24"><path d="M12 3l8 4-8 4-8-4 8-4z"/><path d="M4 7v10l8 4 8-4V7M12 11v10"/></svg></span>
+      <div><div class="sf-pagehead__eyebrow">Inventory</div>
+        <div class="sf-listhead__view">Stock on Hand <svg class="i" viewBox="0 0 24 24" style="width:14px;height:14px"><path d="M5 9l7 7 7-7"/></svg></div></div>
+      <div class="sf-listtools">
+        <button class="sf-btn">Adjust Stock</button>
+        <button class="sf-btn">Transfer</button>
+        <button class="sf-btn">Export</button>
+        <button class="sf-btn">Refresh</button>
+      </div>
+    </div>
+    <div style="display:flex;align-items:center;gap:8px;padding:7px 14px;border-bottom:1px solid var(--sf-border)">
+      <span class="sf-listhead__meta">8 items • Updated a few seconds ago</span>
+      <span class="sf-search-list" style="margin-left:auto"><svg class="i" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M20 20l-4.4-4.4"/></svg><input data-list-search placeholder="Search this list..."></span>
+      <button class="sf-btn sf-btn--icon">⚙</button>
+      <button class="sf-btn sf-btn--icon">⟳</button>
+      <button class="sf-btn sf-btn--icon">▦</button>
+      <button class="sf-btn sf-btn--icon">⌕</button>
+    </div>
+    <div style="overflow:auto">
+      <table class="sf-table">
+        <thead><tr>
+          <th class="sf-check"><span class="sf-cbx"></span></th>
+          <th>Product <svg class="i caret" viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></svg></th>
+          <th>SKU <svg class="i caret" viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></svg></th>
+          <th class="num">On Hand <svg class="i caret" viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></svg></th>
+          <th class="num">Reserved <svg class="i caret" viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></svg></th>
+          <th class="num">Available <svg class="i caret" viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></svg></th>
+          <th>Location <svg class="i caret" viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></svg></th>
+          <th class="num">Reorder Point <svg class="i caret" viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></svg></th>
+          <th class="sf-check"></th>
+        </tr></thead>
+        <tbody>
+          <tr><td class="sf-check"><span class="sf-cbx"></span></td><td><a href="#">Café Lite Espresso Machine</a></td><td>CL-100</td><td class="num">142</td><td class="num">24</td><td class="num">118</td><td>Aisle A · Bin 12</td><td class="num">40</td><td class="sf-rowmenu">▾</td></tr>
+          <tr><td class="sf-check"><span class="sf-cbx"></span></td><td><a href="#">Airpot Duo Coffee Maker</a></td><td>AP-200</td><td class="num">38</td><td class="num">12</td><td class="num" style="color:#b45309">26 · Low</td><td>Aisle A · Bin 18</td><td class="num">30</td><td class="sf-rowmenu">▾</td></tr>
+          <tr><td class="sf-check"><span class="sf-cbx"></span></td><td><a href="#">Café BG-1 Grinder</a></td><td>BG-1</td><td class="num">96</td><td class="num">8</td><td class="num">88</td><td>Aisle B · Bin 04</td><td class="num">25</td><td class="sf-rowmenu">▾</td></tr>
+          <tr><td class="sf-check"><span class="sf-cbx"></span></td><td><a href="#">Airpot XL Coffee Maker</a></td><td>AP-400</td><td class="num">61</td><td class="num">15</td><td class="num">46</td><td>Aisle A · Bin 22</td><td class="num">35</td><td class="sf-rowmenu">▾</td></tr>
+          <tr><td class="sf-check"><span class="sf-cbx"></span></td><td><a href="#">Café Duo Espresso Machine</a></td><td>CL-200</td><td class="num">17</td><td class="num">9</td><td class="num" style="color:#b45309">8 · Low</td><td>Aisle A · Bin 09</td><td class="num">20</td><td class="sf-rowmenu">▾</td></tr>
+          <tr><td class="sf-check"><span class="sf-cbx"></span></td><td><a href="#">Café Pro Grinder</a></td><td>BG-3</td><td class="num">73</td><td class="num">11</td><td class="num">62</td><td>Aisle B · Bin 07</td><td class="num">30</td><td class="sf-rowmenu">▾</td></tr>
+          <tr><td class="sf-check"><span class="sf-cbx"></span></td><td><a href="#">Airpot Mini Coffee Maker</a></td><td>AP-100</td><td class="num">204</td><td class="num">30</td><td class="num">174</td><td>Aisle A · Bin 02</td><td class="num">50</td><td class="sf-rowmenu">▾</td></tr>
+          <tr><td class="sf-check"><span class="sf-cbx"></span></td><td><a href="#">Barista Starter Filter Pack</a></td><td>FP-50</td><td class="num">488</td><td class="num">52</td><td class="num">436</td><td>Aisle C · Bin 14</td><td class="num">100</td><td class="sf-rowmenu">▾</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+</div>
+</body>
+</html>

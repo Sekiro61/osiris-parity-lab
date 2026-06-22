@@ -1,0 +1,500 @@
+/* ============================================================
+   Business Suite — VIEWS (view-specific classes)
+   Holds Calendar + Forecast layouts that components.css lacks.
+   Uses ONLY tokens.css variables. Flat, hairline, Fluent radii.
+   ============================================================ */
+
+/* ===================== CALENDAR ===================== */
+.cal{
+  display:flex;flex-direction:column;gap:var(--s-3);
+  background:var(--bg);border:1px solid var(--stroke);border-radius:var(--r-card);
+  box-shadow:var(--depth-4);padding:var(--s-4);min-width:0;
+}
+
+/* head: month title + Today + prev/next + Day/Week/Month switch */
+.cal__head{display:flex;align-items:center;gap:var(--s-3);flex-wrap:wrap}
+.cal__month{font-size:var(--fs-title3);font-weight:var(--fw-semibold);color:var(--text)}
+.cal__nav{display:flex;align-items:center;gap:2px}
+.cal__nav .btn{height:32px}
+.cal__switch{
+  display:inline-flex;align-items:center;margin-left:auto;
+  border:1px solid var(--stroke-strong);border-radius:var(--r-sm);overflow:hidden;
+}
+.cal__switch button{
+  height:30px;padding:0 var(--s-3);border:0;background:transparent;
+  color:var(--text-2);font-size:var(--fs-body);font-family:var(--font);
+  border-left:1px solid var(--stroke-strong);
+}
+.cal__switch button:first-child{border-left:0}
+.cal__switch button:hover{background:var(--bg-hover);color:var(--text)}
+.cal__switch button[aria-pressed="true"],
+.cal__switch button.is-active{
+  background:var(--accent-selected-bg);color:var(--accent);font-weight:var(--fw-semibold);
+}
+
+/* grid: 7 columns, hairline gaps revealing the stroke colour underneath */
+.cal__grid{
+  display:grid;grid-template-columns:repeat(7,1fr);
+  gap:1px;background:var(--stroke);border:1px solid var(--stroke);
+  border-radius:var(--r-md);overflow:hidden;
+}
+
+/* weekday header cell */
+.cal__dow{
+  background:var(--bg);padding:var(--s-2) var(--s-2);
+  font-size:var(--fs-caption);font-weight:var(--fw-semibold);
+  color:var(--text-2);text-align:center;
+}
+
+/* day cell */
+.cal__cell{
+  display:flex;flex-direction:column;gap:var(--s-1);
+  min-height:110px;background:var(--bg);padding:6px;min-width:0;
+}
+.cal__cell--muted{color:var(--text-3)}
+.cal__cell--muted .cal__date{color:var(--text-3)}
+.cal__cell--today{
+  background:var(--accent-selected-bg);
+  box-shadow:inset 0 0 0 1px var(--accent);
+}
+
+/* day number */
+.cal__date{
+  font-size:var(--fs-caption);font-weight:var(--fw-semibold);
+  color:var(--text);align-self:flex-start;line-height:1.2;
+}
+.cal__cell--today .cal__date{color:var(--accent)}
+
+/* activity pill */
+.cal__chip{
+  display:flex;align-items:center;gap:6px;
+  height:20px;padding:0 8px;border-radius:var(--r-pill);
+  font-size:var(--fs-caption);line-height:1;
+  background:var(--accent-selected-bg);color:var(--accent);
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.cal__chip::before{
+  content:"";width:6px;height:6px;border-radius:50%;
+  background:currentColor;flex:none;
+}
+/* variants — token-derived soft tints (text in the semantic colour,
+   fill a faint wash via colour-mix toward the surface) */
+.cal__chip--call{color:var(--warm);background:color-mix(in srgb,var(--warm) 12%,var(--bg))}
+.cal__chip--mail{color:var(--accent);background:var(--accent-selected-bg)}
+.cal__chip--task{color:var(--success);background:color-mix(in srgb,var(--success) 12%,var(--bg))}
+.cal__chip--meet{color:#5c2e91;background:color-mix(in srgb,#5c2e91 12%,var(--bg))}
+
+/* "+2 more" overflow row */
+.cal__more{
+  font-size:var(--fs-caption);color:var(--text-2);
+  padding:0 4px;cursor:pointer;
+}
+.cal__more:hover{color:var(--accent)}
+
+/* ===================== FORECAST ===================== */
+.fc-table{
+  width:100%;border-collapse:collapse;font-size:var(--fs-body);
+  background:var(--bg);color:var(--text);
+}
+.fc-table thead th{
+  text-align:left;font-weight:var(--fw-semibold);color:var(--text);
+  padding:8px 12px;border-bottom:1px solid var(--stroke-strong);
+  position:sticky;top:0;background:var(--bg);white-space:nowrap;
+}
+.fc-table td{
+  padding:0 12px;height:var(--h-gridrow);
+  border-bottom:1px solid var(--stroke);vertical-align:middle;
+}
+.fc-table tbody tr:hover{background:var(--bg-hover)}
+
+/* category / owner group header row — subtle shaded band */
+.fc-group td,
+.fc-group{
+  background:var(--bg-hover);
+  font-weight:var(--fw-semibold);color:var(--text);
+}
+.fc-group td{
+  height:36px;border-bottom:1px solid var(--stroke-strong);
+  font-size:13px;
+}
+.fc-group .fc-amt{color:var(--text)}
+
+/* thin horizontal progress bar */
+.fc-bar{
+  position:relative;height:6px;width:100%;min-width:80px;
+  background:var(--stroke);border-radius:var(--r-pill);overflow:hidden;
+}
+.fc-bar__fill,
+.fc-bar > span{
+  position:absolute;top:0;left:0;bottom:0;
+  background:var(--accent);border-radius:var(--r-pill);
+  /* width set inline, e.g. style="width:64%" */
+}
+
+/* coverage cell: bar + multiplier label side by side */
+.fc-table td:last-child{display:flex;align-items:center;gap:8px}
+.fc-bar__pct{
+  font-size:var(--fs-caption);color:var(--text-2);
+  font-variant-numeric:tabular-nums;flex:none;
+}
+
+/* total / summary row */
+.fc-total td{
+  font-weight:var(--fw-semibold);color:var(--text);
+  border-top:1px solid var(--stroke-strong);border-bottom:0;
+  background:var(--bg-hover);
+}
+
+/* right-aligned tabular money */
+.fc-amt{
+  text-align:right;font-variant-numeric:tabular-nums;
+  white-space:nowrap;color:var(--text);
+}
+
+/* ===================== CALLS ===================== */
+/* direction cell: icon + label, semantic tint (outgoing=accent, incoming=success) */
+.dir{display:inline-flex;align-items:center;gap:6px;color:var(--accent);white-space:nowrap}
+.dir .ico{color:currentColor}
+.dir--in{color:var(--success)}
+
+/* ===================== RESOURCES ===================== */
+/* simple landing surface: heading + intro above a responsive card grid */
+.dash{padding:var(--s-5) var(--s-5)}
+.dash__title{
+  font-size:var(--fs-title);font-weight:var(--fw-semibold);
+  color:var(--text);margin:0 0 var(--s-2);line-height:1.2;
+}
+.dash__sub{
+  font-size:var(--fs-subtitle);color:var(--text-2);
+  margin:0 0 var(--s-5);max-width:60ch;line-height:var(--lh);
+}
+/* card body copy + "Learn more" call to action */
+.card__body p{margin:0 0 var(--s-3);color:var(--text-2);line-height:var(--lh)}
+.card__link{
+  display:inline-block;color:var(--accent-link);font-weight:var(--fw-semibold);
+}
+.card__link:hover{color:var(--accent-hover)}
+
+/* ===================== RESPONSIVE (activity screens) ===================== */
+/* Below ~700px the fixed 230px nav + 7-fraction calendar grid get crushed.
+   Collapse the nav to icons (mirrors .app--collapsed in components.css) and
+   reflow the calendar so cells stay usable / the month can scroll. */
+@media (max-width:700px){
+  .app{grid-template-columns:var(--nav-w-collapsed) 1fr}
+  .nav__group-title,.nav__item span{display:none}
+  .nav__item{justify-content:center;padding:0;gap:0}
+
+  /* let a wide month grid scroll instead of crushing columns */
+  .cal{overflow-x:auto}
+  .cal__grid{min-width:560px}
+  .cal__cell{min-height:84px}
+  .cal__chip{height:18px;padding:0 6px}
+}
+
+/* ===================== SETTINGS ===================== */
+/* two-pane: left section list + right content */
+.set{display:flex;gap:var(--s-5);align-items:flex-start;min-width:0}
+
+/* left section navigation */
+.set__nav{
+  display:flex;flex-direction:column;gap:2px;
+  width:220px;flex:none;
+}
+.set__navitem{
+  display:flex;align-items:center;gap:var(--s-2);
+  height:var(--h-navitem);padding:0 var(--s-3);
+  border-left:2px solid transparent;border-radius:var(--r-md);
+  color:var(--text-2);font-size:var(--fs-body);
+  cursor:pointer;white-space:nowrap;
+}
+.set__navitem:hover{background:var(--bg-hover);color:var(--text)}
+.set__navitem.is-active{
+  border-left-color:var(--accent);
+  background:var(--accent-selected-bg);color:var(--accent);
+  font-weight:var(--fw-semibold);border-radius:0 var(--r-md) var(--r-md) 0;
+}
+
+/* right content pane */
+.set__pane{flex:1;min-width:0;display:flex;flex-direction:column;gap:var(--s-4)}
+
+/* a card-ish block with heading */
+.set__section{
+  background:var(--bg);border:1px solid var(--stroke);border-radius:var(--r-card);
+  box-shadow:var(--depth-4);padding:var(--s-5);min-width:0;
+}
+.set__section > h3,
+.set__section__title{
+  margin:0 0 var(--s-1);
+  font-size:var(--fs-title3);font-weight:var(--fw-semibold);color:var(--text);line-height:1.2;
+}
+
+/* label left + control right, hairline divider */
+.set__row{
+  display:flex;align-items:center;justify-content:space-between;gap:var(--s-4);
+  padding:var(--s-3) 0;border-bottom:1px solid var(--stroke);min-width:0;
+}
+.set__row:last-child{border-bottom:0}
+.set__row > :first-child{min-width:0}
+
+/* muted help text */
+.set__hint{
+  display:block;margin-top:2px;
+  font-size:var(--fs-caption);color:var(--text-2);line-height:var(--lh);
+}
+
+/* narrow viewports: stack the two-pane, lay the section nav out as a scrollable
+   row, and let row controls drop below their labels so the fixed-width fields
+   (inline width:240px/200px) shrink to fit instead of forcing horizontal overflow */
+@media (max-width:760px){
+  .set{flex-direction:column;gap:var(--s-4)}
+  .set__nav{flex-direction:row;width:auto;overflow-x:auto;gap:var(--s-1)}
+  .set__navitem{border-left:0;border-radius:var(--r-md)}
+  .set__navitem.is-active{border-left:0;border-radius:var(--r-md)}
+  .set__row{flex-direction:column;align-items:stretch;gap:var(--s-2)}
+  .set__row .field{width:100% !important;max-width:240px}
+}
+
+/* ===================== TOGGLE SWITCH ===================== */
+.toggle{
+  position:relative;display:inline-flex;flex:none;
+  width:40px;height:22px;border-radius:var(--r-pill);
+  background:var(--stroke-strong);cursor:pointer;
+  transition:background var(--motion) var(--ease);
+}
+.toggle input{
+  position:absolute;opacity:0;width:0;height:0;margin:0;pointer-events:none;
+}
+.toggle__dot{
+  position:absolute;top:2px;left:2px;
+  width:18px;height:18px;border-radius:50%;
+  background:var(--bg);box-shadow:var(--depth-4);
+  transition:transform var(--motion) var(--ease);
+}
+.toggle.is-on{background:var(--accent)}
+.toggle.is-on .toggle__dot{transform:translateX(18px)}
+
+/* ===================== ACCENT SWATCH ===================== */
+.set__swatches{display:flex;align-items:center;gap:var(--s-3);flex-wrap:wrap}
+.set__sw{
+  width:28px;height:28px;border-radius:50%;flex:none;cursor:pointer;
+  box-shadow:0 0 0 2px var(--bg),0 0 0 3px var(--stroke-strong);
+  transition:box-shadow var(--motion-fast) var(--ease);
+}
+.set__sw.is-sel{
+  box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--accent);
+}
+
+/* ===================== SEARCH RESULTS ===================== */
+.sr{display:flex;flex-direction:column;gap:var(--s-5);min-width:0}
+
+/* one entity group */
+.sr__group{display:flex;flex-direction:column;gap:var(--s-1);margin-bottom:var(--s-4)}
+.sr__group:last-child{margin-bottom:0}
+
+/* group head: entity icon + "Accounts (2)" + "View all" link */
+.sr__ghead{
+  display:flex;align-items:center;gap:var(--s-2);
+  padding:0 var(--s-2) var(--s-1);
+  font-size:var(--fs-caption);font-weight:var(--fw-semibold);
+  color:var(--text-2);text-transform:uppercase;letter-spacing:.04em;
+}
+.sr__ghead .ico{color:var(--text-2)}
+.sr__ghead a,
+.sr__viewall{
+  margin-left:auto;color:var(--accent-link);font-weight:var(--fw-semibold);
+  text-transform:none;letter-spacing:0;
+}
+
+/* result row: avatar/tile + name link + sub + meta (reuses listitem look) */
+.sr__item{
+  display:flex;align-items:center;gap:var(--s-3);
+  height:var(--h-gridrow);padding:0 var(--s-2);
+  border-radius:var(--r-md);min-width:0;cursor:pointer;
+}
+.sr__item:hover{background:var(--bg-hover)}
+.sr__item .avatar,
+.sr__item .tile{flex:none}
+.sr__item__name{
+  color:var(--accent-link);font-weight:var(--fw-semibold);
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.sr__item__sub{
+  color:var(--text-2);font-size:var(--fs-caption);
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;
+}
+.sr__item__meta{
+  margin-left:auto;flex:none;
+  color:var(--text-3);font-size:var(--fs-caption);
+  font-variant-numeric:tabular-nums;white-space:nowrap;
+}
+
+/* ===================== NOT FOUND (404) ===================== */
+.notfound{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  text-align:center;gap:var(--s-3);
+  min-height:60vh;padding:var(--s-7) var(--s-5);min-width:0;
+}
+.notfound__icon{
+  width:56px;height:56px;color:var(--text-3);margin-bottom:var(--s-2);
+}
+.notfound__code{
+  font-size:96px;line-height:1;font-weight:var(--fw-semibold);
+  color:var(--text-3);letter-spacing:-.02em;
+  font-variant-numeric:tabular-nums;margin:0;
+}
+.notfound__title{
+  margin:var(--s-2) 0 0;
+  font-size:var(--fs-title);font-weight:var(--fw-semibold);
+  color:var(--text);line-height:1.2;
+}
+.notfound__sub{
+  margin:0;font-size:var(--fs-subtitle);color:var(--text-2);
+  max-width:48ch;line-height:var(--lh);
+}
+.notfound__actions{
+  display:flex;align-items:center;gap:var(--s-3);flex-wrap:wrap;
+  justify-content:center;margin-top:var(--s-4);
+}
+
+/* ===================== SKELETON ===================== */
+.skel{
+  display:block;border-radius:var(--r-md);
+  background:linear-gradient(
+    90deg,
+    var(--stroke) 0%,
+    var(--bg-hover) 50%,
+    var(--stroke) 100%
+  );
+  background-size:200% 100%;
+  animation:skel-shimmer 1.3s linear infinite;
+}
+.skel--line{height:12px;width:100%}
+.skel--title{height:20px;width:40%}
+.skel--avatar{width:32px;height:32px;border-radius:50%;flex:none}
+.skel--card{height:96px;width:100%;border-radius:var(--r-card)}
+
+@keyframes skel-shimmer{
+  0%{background-position:200% 0}
+  100%{background-position:-200% 0}
+}
+
+/* ===================== EMPTY STATE (list view) ===================== */
+.emptystate{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:var(--s-3);text-align:center;
+  padding:var(--s-8) var(--s-4);min-height:340px;
+}
+.emptystate__art{
+  display:flex;align-items:center;justify-content:center;
+  width:96px;height:96px;border-radius:50%;
+  background:var(--accent-selected-bg);margin-bottom:var(--s-2);
+}
+.emptystate__art .ico{width:44px;height:44px;color:var(--accent)}
+.emptystate__title{
+  font-size:var(--fs-subtitle);font-weight:var(--fw-semibold);color:var(--text);
+}
+.emptystate__sub{
+  font-size:var(--fs-body);color:var(--text-2);max-width:340px;line-height:1.5;
+}
+.emptystate__cta{margin-top:var(--s-3)}
+
+/* ============================================================
+   MOBILE VIEWS — phone-width view bodies (tokens only, flat,
+   hairline, Fluent radii, no hover-underline). Mirror the
+   desktop views above but tuned for a single 1-column column.
+   ============================================================ */
+
+/* ===================== MOBILE KPI TILES ===================== */
+/* 2-up grid; 1px gaps reveal the stroke colour as hairline rules */
+.m-kpis{
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:1px;background:var(--stroke);margin:0 16px;
+  border:1px solid var(--stroke);border-radius:var(--r-card);overflow:hidden;
+}
+.m-kpi{background:var(--bg);padding:14px;min-width:0}
+.m-kpi__label{
+  font-size:12px;color:var(--text-2);line-height:1.2;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.m-kpi__value{
+  font-size:24px;font-weight:var(--fw-bold);color:var(--text);
+  line-height:1.2;margin-top:4px;font-variant-numeric:tabular-nums;
+}
+
+/* ===================== MOBILE AGENDA (calendar) ===================== */
+.m-agenda{padding:0 0 8px;min-width:0}
+/* date header — sticks under the app bar while its items scroll past */
+.m-agenda__day{
+  position:sticky;top:0;z-index:1;
+  background:var(--bg);
+  font-size:13px;color:var(--text-2);font-weight:var(--fw-semibold);
+  padding:12px 16px 4px;
+}
+/* time col + colour dot + title/sub, hairline divider below */
+.m-agenda__item{
+  display:flex;align-items:flex-start;gap:10px;
+  padding:10px 16px;border-bottom:1px solid var(--stroke);min-width:0;
+}
+.m-agenda__time{
+  width:52px;flex:none;
+  font-size:13px;color:var(--text-2);line-height:1.4;
+  font-variant-numeric:tabular-nums;
+}
+.m-agenda__dot{
+  width:8px;height:8px;border-radius:50%;flex:none;
+  margin-top:5px;background:var(--text-3);
+}
+.m-agenda__dot--call{background:var(--accent)}
+.m-agenda__dot--mail{background:var(--warm)}
+.m-agenda__dot--meet{background:var(--success)}
+.m-agenda__dot--task{background:#5c2e91}
+.m-agenda__t{
+  font-size:15px;color:var(--text);line-height:1.3;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.m-agenda__s{
+  font-size:13px;color:var(--text-2);line-height:1.3;margin-top:1px;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;
+}
+
+/* ===================== MOBILE FORECAST ===================== */
+/* owner + amount + thin coverage bar in one row */
+.m-fc-row{
+  display:flex;align-items:center;gap:12px;
+  padding:10px 16px;border-bottom:1px solid var(--stroke);min-width:0;
+}
+.m-fc-row > :first-child{min-width:0;flex:1;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--text)}
+.m-fc-bar{
+  position:relative;height:6px;width:72px;flex:none;
+  background:var(--stroke);border-radius:var(--r-pill);overflow:hidden;
+}
+.m-fc-bar__fill{
+  position:absolute;top:0;left:0;bottom:0;
+  background:var(--accent);border-radius:var(--r-pill);
+  /* width set inline, e.g. style="width:64%" */
+}
+
+/* ===================== MOBILE WORK LIST (accelerator) ===================== */
+.m-wl{display:flex;flex-direction:column;min-width:0}
+/* each suggestion is a depth-4 card with a hairline border */
+.m-wl-item{
+  background:var(--bg);border:1px solid var(--stroke);border-radius:var(--r-card);
+  box-shadow:var(--depth-4);padding:14px;margin:0 16px 12px;min-width:0;
+}
+/* head: icon tile + title + small status badge */
+.m-wl-item__head{
+  display:flex;align-items:center;gap:10px;min-width:0;
+}
+.m-wl-item__head .tile{flex:none}
+.m-wl-item__head > .m-wl-item__t,
+.m-wl-item__head > :nth-child(2){
+  flex:1;min-width:0;font-size:15px;font-weight:var(--fw-semibold);color:var(--text);
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.m-wl-item__head .badge{margin-left:auto;flex:none}
+.m-wl-item__why{
+  font-size:14px;color:var(--text-2);line-height:1.4;margin-top:8px;
+}
+.m-wl-item__act{margin-top:12px}
+.m-wl-item__act .btn--outline{width:100%}

@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Something went wrong | SalesOS</title>
+<link rel="stylesheet" href="../slds.css">
+<style>
+  .sys{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:32px;background:var(--sf-bg)}
+  .sys__logo{width:54px;height:26px;margin-bottom:28px}
+  .sys__logo svg{width:100%;height:100%;display:block}
+  .sys__glyph{width:88px;height:88px;border-radius:50%;background:var(--sf-selected);color:var(--sf-brand);display:flex;align-items:center;justify-content:center;margin-bottom:22px}
+  .sys__glyph .i{width:46px;height:46px;stroke-width:1.5}
+  .sys__code{font-size:48px;font-weight:300;line-height:1;color:var(--sf-brand);letter-spacing:-.02em}
+  .sys__title{font-size:24px;font-weight:700;margin:8px 0 6px;color:var(--sf-text)}
+  .sys__sub{font-size:14px;color:var(--sf-text-weak);max-width:460px;line-height:1.5;margin:0 auto 28px}
+  .sys__actions{display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:center}
+  .sys__foot{margin-top:40px;font-size:12px;color:var(--sf-text-weakest)}
+</style>
+</head>
+<body style="background:var(--sf-bg)">
+  <div class="sys">
+    <span class="sys__logo"><svg viewBox="0 0 102 48" preserveAspectRatio="xMidYMid meet" aria-label="Osiris"><path fill-rule="evenodd" clip-rule="evenodd" d="M65.5385 33.0769C62.3077 33.8461 58.4182 34.0121 58.4182 34.0121C64.1281 30.4405 67.6923 12 48.5048 10.417C41.878 9.87029 31.7088 11.9064 26.4189 14.1523C28.7202 9.65426 33.3751 4.0056 35.5382 1.85777C40.7866 0.447716 45.2491 0 48.5048 0C57.9461 0 66.2007 4.23851 70.9231 12.6154C74.1785 18.3901 72.0534 28.2038 71.3846 30.9231C71.3846 30.9231 68.7692 32.3077 65.5385 33.0769ZM30.4368 3.53846C25.1735 9.71068 17.9598 16.0637 14.634 23.8462C23.1312 36.6478 31.9705 44.8559 41.1996 47.6923C22.8856 45.9294 5.66479 31 0 23.8462C9.64323 13.9017 21.9827 7.00457 30.4368 3.53846Z" fill="#2B88D8"/><path fill-rule="evenodd" clip-rule="evenodd" d="M35.6925 14.9231C38.9233 14.1539 42.8128 13.9879 42.8128 13.9879C37.1029 17.5595 33.5387 36 52.7262 37.583C59.3529 38.1297 69.5221 36.0936 74.8121 33.8477C72.5108 38.3457 67.8558 43.9944 65.6928 46.1422C60.4444 47.5523 55.9819 48 52.7262 48C43.2849 48 35.0302 43.7615 30.3079 35.3846C27.0525 29.6099 29.1776 19.7962 29.8463 17.0769C29.8463 17.0769 32.4617 15.6923 35.6925 14.9231ZM70.7941 44.4615C76.0574 38.2893 83.2712 31.9363 86.5969 24.1538C78.0997 11.3522 69.2605 3.14405 60.0314 0.307693C78.3454 2.07056 95.5662 17 101.231 24.1538C91.5877 34.0983 79.2483 40.9954 70.7941 44.4615Z" fill="#2B88D8"/><circle cx="50.6753" cy="24.0481" r="8.30987" fill="#0F5BA0"/></svg></span>
+
+    <div class="sys__glyph"><svg class="i" viewBox="0 0 24 24"><path d="M12 8v5"/><path d="M12 16.5v.01"/><path d="M10.3 3.9 2.4 18a2 2 0 0 0 1.7 3h15.8a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg></div>
+
+    <p class="sys__code">500</p>
+    <h1 class="sys__title">Something went wrong</h1>
+    <p class="sys__sub">An unexpected error occurred while loading this page. Try again in a moment &mdash; and if it keeps happening, let us know so we can take a look.</p>
+
+    <div class="sys__actions">
+      <button class="sf-btn sf-btn--brand" onclick="location.reload()">Retry</button>
+      <a class="sf-btn" href="home.html">Back to Home</a>
+      <a class="sf-btn" href="#">Report a problem</a>
+    </div>
+
+    <div class="sys__foot">Osiris Business OS</div>
+  </div>
+</body>
+</html>

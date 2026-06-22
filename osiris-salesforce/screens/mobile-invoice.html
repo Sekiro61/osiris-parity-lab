@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Invoice | SalesOS mobile</title>
+<link rel="stylesheet" href="../slds.css">
+<link rel="stylesheet" href="../slds-mobile.css">
+<script src="../sf-mobile.js" defer></script>
+</head>
+<body data-mscreen="invoice" data-title="Invoice" data-area="more" data-type="record" data-back="mobile-invoices.html">
+<main id="sf-m-main" class="m-body">
+
+  <div class="m-rechead">
+    <span class="sf-objicon sf-objicon--lg sf-objicon--invoice"><svg class="i" viewBox="0 0 24 24"><path d="M6 3h12v18l-2-1.4L14 21l-2-1.4L10 21l-2-1.4L6 21V3z"/><path d="M9 8h6M9 12h6"/></svg></span>
+    <div style="flex:1;min-width:0">
+      <div class="m-rechead__eyebrow">Invoice</div>
+      <div class="m-rechead__title">INV-3001</div>
+      <div class="m-rechead__facts">
+        <div><div class="m-fact__l">Account</div><div class="m-fact__v">Northwind Traders</div></div>
+        <div><div class="m-fact__l">Status</div><div class="m-fact__v">Billed</div></div>
+        <div><div class="m-fact__l">Balance</div><div class="m-fact__v">CA$33,800.00</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="m-qa">
+    <a class="m-qabtn" href="#"><span class="m-qabtn__ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l4.2-1L19 8.2 15.8 5 5 15.8 4 20z"/></svg></span>Edit</a>
+    <a class="m-qabtn" href="#"><span class="m-qabtn__ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5v11M8.5 7L12 3.5 15.5 7"/><path d="M7 10.5H5.5v9h13v-9H17"/></svg></span>Send</a>
+    <a class="m-qabtn" href="#"><span class="m-qabtn__ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5v9M14.5 9.5h-3.7a1.8 1.8 0 0 0 0 3.6h2.4a1.8 1.8 0 0 1 0 3.6H9"/></svg></span>Record Payment</a>
+    <a class="m-qabtn" href="#"><span class="m-qabtn__ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M8.5 12l2 2 4-4"/></svg></span>Task</a>
+  </div>
+
+  <div class="m-sec">
+    <div class="m-sec__h">Details</div>
+    <div class="m-field"><div class="m-field__l">Invoice #</div><div class="m-field__v">INV-3001</div></div>
+    <div class="m-field"><div class="m-field__l">Account</div><div class="m-field__v">Northwind Traders</div></div>
+    <div class="m-field"><div class="m-field__l">Status</div><div class="m-field__v">Billed</div></div>
+    <div class="m-field"><div class="m-field__l">Invoice Date</div><div class="m-field__v">02/06/2026</div></div>
+    <div class="m-field"><div class="m-field__l">Due Date</div><div class="m-field__v">02/07/2026</div></div>
+    <div class="m-field"><div class="m-field__l">Owner</div><div class="m-field__v">Nguyen Tam</div></div>
+  </div>
+
+  <div class="m-sec">
+    <div class="m-sec__h">Line Items</div>
+    <div class="m-field"><div class="m-field__l">Cafe Lite Espresso Machine · 5 × CA$4,999.00</div><div class="m-field__v">CA$24,995.00</div></div>
+    <div class="m-field"><div class="m-field__l">Airpot Duo Coffee Maker · 6 × CA$1,299.00</div><div class="m-field__v">CA$7,794.00</div></div>
+    <div class="m-field"><div class="m-field__l">Milk Frother Pro · 3 × CA$349.00</div><div class="m-field__v">CA$1,047.00</div></div>
+  </div>
+
+  <div class="m-sec">
+    <div class="m-sec__h">Totals</div>
+    <div class="m-field"><div class="m-field__l">Subtotal</div><div class="m-field__v">CA$33,836.00</div></div>
+    <div class="m-field"><div class="m-field__l">Tax (13%)</div><div class="m-field__v">CA$4,398.68</div></div>
+    <div class="m-field"><div class="m-field__l">Total</div><div class="m-field__v">CA$38,234.68</div></div>
+    <div class="m-field"><div class="m-field__l">Amount Paid</div><div class="m-field__v">CA$4,434.68</div></div>
+    <div class="m-field"><div class="m-field__l">Balance Due</div><div class="m-field__v">CA$33,800.00</div></div>
+  </div>
+
+  <div class="m-sec">
+    <div class="m-sec__h">Activity</div>
+    <div class="m-empty"><div class="m-empty__title">No activities to show</div><div>Get started by logging a call or sending an email.</div></div>
+  </div>
+
+</main>
+</body>
+</html>

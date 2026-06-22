@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Recurring | SalesOS</title>
+<link rel="stylesheet" href="../slds.css">
+<script src="../sf.js" defer></script>
+</head>
+<body data-app="finance" data-tab="Recurring">
+<div id="sf-main" class="sf-main">
+
+  <div class="sf-card">
+    <div class="sf-listhead" style="border:0;border-bottom:1px solid var(--sf-border);border-radius:0">
+      <span class="sf-objicon sf-objicon--lg sf-objicon--invoice"><svg class="i" viewBox="0 0 24 24"><path d="M4 8a4 4 0 0 1 4-4h9M20.5 8L17 4l3.5-4M20 16a4 4 0 0 1-4 4H7M3.5 16L7 20l-3.5 4"/></svg></span>
+      <div><div class="sf-pagehead__eyebrow">Recurring Invoices</div>
+        <div class="sf-listhead__view">Active Recurring Plans <svg class="i" viewBox="0 0 24 24" style="width:14px;height:14px"><path d="M5 9l7 7 7-7"/></svg></div></div>
+      <div class="sf-listtools">
+        <button class="sf-btn">New Plan</button>
+        <button class="sf-btn">Pause</button>
+        <button class="sf-btn">Export</button>
+      </div>
+    </div>
+    <div style="display:flex;align-items:center;gap:8px;padding:7px 14px;border-bottom:1px solid var(--sf-border)">
+      <span class="sf-listhead__meta">8 items • Updated a few seconds ago</span>
+      <span class="sf-search-list" style="margin-left:auto"><svg class="i" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M20 20l-4.4-4.4"/></svg><input data-list-search placeholder="Search this list..."></span>
+      <button class="sf-btn sf-btn--icon">⚙</button>
+      <button class="sf-btn sf-btn--icon">⟳</button>
+      <button class="sf-btn sf-btn--icon">▦</button>
+      <button class="sf-btn sf-btn--icon">⌕</button>
+    </div>
+    <div style="overflow:auto">
+      <table class="sf-table">
+        <thead><tr>
+          <th class="sf-check"><span class="sf-cbx"></span></th>
+          <th>Plan Name <svg class="i caret" viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></svg></th>
+          <th>Account <svg class="i caret" viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></svg></th>
+          <th>Frequency <svg class="i caret" viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></svg></th>
+          <th class="num">Amount <svg class="i caret" viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></svg></th>
+          <th>Next Run <svg class="i caret" viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></svg></th>
+          <th>Status <svg class="i caret" viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></svg></th>
+          <th class="sf-check"></th>
+        </tr></thead>
+        <tbody>
+          <tr><td class="sf-check"><span class="sf-cbx"></span></td><td><a href="recurring-plan.html">REC-0042</a></td><td><a href="accounts.html">Northwind Traders</a></td><td>Monthly</td><td class="num">CA$2,816.67</td><td>01/07/2026</td><td>Active</td><td class="sf-rowmenu">▾</td></tr>
+          <tr><td class="sf-check"><span class="sf-cbx"></span></td><td><a href="recurring-plan.html">REC-0043</a></td><td><a href="accounts.html">Proseware, Inc.</a></td><td>Quarterly</td><td class="num">CA$4,150.00</td><td>23/06/2026</td><td>Active</td><td class="sf-rowmenu">▾</td></tr>
+          <tr><td class="sf-check"><span class="sf-cbx"></span></td><td><a href="recurring-plan.html">REC-0044</a></td><td><a href="accounts.html">Fabrikam, Inc.</a></td><td>Monthly</td><td class="num">CA$990.00</td><td>01/09/2026</td><td>Paused</td><td class="sf-rowmenu">▾</td></tr>
+          <tr><td class="sf-check"><span class="sf-cbx"></span></td><td><a href="recurring-plan.html">REC-0045</a></td><td><a href="accounts.html">A. Datum Corporation</a></td><td>Annually</td><td class="num">CA$18,000.00</td><td>05/07/2026</td><td>Active</td><td class="sf-rowmenu">▾</td></tr>
+          <tr><td class="sf-check"><span class="sf-cbx"></span></td><td><a href="recurring-plan.html">REC-0046</a></td><td><a href="accounts.html">Alpine Ski House</a></td><td>Monthly</td><td class="num">CA$640.00</td><td>24/06/2026</td><td>Active</td><td class="sf-rowmenu">▾</td></tr>
+          <tr><td class="sf-check"><span class="sf-cbx"></span></td><td><a href="recurring-plan.html">REC-0047</a></td><td><a href="accounts.html">Trey Research</a></td><td>Weekly</td><td class="num">CA$420.00</td><td>01/01/2027</td><td>Active</td><td class="sf-rowmenu">▾</td></tr>
+          <tr><td class="sf-check"><span class="sf-cbx"></span></td><td><a href="recurring-plan.html">REC-0048</a></td><td><a href="accounts.html">Contoso Ltd.</a></td><td>Monthly</td><td class="num">CA$3,300.00</td><td>10/07/2026</td><td>Paused</td><td class="sf-rowmenu">▾</td></tr>
+          <tr><td class="sf-check"><span class="sf-cbx"></span></td><td><a href="recurring-plan.html">REC-0049</a></td><td><a href="accounts.html">Wide World Importers</a></td><td>Biweekly</td><td class="num">CA$640.00</td><td>30/06/2026</td><td>Active</td><td class="sf-rowmenu">▾</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+</div>
+</body>
+</html>

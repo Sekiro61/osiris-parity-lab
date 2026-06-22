@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Invoices | SalesOS</title>
+<link rel="stylesheet" href="../slds.css">
+<script src="../sf.js" defer></script>
+</head>
+<body data-app="sales" data-tab="Invoices">
+<div id="sf-main" class="sf-main">
+  <div class="sf-card">
+    <div class="sf-listhead" style="border:0;border-bottom:1px solid var(--sf-border);border-radius:0">
+      <span class="sf-objicon sf-objicon--lg sf-objicon--invoice"><svg class="i" viewBox="0 0 24 24"><path d="M6 3h12v18l-2-1.4L14 21l-2-1.4L10 21l-2-1.4L6 21V3z"/><path d="M9 8h6M9 12h6"/></svg></span>
+      <div><div class="sf-pagehead__eyebrow">Invoices</div>
+        <div class="sf-listhead__view">Recently Viewed <svg class="i" viewBox="0 0 24 24" style="width:14px;height:14px"><path d="M5 9l7 7 7-7"/></svg></div></div>
+      <div class="sf-listtools"><button class="sf-btn">New</button></div>
+    </div>
+    <div style="display:flex;align-items:center;gap:8px;padding:7px 14px;border-bottom:1px solid var(--sf-border)">
+      <span class="sf-listhead__meta">4 items • Updated a few seconds ago</span>
+      <span class="sf-search-list" style="margin-left:auto"><svg class="i" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M20 20l-4.4-4.4"/></svg><input data-list-search placeholder="Search this list..."></span>
+      <button class="sf-btn sf-btn--icon">⚙</button><button class="sf-btn sf-btn--icon">⟳</button><button class="sf-btn sf-btn--icon">▦</button><button class="sf-btn sf-btn--icon">⌕</button>
+    </div>
+    <div style="overflow:auto">
+      <table class="sf-table">
+        <thead><tr><th class="sf-check"><span class="sf-cbx"></span></th>
+          <th>Invoice Number <svg class="i caret" viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></svg></th>
+          <th>Account <svg class="i caret" viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></svg></th>
+          <th>Status <svg class="i caret" viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></svg></th>
+          <th class="num">Amount <svg class="i caret" viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></svg></th>
+          <th>Due Date <svg class="i caret" viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></svg></th>
+          <th class="sf-check"></th></tr></thead>
+        <tbody>
+          <tr><td class="sf-check"><span class="sf-cbx"></span></td><td><a href="invoice-record.html">INV-1001</a></td><td><a href="accounts.html">Trey Research</a></td><td>Open</td><td class="num">CA$77,500.00</td><td>15/07/2026</td><td class="sf-rowmenu">▾</td></tr>
+          <tr><td class="sf-check"><span class="sf-cbx"></span></td><td><a href="invoice-record.html">INV-1002</a></td><td><a href="accounts.html">A. Datum Corporation</a></td><td>Paid</td><td class="num">CA$44,700.00</td><td>02/07/2026</td><td class="sf-rowmenu">▾</td></tr>
+          <tr><td class="sf-check"><span class="sf-cbx"></span></td><td><a href="invoice-record.html">INV-1003</a></td><td><a href="accounts.html">Northwind Traders</a></td><td>Overdue</td><td class="num">CA$30,582.00</td><td>10/06/2026</td><td class="sf-rowmenu">▾</td></tr>
+          <tr><td class="sf-check"><span class="sf-cbx"></span></td><td><a href="invoice-record.html">INV-1004</a></td><td><a href="accounts.html">Alpine Ski House</a></td><td>Open</td><td class="num">CA$4,999.00</td><td>20/07/2026</td><td class="sf-rowmenu">▾</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+</body>
+</html>

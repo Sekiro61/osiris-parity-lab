@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Welcome | SalesOS</title>
+<link rel="stylesheet" href="../slds.css">
+<style>
+  .ob{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:32px;background:var(--sf-bg)}
+  .ob__logo{width:50px;height:24px;margin-bottom:22px}
+  .ob__logo svg{width:100%;height:100%;display:block}
+  .ob__card{width:100%;max-width:520px;background:var(--sf-card);border:1px solid var(--sf-border);border-radius:var(--sf-radius-lg);box-shadow:var(--sf-shadow-pop);padding:34px 36px 28px}
+  /* stepper */
+  .ob__steps{display:flex;align-items:center;gap:8px;margin-bottom:26px}
+  .ob__step{display:flex;align-items:center;gap:8px;min-width:0}
+  .ob__num{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;flex:none;background:var(--sf-shell);color:var(--sf-text-weak);border:1px solid var(--sf-border-strong)}
+  .ob__num--active{background:var(--sf-brand);color:#fff;border-color:var(--sf-brand)}
+  .ob__num--done{background:#dff3df;color:#0b6a0b;border-color:#a7d8a7}
+  .ob__num .i{width:15px;height:15px}
+  .ob__steplbl{font-size:13px;color:var(--sf-text-weak);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .ob__steplbl--active{color:var(--sf-text);font-weight:700}
+  .ob__line{flex:1;height:1px;background:var(--sf-border);min-width:10px}
+  .ob__title{font-size:22px;font-weight:700;margin-bottom:4px}
+  .ob__sub{font-size:13px;color:var(--sf-text-weak);margin-bottom:18px}
+  .ob__label{display:block;font-size:12px;font-weight:700;color:var(--sf-text-weakest);margin:16px 0 4px}
+  .ob__input{width:100%;height:36px;padding:0 10px;border:1px solid var(--sf-border-strong);border-radius:var(--sf-radius);background:var(--sf-card);font-size:13px;color:var(--sf-text);outline:none}
+  .ob__input:focus{border-color:var(--sf-brand);box-shadow:0 0 0 1px var(--sf-brand)}
+  select.ob__input{appearance:auto}
+  .ob__actions{display:flex;align-items:center;justify-content:space-between;margin-top:28px}
+  .ob__foot{margin-top:22px;text-align:center;font-size:12px;color:var(--sf-text-weakest)}
+</style>
+</head>
+<body style="background:var(--sf-bg)">
+  <div class="ob">
+    <span class="ob__logo"><svg viewBox="0 0 102 48" preserveAspectRatio="xMidYMid meet" aria-label="Osiris"><path fill-rule="evenodd" clip-rule="evenodd" d="M65.5385 33.0769C62.3077 33.8461 58.4182 34.0121 58.4182 34.0121C64.1281 30.4405 67.6923 12 48.5048 10.417C41.878 9.87029 31.7088 11.9064 26.4189 14.1523C28.7202 9.65426 33.3751 4.0056 35.5382 1.85777C40.7866 0.447716 45.2491 0 48.5048 0C57.9461 0 66.2007 4.23851 70.9231 12.6154C74.1785 18.3901 72.0534 28.2038 71.3846 30.9231C71.3846 30.9231 68.7692 32.3077 65.5385 33.0769ZM30.4368 3.53846C25.1735 9.71068 17.9598 16.0637 14.634 23.8462C23.1312 36.6478 31.9705 44.8559 41.1996 47.6923C22.8856 45.9294 5.66479 31 0 23.8462C9.64323 13.9017 21.9827 7.00457 30.4368 3.53846Z" fill="#2B88D8"/><path fill-rule="evenodd" clip-rule="evenodd" d="M35.6925 14.9231C38.9233 14.1539 42.8128 13.9879 42.8128 13.9879C37.1029 17.5595 33.5387 36 52.7262 37.583C59.3529 38.1297 69.5221 36.0936 74.8121 33.8477C72.5108 38.3457 67.8558 43.9944 65.6928 46.1422C60.4444 47.5523 55.9819 48 52.7262 48C43.2849 48 35.0302 43.7615 30.3079 35.3846C27.0525 29.6099 29.1776 19.7962 29.8463 17.0769C29.8463 17.0769 32.4617 15.6923 35.6925 14.9231ZM70.7941 44.4615C76.0574 38.2893 83.2712 31.9363 86.5969 24.1538C78.0997 11.3522 69.2605 3.14405 60.0314 0.307693C78.3454 2.07056 95.5662 17 101.231 24.1538C91.5877 34.0983 79.2483 40.9954 70.7941 44.4615Z" fill="#2B88D8"/><circle cx="50.6753" cy="24.0481" r="8.30987" fill="#0F5BA0"/></svg></span>
+
+    <div class="ob__card">
+      <!-- stepper: Company -> Team -> Preferences -> Done -->
+      <div class="ob__steps">
+        <div class="ob__step"><span class="ob__num ob__num--active">1</span><span class="ob__steplbl ob__steplbl--active">Company</span></div>
+        <span class="ob__line"></span>
+        <div class="ob__step"><span class="ob__num">2</span><span class="ob__steplbl">Team</span></div>
+        <span class="ob__line"></span>
+        <div class="ob__step"><span class="ob__num">3</span><span class="ob__steplbl">Preferences</span></div>
+        <span class="ob__line"></span>
+        <div class="ob__step"><span class="ob__num"><svg class="i" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span><span class="ob__steplbl">Done</span></div>
+      </div>
+
+      <div class="ob__title">Tell us about your business</div>
+      <div class="ob__sub">A few details to set up your SalesOS workspace. Step 1 of 4.</div>
+
+      <label class="ob__label" for="biz">Business name</label>
+      <input class="ob__input" id="biz" type="text" placeholder="Northwind Trading Co." autocomplete="organization">
+
+      <label class="ob__label" for="ind">Industry</label>
+      <select class="ob__input" id="ind">
+        <option value="" selected disabled>Select an industry</option>
+        <option>Retail &amp; e-commerce</option>
+        <option>Professional services</option>
+        <option>Manufacturing</option>
+        <option>Software &amp; technology</option>
+        <option>Healthcare</option>
+        <option>Other</option>
+      </select>
+
+      <label class="ob__label" for="sz">Company size</label>
+      <select class="ob__input" id="sz">
+        <option value="" selected disabled>Select a size</option>
+        <option>1–10 employees</option>
+        <option>11–50 employees</option>
+        <option>51–200 employees</option>
+        <option>201–500 employees</option>
+        <option>500+ employees</option>
+      </select>
+
+      <label class="ob__label" for="ctry">Country / region</label>
+      <input class="ob__input" id="ctry" type="text" placeholder="United States" autocomplete="country-name">
+
+      <div class="ob__actions">
+        <a class="sf-btn" href="login.html">Back</a>
+        <a class="sf-btn sf-btn--brand" href="home.html">Continue</a>
+      </div>
+    </div>
+
+    <div class="ob__foot">Osiris Business OS</div>
+  </div>
+</body>
+</html>

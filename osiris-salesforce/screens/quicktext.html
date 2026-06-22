@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quick Text | SalesOS</title>
+<link rel="stylesheet" href="../slds.css">
+<script src="../sf.js" defer></script>
+</head>
+<body data-app="service" data-tab="Quick Text">
+<div id="sf-main" class="sf-main">
+  <div class="sf-card">
+    <div class="sf-listhead" style="border:0;border-bottom:1px solid var(--sf-border);border-radius:0">
+      <span class="sf-objicon sf-objicon--lg sf-objicon--quicktext"><svg class="i" viewBox="0 0 24 24"><path d="M4.5 5h15v10H10l-4 3.4V15H4.5z"/><path d="M8 9h8M8 12h5"/></svg></span>
+      <div><div class="sf-pagehead__eyebrow">Quick Text</div>
+        <div class="sf-listhead__view">Recently Viewed <svg class="i" viewBox="0 0 24 24" style="width:14px;height:14px"><path d="M5 9l7 7 7-7"/></svg></div></div>
+      <div class="sf-listtools">
+        <button class="sf-btn">Share Quick Text</button>
+        <button class="sf-btn">New</button>
+      </div>
+    </div>
+    <div style="display:flex;align-items:center;gap:8px;padding:7px 14px;border-bottom:1px solid var(--sf-border)">
+      <span class="sf-listhead__meta">4 items • Updated a few seconds ago</span>
+      <span class="sf-search-list" style="margin-left:auto"><svg class="i" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M20 20l-4.4-4.4"/></svg><input data-list-search placeholder="Search this list..."></span>
+      <button class="sf-btn sf-btn--icon">⚙</button>
+      <button class="sf-btn sf-btn--icon">⟳</button>
+      <button class="sf-btn sf-btn--icon">▦</button>
+      <button class="sf-btn sf-btn--icon">⌕</button>
+    </div>
+    <div style="overflow:auto">
+      <table class="sf-table">
+        <thead><tr>
+          <th class="sf-check"><span class="sf-cbx"></span></th>
+          <th>Quick Text Name <svg class="i caret" viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></svg></th>
+          <th>Message <svg class="i caret" viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></svg></th>
+          <th>Category <svg class="i caret" viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></svg></th>
+          <th>Channels <svg class="i caret" viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></svg></th>
+          <th>Folder <svg class="i caret" viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></svg></th>
+          <th class="sf-check"></th>
+        </tr></thead>
+        <tbody>
+          <tr><td class="sf-check"><span class="sf-cbx"></span></td><td><a href="quicktext-record.html">Greeting</a></td><td>Hi {!Contact.FirstName}, thanks for reaching out to Osiris Support.</td><td>Greeting</td><td>Email, Messaging</td><td>Support</td><td class="sf-rowmenu">▾</td></tr>
+          <tr><td class="sf-check"><span class="sf-cbx"></span></td><td><a href="quicktext-record.html">Case Closing</a></td><td>Your case has been resolved. Reply to reopen within 14 days.</td><td>Resolution</td><td>Email</td><td>Support</td><td class="sf-rowmenu">▾</td></tr>
+          <tr><td class="sf-check"><span class="sf-cbx"></span></td><td><a href="quicktext-record.html">Out of Office</a></td><td>Our team is away and will respond on the next business day.</td><td>Greeting</td><td>Messaging</td><td>Support</td><td class="sf-rowmenu">▾</td></tr>
+          <tr><td class="sf-check"><span class="sf-cbx"></span></td><td><a href="quicktext-record.html">Discount Offer</a></td><td>Use code STARTER70 for 70% off your first three months.</td><td>Sales</td><td>Email, Phone</td><td>Marketing</td><td class="sf-rowmenu">▾</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+</body>
+</html>

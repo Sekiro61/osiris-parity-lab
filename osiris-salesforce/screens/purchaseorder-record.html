@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PO-4101 | Purchase Order | SalesOS</title>
+<link rel="stylesheet" href="../slds.css">
+<script src="../sf.js" defer></script>
+</head>
+<body data-app="supply" data-tab="Purchase Orders">
+<div id="sf-main" class="sf-main">
+
+  <div class="sf-highlights">
+    <span class="sf-objicon sf-objicon--lg sf-objicon--order"><svg class="i" viewBox="0 0 24 24"><path d="M6.5 7h11l-1 12.5H7.5L6.5 7z"/><path d="M9 7V5.5a3 3 0 0 1 6 0V7"/></svg></span>
+    <div class="sf-highlights__main"><div class="sf-highlights__eyebrow">Purchase Order</div><div class="sf-highlights__title">PO-4101 · Q3 Green Coffee Replenishment</div></div>
+    <div class="sf-highlights__facts">
+      <div class="sf-fact"><div class="sf-fact__label">Supplier</div><div class="sf-fact__val">Highland Bean Roasters</div></div>
+      <div class="sf-fact"><div class="sf-fact__label">Total</div><div class="sf-fact__val">CA$32,400.00</div></div>
+      <div class="sf-fact"><div class="sf-fact__label">Expected</div><div class="sf-fact__val">6/28/2026</div></div>
+    </div>
+    <div class="sf-highlights__actions">
+      <button class="sf-btn sf-btn--brand">Receive</button>
+      <button class="sf-btn">Match</button>
+      <button class="sf-btn">Edit</button>
+      <button class="sf-btn sf-btn--icon"><svg class="i" viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></svg></button>
+    </div>
+  </div>
+
+  <!-- Path -->
+  <div class="sf-path">
+    <span class="sf-path__exp"><svg class="i" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></span>
+    <div class="sf-path__track">
+      <div class="sf-path__stage sf-path__stage--done" title="Draft"><svg class="i" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 6.5"/></svg></div>
+      <div class="sf-path__stage sf-path__stage--current">Submitted</div>
+      <div class="sf-path__stage">Received</div>
+      <div class="sf-path__stage">Matched</div>
+    </div>
+    <button class="sf-btn sf-btn--brand sf-path__mark"><svg class="i" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 6.5"/></svg> Mark Status as Complete</button>
+  </div>
+
+  <div class="sf-reccols">
+    <!-- left: details -->
+    <div class="sf-card" style="padding:4px 16px 12px">
+      <div class="sf-section"><div class="sf-section__h"><svg class="i caret" viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></svg> Supplier &amp; Delivery</div>
+        <div class="sf-field"><div class="sf-field__label">PO Number</div><div class="sf-field__val">PO-4101</div></div>
+        <div class="sf-field"><div class="sf-field__label">Name</div><div class="sf-field__val">Q3 Green Coffee Replenishment<svg class="i pencil" viewBox="0 0 24 24"><path d="M4 20l4.2-1L19 8.2 15.8 5 5 15.8 4 20z"/></svg></div></div>
+        <div class="sf-field"><div class="sf-field__label">Supplier</div><div class="sf-field__val"><a href="supplier-record.html">Highland Bean Roasters</a></div></div>
+        <div class="sf-field"><div class="sf-field__label">Payment Terms</div><div class="sf-field__val">Net 30</div></div>
+        <div class="sf-field"><div class="sf-field__label">Order Date</div><div class="sf-field__val">6/19/2026</div></div>
+        <div class="sf-field"><div class="sf-field__label">Expected Date</div><div class="sf-field__val">6/28/2026<svg class="i pencil" viewBox="0 0 24 24"><path d="M4 20l4.2-1L19 8.2 15.8 5 5 15.8 4 20z"/></svg></div></div>
+        <div class="sf-field"><div class="sf-field__label">Ship To</div><div class="sf-field__val">Warehouse 2 — 480 Harbour Rd, Vancouver, BC V6B 1A1</div></div>
+        <div class="sf-field"><div class="sf-field__label">Owner</div><div class="sf-field__val">Nguyen Tam</div></div>
+      </div>
+      <div class="sf-section" style="border-bottom:0"><div class="sf-section__h"><svg class="i caret" viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></svg> Totals</div>
+        <div class="sf-field"><div class="sf-field__label">Subtotal</div><div class="sf-field__val">CA$31,038.00</div></div>
+        <div class="sf-field"><div class="sf-field__label">Freight</div><div class="sf-field__val">CA$420.00</div></div>
+        <div class="sf-field"><div class="sf-field__label">Tax (GST 5%)</div><div class="sf-field__val">CA$942.00</div></div>
+        <div class="sf-field"><div class="sf-field__label" style="font-weight:700">Total</div><div class="sf-field__val" style="font-weight:700">CA$32,400.00</div></div>
+      </div>
+    </div>
+
+    <!-- middle: line items + related -->
+    <div>
+      <section class="sf-card" style="margin-bottom:12px">
+        <div class="sf-card__head">
+          <span class="sf-objicon sf-objicon--product" style="width:1.5rem;height:1.5rem"><svg class="i" viewBox="0 0 24 24"><path d="M12 3l8 4-8 4-8-4 8-4z"/><path d="M4 7v10l8 4 8-4V7M12 11v10"/></svg></span>
+          <span class="sf-card__title">Line Items <span class="sf-card__count">(4)</span></span>
+          <span class="sf-card__actions"><button class="sf-btn sf-btn--icon" aria-label="Add line">＋</button></span>
+        </div>
+        <div class="sf-tablewrap" style="border:0">
+          <table class="sf-table">
+            <thead><tr><th>SKU</th><th>Description</th><th class="num">Qty</th><th class="num">Unit Cost</th><th class="num">Received</th><th class="num">Line Total</th></tr></thead>
+            <tbody>
+              <tr><td>GRN-COL-60</td><td>Colombia Supremo, green · 60kg</td><td class="num">40</td><td class="num">CA$182.00</td><td class="num">0</td><td class="num">CA$7,280.00</td></tr>
+              <tr><td>GRN-ETH-60</td><td>Ethiopia Yirgacheffe, green · 60kg</td><td class="num">25</td><td class="num">CA$214.00</td><td class="num">0</td><td class="num">CA$5,350.00</td></tr>
+              <tr><td>GRN-BRZ-60</td><td>Brazil Santos, green · 60kg</td><td class="num">90</td><td class="num">CA$156.00</td><td class="num">0</td><td class="num">CA$14,040.00</td></tr>
+              <tr><td>GRN-GUA-60</td><td>Guatemala Antigua, green · 60kg</td><td class="num">22</td><td class="num">CA$198.00</td><td class="num">0</td><td class="num">CA$4,356.00</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="sf-card__foot"><a href="#">View All</a></div>
+      </section>
+
+      <section class="sf-card">
+        <div class="sf-card__head">
+          <span class="sf-objicon sf-objicon--calendar" style="width:1.5rem;height:1.5rem"><svg class="i" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 9.5h17M8 3v4M16 3v4"/></svg></span>
+          <span class="sf-card__title">Receipts <span class="sf-card__count">(0)</span></span>
+          <span class="sf-card__actions"><button class="sf-btn sf-btn--icon" aria-label="New">＋</button></span>
+        </div>
+        <div class="sf-empty" style="padding:30px 16px"><div>No goods received yet.</div><div style="color:var(--sf-text-weakest)">Use Receive above to log a goods receipt against this PO.</div><button class="sf-btn sf-btn--brand">Receive</button></div>
+      </section>
+    </div>
+
+    <!-- right: rail -->
+    <div>
+      <section class="sf-card" style="margin-bottom:12px"><div class="sf-card__head"><span class="sf-card__title">Receiving Progress</span></div>
+        <div class="sf-empty" style="padding:24px 16px"><div>0 of 177 units received (0%).</div><div style="color:var(--sf-text-weakest)">Next delivery Jun 28, 2026</div></div></section>
+      <section class="sf-card" style="margin-bottom:12px"><div class="sf-card__head"><span class="sf-card__title">Supplier</span></div>
+        <div class="sf-rl" style="padding:8px 14px">
+          <div class="sf-rl__item"><span class="sf-objicon sf-objicon--account" style="width:1.25rem;height:1.25rem"><svg class="i" viewBox="0 0 24 24"><path d="M5 20.5V5a1 1 0 0 1 1-1h7a1 1 0 0 1 1 1v15.5M14 20.5V9h4.5a1 1 0 0 1 1 1v10.5M3.5 20.5h17"/></svg></span><a href="supplier-record.html">Highland Bean Roasters</a> · 96% on-time</div>
+        </div></section>
+      <section class="sf-card"><div class="sf-card__head"><span class="sf-card__title">✨ AI Summary</span></div>
+        <div class="sf-empty" style="padding:26px 16px"><div style="color:var(--sf-text-weak)">This tool uses generative AI. Review responses to ensure they're accurate, valid, and harmless.</div><button class="sf-btn">PO Summary</button></div></section>
+    </div>
+  </div>
+
+</div>
+</body>
+</html>

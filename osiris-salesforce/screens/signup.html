@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Create account | SalesOS</title>
+<link rel="stylesheet" href="../slds.css">
+<style>
+  .au{min-height:100vh;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .au__brand{position:relative;display:flex;flex-direction:column;justify-content:center;padding:64px;color:#fff;overflow:hidden;
+    background:linear-gradient(150deg,#0a5bc4 0%,#1577d6 42%,#2B88D8 100%)}
+  .au__brand::after{content:"";position:absolute;right:-120px;bottom:-120px;width:420px;height:420px;border-radius:50%;background:rgba(255,255,255,.07)}
+  .au__brand::before{content:"";position:absolute;left:-90px;top:-90px;width:280px;height:280px;border-radius:50%;background:rgba(255,255,255,.06)}
+  .au__logo{width:64px;height:30px;margin-bottom:36px;position:relative;z-index:1}
+  .au__logo svg{width:100%;height:100%;display:block}
+  .au__brand-h{font-size:34px;font-weight:700;line-height:1.18;max-width:440px;position:relative;z-index:1;letter-spacing:-.01em}
+  .au__brand-p{margin-top:16px;font-size:15px;line-height:1.6;color:rgba(255,255,255,.86);max-width:420px;position:relative;z-index:1}
+  .au__bullets{margin:24px 0 0;padding:0;list-style:none;position:relative;z-index:1}
+  .au__bullets li{display:flex;align-items:center;gap:10px;font-size:14px;color:rgba(255,255,255,.92);margin-bottom:10px}
+  .au__bullets .i{width:18px;height:18px;flex:none;color:#bfe0f6}
+  .au__brand-foot{position:absolute;left:64px;bottom:40px;font-size:12px;color:rgba(255,255,255,.7);z-index:1}
+  .au__side{display:flex;align-items:center;justify-content:center;padding:40px;background:var(--sf-bg)}
+  .au__card{width:100%;max-width:380px}
+  .au__title{font-size:26px;font-weight:700;margin-bottom:4px}
+  .au__sub{font-size:14px;color:var(--sf-text-weak);margin-bottom:18px}
+  .au__label{display:block;font-size:12px;font-weight:700;color:var(--sf-text-weakest);margin:14px 0 4px}
+  .au__input{width:100%;height:38px;padding:0 12px;border:1px solid var(--sf-border-strong);border-radius:var(--sf-radius);background:var(--sf-card);font-size:14px;color:var(--sf-text);outline:none}
+  .au__input:focus{border-color:var(--sf-brand);box-shadow:0 0 0 1px var(--sf-brand)}
+  .au__check{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--sf-text);cursor:pointer;margin-top:16px}
+  .au__cbx{width:14px;height:14px;border:1px solid var(--sf-border-strong);border-radius:2px;background:#fff;display:inline-block;flex:none}
+  .au__submit{width:100%;height:40px;margin-top:20px;justify-content:center}
+  .au__meta{margin-top:22px;text-align:center;font-size:13px;color:var(--sf-text-weak)}
+  @media(max-width:820px){.au{grid-template-columns:1fr}.au__brand{display:none}}
+</style>
+</head>
+<body style="background:var(--sf-bg)">
+  <div class="au">
+    <!-- brand panel -->
+    <div class="au__brand">
+      <span class="au__logo"><svg viewBox="0 0 102 48" preserveAspectRatio="xMidYMid meet" aria-label="Osiris"><path fill-rule="evenodd" clip-rule="evenodd" d="M65.5385 33.0769C62.3077 33.8461 58.4182 34.0121 58.4182 34.0121C64.1281 30.4405 67.6923 12 48.5048 10.417C41.878 9.87029 31.7088 11.9064 26.4189 14.1523C28.7202 9.65426 33.3751 4.0056 35.5382 1.85777C40.7866 0.447716 45.2491 0 48.5048 0C57.9461 0 66.2007 4.23851 70.9231 12.6154C74.1785 18.3901 72.0534 28.2038 71.3846 30.9231C71.3846 30.9231 68.7692 32.3077 65.5385 33.0769ZM30.4368 3.53846C25.1735 9.71068 17.9598 16.0637 14.634 23.8462C23.1312 36.6478 31.9705 44.8559 41.1996 47.6923C22.8856 45.9294 5.66479 31 0 23.8462C9.64323 13.9017 21.9827 7.00457 30.4368 3.53846Z" fill="#fff"/><path fill-rule="evenodd" clip-rule="evenodd" d="M35.6925 14.9231C38.9233 14.1539 42.8128 13.9879 42.8128 13.9879C37.1029 17.5595 33.5387 36 52.7262 37.583C59.3529 38.1297 69.5221 36.0936 74.8121 33.8477C72.5108 38.3457 67.8558 43.9944 65.6928 46.1422C60.4444 47.5523 55.9819 48 52.7262 48C43.2849 48 35.0302 43.7615 30.3079 35.3846C27.0525 29.6099 29.1776 19.7962 29.8463 17.0769C29.8463 17.0769 32.4617 15.6923 35.6925 14.9231ZM70.7941 44.4615C76.0574 38.2893 83.2712 31.9363 86.5969 24.1538C78.0997 11.3522 69.2605 3.14405 60.0314 0.307693C78.3454 2.07056 95.5662 17 101.231 24.1538C91.5877 34.0983 79.2483 40.9954 70.7941 44.4615Z" fill="#fff"/><circle cx="50.6753" cy="24.0481" r="8.30987" fill="#bfe0f6"/></svg></span>
+      <h1 class="au__brand-h">Start selling smarter today.</h1>
+      <p class="au__brand-p">Spin up your free SalesOS workspace in minutes — no credit card required.</p>
+      <ul class="au__bullets">
+        <li><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> Pipeline, contacts &amp; accounts in one place</li>
+        <li><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> Quotes, orders &amp; invoices that connect</li>
+        <li><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> Dashboards your whole team can read</li>
+      </ul>
+      <div class="au__brand-foot">Osiris Business OS</div>
+    </div>
+
+    <!-- form -->
+    <div class="au__side">
+      <div class="au__card">
+        <div class="au__title">Create your account</div>
+        <div class="au__sub">Start your free SalesOS workspace.</div>
+
+        <label class="au__label" for="name">Full name</label>
+        <input class="au__input" id="name" type="text" placeholder="Jane Doe" autocomplete="name">
+
+        <label class="au__label" for="company">Company</label>
+        <input class="au__input" id="company" type="text" placeholder="Your company" autocomplete="organization">
+
+        <label class="au__label" for="wemail">Work email</label>
+        <input class="au__input" id="wemail" type="email" placeholder="you@company.com" autocomplete="email">
+
+        <label class="au__label" for="pwd">Password</label>
+        <input class="au__input" id="pwd" type="password" placeholder="Create a password" autocomplete="new-password">
+
+        <label class="au__check"><span class="au__cbx"></span> I agree to the Terms of use and Privacy statement</label>
+
+        <a class="sf-btn sf-btn--brand au__submit" href="verify.html">Create account</a>
+
+        <div class="au__meta">Already have an account? <a href="login.html">Sign in</a></div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

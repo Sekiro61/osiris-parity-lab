@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inbox | SalesOS</title>
+<link rel="stylesheet" href="../slds.css">
+<script src="../sf.js" defer></script>
+</head>
+<body data-app="productivity" data-tab="Inbox">
+<div id="sf-main" class="sf-main">
+
+  <div class="sf-pagehead">
+    <span class="sf-objicon sf-objicon--lg sf-objicon--email"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="5.5" width="18" height="13" rx="2"/><path d="M3.5 7l8.5 6 8.5-6"/></svg></span>
+    <div><div class="sf-pagehead__eyebrow">Productivity</div><div class="sf-pagehead__title">Inbox</div></div>
+    <div class="sf-pagehead__actions">
+      <button class="sf-btn">Reply</button>
+      <button class="sf-btn">Forward</button>
+      <button class="sf-btn">Archive</button>
+      <button class="sf-btn sf-btn--brand"><svg class="i" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg> New Message</button>
+    </div>
+  </div>
+
+  <!-- two-pane: left message list / right reading pane -->
+  <div style="display:grid;grid-template-columns:minmax(0,360px) minmax(0,1fr);gap:12px;align-items:start">
+
+    <!-- LEFT: message list -->
+    <div class="sf-card" style="overflow:hidden">
+      <div class="sf-listhead" style="border:0;border-bottom:1px solid var(--sf-border);border-radius:0">
+        <div class="sf-listhead__view" style="font-size:15px">Inbox <svg class="i" viewBox="0 0 24 24" style="width:14px;height:14px"><path d="M5 9l7 7 7-7"/></svg></div>
+        <span class="sf-search-list" style="margin-left:auto;width:160px"><svg class="i" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M20 20l-4.4-4.4"/></svg><input placeholder="Search mail"></span>
+      </div>
+      <div style="overflow:auto;max-height:calc(100vh - 230px)">
+
+        <a class="sf-mailrow" href="#" style="display:flex;gap:10px;padding:11px 14px;text-decoration:none;color:inherit;border-bottom:1px solid var(--sf-border);background:var(--sf-selected)">
+          <span style="flex:none;width:36px;height:36px;border-radius:999px;background:#5867e8;color:#fff;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700">HN</span>
+          <span style="flex:1;min-width:0">
+            <span style="display:flex;justify-content:space-between;gap:8px"><b style="font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Heriberto Nathan</b><span style="flex:none;color:var(--sf-text-weakest);font-size:11px">9:42 AM</span></span>
+            <span style="display:block;font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Re: Q3 renewal &amp; expanded seat count</span>
+            <span style="display:flex;align-items:center;gap:6px"><span style="flex:1;font-size:12px;color:var(--sf-text-weakest);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Thanks for the breakdown — looping in our ops lead.</span><span style="flex:none;width:8px;height:8px;border-radius:999px;background:var(--sf-brand)"></span></span>
+          </span>
+        </a>
+
+        <a class="sf-mailrow" href="#" style="display:flex;gap:10px;padding:11px 14px;text-decoration:none;color:inherit;border-bottom:1px solid var(--sf-border)">
+          <span style="flex:none;width:36px;height:36px;border-radius:999px;background:#ff7a1a;color:#fff;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700">AB</span>
+          <span style="flex:1;min-width:0">
+            <span style="display:flex;justify-content:space-between;gap:8px"><b style="font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Alex Baker</b><span style="flex:none;color:var(--sf-text-weakest);font-size:11px">8:15 AM</span></span>
+            <span style="display:block;font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Demo follow-up + pricing sheet</span>
+            <span style="display:flex;align-items:center;gap:6px"><span style="flex:1;font-size:12px;color:var(--sf-text-weakest);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Could we move the call to Thursday?</span><span style="flex:none;width:8px;height:8px;border-radius:999px;background:var(--sf-brand)"></span></span>
+          </span>
+        </a>
+
+        <a class="sf-mailrow" href="#" style="display:flex;gap:10px;padding:11px 14px;text-decoration:none;color:inherit;border-bottom:1px solid var(--sf-border)">
+          <span style="flex:none;width:36px;height:36px;border-radius:999px;background:#08a69e;color:#fff;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700">KM</span>
+          <span style="flex:1;min-width:0">
+            <span style="display:flex;justify-content:space-between;gap:8px"><span style="font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Kevin Martin</span><span style="flex:none;color:var(--sf-text-weakest);font-size:11px">Yesterday</span></span>
+            <span style="display:block;font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Signed order form attached</span>
+            <span style="display:block;font-size:12px;color:var(--sf-text-weakest);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">All approved on our side. PO to follow.</span>
+          </span>
+        </a>
+
+        <a class="sf-mailrow" href="#" style="display:flex;gap:10px;padding:11px 14px;text-decoration:none;color:inherit;border-bottom:1px solid var(--sf-border)">
+          <span style="flex:none;width:36px;height:36px;border-radius:999px;background:#b07fd5;color:#fff;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700">CV</span>
+          <span style="flex:1;min-width:0">
+            <span style="display:flex;justify-content:space-between;gap:8px"><span style="font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Cacilia Viera</span><span style="flex:none;color:var(--sf-text-weakest);font-size:11px">Yesterday</span></span>
+            <span style="display:block;font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Question about onboarding timeline</span>
+            <span style="display:block;font-size:12px;color:var(--sf-text-weakest);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">When can the new workspace go live?</span>
+          </span>
+        </a>
+
+        <a class="sf-mailrow" href="#" style="display:flex;gap:10px;padding:11px 14px;text-decoration:none;color:inherit;border-bottom:1px solid var(--sf-border)">
+          <span style="flex:none;width:36px;height:36px;border-radius:999px;background:#e3528f;color:#fff;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700">ZS</span>
+          <span style="flex:1;min-width:0">
+            <span style="display:flex;justify-content:space-between;gap:8px"><span style="font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Zoltán Szabó</span><span style="flex:none;color:var(--sf-text-weakest);font-size:11px">Mon</span></span>
+            <span style="display:block;font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Invoice #INV-2048 paid</span>
+            <span style="display:block;font-size:12px;color:var(--sf-text-weakest);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Payment confirmation receipt enclosed.</span>
+          </span>
+        </a>
+
+        <a class="sf-mailrow" href="#" style="display:flex;gap:10px;padding:11px 14px;text-decoration:none;color:inherit;border-bottom:1px solid var(--sf-border)">
+          <span style="flex:none;width:36px;height:36px;border-radius:999px;background:#7f8de1;color:#fff;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700">RK</span>
+          <span style="flex:1;min-width:0">
+            <span style="display:flex;justify-content:space-between;gap:8px"><span style="font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Reuben Kidd</span><span style="flex:none;color:var(--sf-text-weakest);font-size:11px">Mon</span></span>
+            <span style="display:block;font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Intro — Proseware procurement</span>
+            <span style="display:block;font-size:12px;color:var(--sf-text-weakest);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Happy to connect you with the right team.</span>
+          </span>
+        </a>
+
+      </div>
+    </div>
+
+    <!-- RIGHT: reading pane -->
+    <div class="sf-card" style="display:flex;flex-direction:column;min-height:480px">
+      <div style="flex:none;padding:16px 18px 12px;border-bottom:1px solid var(--sf-border)">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:12px">
+          <div style="font-size:17px;font-weight:700;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Re: Q3 renewal &amp; expanded seat count</div>
+          <div style="display:flex;gap:6px;flex:none">
+            <button class="sf-btn">Reply</button>
+            <button class="sf-btn">Reply All</button>
+            <button class="sf-btn">Forward</button>
+            <button class="sf-btn sf-btn--icon">▾</button>
+          </div>
+        </div>
+        <div style="margin-top:4px;font-size:12.5px;color:var(--sf-text-weakest)">Northwind Traders · 6 messages</div>
+      </div>
+
+      <div style="flex:1;overflow:auto;padding:16px 18px">
+
+        <!-- earlier message -->
+        <div style="display:flex;gap:12px;margin-bottom:20px">
+          <span style="flex:none;width:38px;height:38px;border-radius:999px;background:var(--sf-brand);color:#fff;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700">NT</span>
+          <div style="flex:1;min-width:0">
+            <div style="display:flex;justify-content:space-between;gap:8px"><b style="font-size:13.5px">Nguyen Tam</b><span style="flex:none;font-size:11.5px;color:var(--sf-text-weakest)">Yesterday, 4:30 PM</span></div>
+            <div style="font-size:12px;color:var(--sf-text-weakest);margin-bottom:7px">to Heriberto Nathan</div>
+            <div style="font-size:13.5px;line-height:1.6">Hi Heriberto,<br><br>Attached is the renewal breakdown for the 24-month term, including the expanded seat tier (50 → 80 seats) and the multi-year discount we discussed. The blended rate comes in about 12% below your current per-seat cost.<br><br>Let me know if you'd like me to walk the ops team through it.</div>
+          </div>
+        </div>
+
+        <!-- latest message -->
+        <div style="display:flex;gap:12px">
+          <span style="flex:none;width:38px;height:38px;border-radius:999px;background:#5867e8;color:#fff;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700">HN</span>
+          <div style="flex:1;min-width:0">
+            <div style="display:flex;justify-content:space-between;gap:8px"><b style="font-size:13.5px">Heriberto Nathan</b><span style="flex:none;font-size:11.5px;color:var(--sf-text-weakest)">Today, 9:42 AM</span></div>
+            <div style="font-size:12px;color:var(--sf-text-weakest);margin-bottom:7px">to me</div>
+            <div style="font-size:13.5px;line-height:1.6">Thanks for the breakdown — this looks great. The 12% saving on the blended rate is exactly what I needed to take upstairs.<br><br>I'm looping in our ops lead so she can confirm the seat ramp timing. Could we hold a 30-minute call later this week to finalize?<br><br>Best,<br>Heriberto</div>
+            <div style="margin-top:12px;display:inline-flex;align-items:center;gap:7px;border:1px solid var(--sf-border);border-radius:var(--sf-radius);padding:7px 11px;font-size:12.5px">
+              <svg class="i" viewBox="0 0 24 24" style="width:14px;height:14px"><path d="M20 11.5l-8.4 8.4a4.5 4.5 0 0 1-6.4-6.4l8.6-8.6a3 3 0 0 1 4.3 4.3l-8.5 8.5a1.5 1.5 0 0 1-2.2-2.1l7.8-7.8"/></svg> renewal-terms-Q3.pdf <span style="color:var(--sf-text-weakest)">· 184 KB</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- composer -->
+      <div style="flex:none;border-top:1px solid var(--sf-border);padding:12px 18px 14px">
+        <textarea rows="3" placeholder="Reply to Heriberto Nathan…" style="width:100%;resize:none;box-sizing:border-box;font-family:inherit;font-size:13px;padding:8px 10px;border:1px solid var(--sf-border-strong);border-radius:var(--sf-radius);outline:none"></textarea>
+        <div style="display:flex;align-items:center;gap:8px;margin-top:8px">
+          <button class="sf-btn sf-btn--brand"><svg class="i" viewBox="0 0 24 24"><path d="M21 4L3 11l6 2.5L11.5 20 21 4z"/><path d="M9 13.5L21 4"/></svg> Send</button>
+          <button class="sf-btn sf-btn--icon"><svg class="i" viewBox="0 0 24 24"><path d="M20 11.5l-8.4 8.4a4.5 4.5 0 0 1-6.4-6.4l8.6-8.6a3 3 0 0 1 4.3 4.3l-8.5 8.5a1.5 1.5 0 0 1-2.2-2.1l7.8-7.8"/></svg></button>
+          <span style="flex:1"></span>
+          <button class="sf-btn sf-btn--icon">🗑</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+</div>
+<script>
+  document.querySelectorAll('.sf-mailrow').forEach(function(r){
+    r.addEventListener('click', function(e){
+      e.preventDefault();
+      document.querySelectorAll('.sf-mailrow').forEach(function(x){ x.style.background=''; });
+      r.style.background='var(--sf-selected)';
+    });
+  });
+</script>
+</body>
+</html>

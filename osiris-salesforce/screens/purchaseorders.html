@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Purchase Orders | SalesOS</title>
+<link rel="stylesheet" href="../slds.css">
+<script src="../sf.js" defer></script>
+</head>
+<body data-app="supply" data-tab="Purchase Orders">
+<div id="sf-main" class="sf-main">
+
+  <div class="sf-card">
+    <div class="sf-listhead" style="border:0;border-bottom:1px solid var(--sf-border);border-radius:0">
+      <span class="sf-objicon sf-objicon--lg sf-objicon--order"><svg class="i" viewBox="0 0 24 24"><path d="M6.5 7h11l-1 12.5H7.5L6.5 7z"/><path d="M9 7V5.5a3 3 0 0 1 6 0V7"/></svg></span>
+      <div><div class="sf-pagehead__eyebrow">Purchase Orders</div>
+        <div class="sf-listhead__view">All Purchase Orders <svg class="i" viewBox="0 0 24 24" style="width:14px;height:14px"><path d="M5 9l7 7 7-7"/></svg></div></div>
+      <div class="sf-listtools">
+        <button class="sf-btn">New PO</button>
+        <button class="sf-btn">Receive</button>
+        <button class="sf-btn">Export</button>
+        <button class="sf-btn">Refresh</button>
+      </div>
+    </div>
+    <div style="display:flex;align-items:center;gap:8px;padding:7px 14px;border-bottom:1px solid var(--sf-border)">
+      <span class="sf-listhead__meta">8 items • Updated a few seconds ago</span>
+      <span class="sf-search-list" style="margin-left:auto"><svg class="i" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M20 20l-4.4-4.4"/></svg><input data-list-search placeholder="Search this list..."></span>
+      <button class="sf-btn sf-btn--icon">⚙</button>
+      <button class="sf-btn sf-btn--icon">⟳</button>
+      <button class="sf-btn sf-btn--icon">▦</button>
+      <button class="sf-btn sf-btn--icon">⌕</button>
+    </div>
+    <div style="overflow:auto">
+      <table class="sf-table">
+        <thead><tr>
+          <th class="sf-check"><span class="sf-cbx"></span></th>
+          <th>PO Number <svg class="i caret" viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></svg></th>
+          <th>Supplier <svg class="i caret" viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></svg></th>
+          <th>Status <svg class="i caret" viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></svg></th>
+          <th class="num">Total <svg class="i caret" viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></svg></th>
+          <th>Expected Date <svg class="i caret" viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></svg></th>
+          <th>Owner <svg class="i caret" viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></svg></th>
+          <th class="sf-check"></th>
+        </tr></thead>
+        <tbody>
+          <tr><td class="sf-check"><span class="sf-cbx"></span></td><td><a href="purchaseorder-record.html">PO-4101</a></td><td><a href="supplier-record.html">Highland Bean Roasters</a></td><td>Ordered</td><td class="num">CA$32,400.00</td><td>6/28/2026</td><td>Nguyen Tam</td><td class="sf-rowmenu">▾</td></tr>
+          <tr><td class="sf-check"><span class="sf-cbx"></span></td><td><a href="purchaseorder-record.html">PO-4102</a></td><td><a href="supplier-record.html">Meridian Packaging Co.</a></td><td>Received</td><td class="num">CA$8,750.00</td><td>6/12/2026</td><td>Nguyen Tam</td><td class="sf-rowmenu">▾</td></tr>
+          <tr><td class="sf-check"><span class="sf-cbx"></span></td><td><a href="purchaseorder-record.html">PO-4103</a></td><td><a href="supplier-record.html">Cascade Filter Supply</a></td><td>Draft</td><td class="num">CA$4,120.00</td><td>—</td><td>Nguyen Tam</td><td class="sf-rowmenu">▾</td></tr>
+          <tr><td class="sf-check"><span class="sf-cbx"></span></td><td><a href="purchaseorder-record.html">PO-4104</a></td><td><a href="supplier-record.html">Orchard Valley Dairy</a></td><td>Ordered</td><td class="num">CA$6,580.00</td><td>6/24/2026</td><td>Nguyen Tam</td><td class="sf-rowmenu">▾</td></tr>
+          <tr><td class="sf-check"><span class="sf-cbx"></span></td><td><a href="purchaseorder-record.html">PO-4105</a></td><td><a href="supplier-record.html">Brewright Equipment Ltd.</a></td><td>Received</td><td class="num">CA$19,300.00</td><td>6/5/2026</td><td>Nguyen Tam</td><td class="sf-rowmenu">▾</td></tr>
+          <tr><td class="sf-check"><span class="sf-cbx"></span></td><td><a href="purchaseorder-record.html">PO-4106</a></td><td><a href="supplier-record.html">Summit Logistics Partners</a></td><td>Ordered</td><td class="num">CA$2,940.00</td><td>7/2/2026</td><td>Nguyen Tam</td><td class="sf-rowmenu">▾</td></tr>
+          <tr><td class="sf-check"><span class="sf-cbx"></span></td><td><a href="purchaseorder-record.html">PO-4107</a></td><td><a href="supplier-record.html">Highland Bean Roasters</a></td><td>Draft</td><td class="num">CA$28,900.00</td><td>—</td><td>Nguyen Tam</td><td class="sf-rowmenu">▾</td></tr>
+          <tr><td class="sf-check"><span class="sf-cbx"></span></td><td><a href="purchaseorder-record.html">PO-4108</a></td><td><a href="supplier-record.html">Northgate Cup &amp; Lid Co.</a></td><td>Received</td><td class="num">CA$11,460.00</td><td>5/30/2026</td><td>Nguyen Tam</td><td class="sf-rowmenu">▾</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Dashboard | SalesOS mobile</title>
+<link rel="stylesheet" href="../slds.css">
+<link rel="stylesheet" href="../slds-mobile.css">
+<script src="../sf-mobile.js" defer></script>
+</head>
+<body data-mscreen="dashboard" data-title="Dashboard" data-area="more">
+<main id="sf-m-main" class="m-body">
+
+  <div class="m-kpis">
+    <div class="m-kpi"><div class="m-kpi__l">Open pipeline</div><div class="m-kpi__v">CA$433,057</div><div class="m-kpi__d" style="color:#0b6a0b">13 deals</div></div>
+    <div class="m-kpi"><div class="m-kpi__l">Won this month</div><div class="m-kpi__v">CA$84,200</div><div class="m-kpi__d" style="color:#0b6a0b">▲ 12%</div></div>
+    <div class="m-kpi"><div class="m-kpi__l">Win rate</div><div class="m-kpi__v">38%</div><div class="m-kpi__d" style="color:var(--sf-text-weakest)">last 90 days</div></div>
+    <div class="m-kpi"><div class="m-kpi__l">Open cases</div><div class="m-kpi__v">12</div><div class="m-kpi__d" style="color:#b3261e">3 high</div></div>
+  </div>
+
+  <div class="m-feed">
+
+    <!-- Pipeline by stage -->
+    <div class="m-fcard">
+      <div class="m-fcard__h">Pipeline by Stage</div>
+      <div class="m-fcard__b" style="padding:14px">
+        <div class="sf-bars">
+          <span class="sf-bar" style="height:55%;background:#0078d4"></span>
+          <span class="sf-bar" style="height:80%;background:#5867e8"></span>
+          <span class="sf-bar" style="height:100%;background:#fcb95b"></span>
+          <span class="sf-bar" style="height:45%;background:#08a69e"></span>
+          <span class="sf-bar" style="height:30%;background:#066afe"></span>
+        </div>
+        <div class="sf-legend">
+          <span><i style="background:#0078d4"></i>Qualify</span>
+          <span><i style="background:#5867e8"></i>Develop</span>
+          <span><i style="background:#fcb95b"></i>Propose</span>
+          <span><i style="background:#08a69e"></i>Negotiate</span>
+          <span><i style="background:#066afe"></i>Close</span>
+        </div>
+      </div>
+      <div class="m-fcard__foot">View Report · As of today</div>
+    </div>
+
+    <!-- Leads by source -->
+    <div class="m-fcard">
+      <div class="m-fcard__h">Leads by Source</div>
+      <div class="m-fcard__b" style="padding:14px;display:flex;flex-direction:column;align-items:center">
+        <div class="sf-donut"></div>
+        <div class="sf-legend">
+          <span><i style="background:#0078d4"></i>Web</span>
+          <span><i style="background:#5c2e91"></i>Referral</span>
+          <span><i style="background:#d83b01"></i>Event</span>
+          <span><i style="background:#008272"></i>Partner</span>
+        </div>
+      </div>
+      <div class="m-fcard__foot">1,103 leads · As of today</div>
+    </div>
+
+    <!-- Cases by status -->
+    <div class="m-fcard">
+      <div class="m-fcard__h">Cases by Status</div>
+      <div class="m-fcard__b" style="padding:14px">
+        <div class="sf-bars">
+          <span class="sf-bar" style="height:80%;background:#f2cf5b"></span>
+          <span class="sf-bar" style="height:45%;background:#0078d4"></span>
+          <span class="sf-bar" style="height:20%;background:#08a69e"></span>
+        </div>
+        <div class="sf-legend">
+          <span><i style="background:#f2cf5b"></i>New</span>
+          <span><i style="background:#0078d4"></i>Working</span>
+          <span><i style="background:#08a69e"></i>Closed</span>
+        </div>
+      </div>
+      <div class="m-fcard__foot">12 open cases · As of today</div>
+    </div>
+
+  </div>
+</main>
+</body>
+</html>

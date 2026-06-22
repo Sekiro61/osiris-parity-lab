@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Billing | SalesOS</title>
+<link rel="stylesheet" href="../slds.css">
+<script src="../sf.js" defer></script>
+</head>
+<body data-app="settings" data-tab="Billing">
+<div id="sf-main" class="sf-main">
+
+  <div class="sf-pagehead">
+    <span class="sf-objicon sf-objicon--lg sf-objicon--invoice"><svg class="i" viewBox="0 0 24 24"><path d="M6 3h12v18l-2-1.4L14 21l-2-1.4L10 21l-2-1.4L6 21V3z"/><path d="M9 8h6M9 12h6"/></svg></span>
+    <div><div class="sf-pagehead__eyebrow">Settings</div><div class="sf-pagehead__title">Billing</div></div>
+    <div class="sf-pagehead__actions">
+      <button class="sf-btn">Export</button>
+      <button class="sf-btn sf-btn--brand">Change Plan</button>
+    </div>
+  </div>
+
+  <div style="display:grid;grid-template-columns:220px minmax(0,1fr);gap:12px;align-items:start">
+
+    <!-- LEFT: nav -->
+    <nav class="sf-card" id="setNav" style="padding:6px 0">
+      <button class="sf-menu__item is-active" data-target="sec-plan" style="width:100%">Plan</button>
+      <button class="sf-menu__item" data-target="sec-payment" style="width:100%">Payment Method</button>
+      <button class="sf-menu__item" data-target="sec-history" style="width:100%">Billing History</button>
+    </nav>
+
+    <!-- RIGHT: panes -->
+    <div>
+
+      <!-- PLAN -->
+      <section class="sf-setsec" id="sec-plan">
+        <div class="sf-card" style="padding:16px;margin-bottom:12px">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap">
+            <div>
+              <div style="display:flex;align-items:center;gap:8px">
+                <span style="font-weight:700;font-size:16px">Professional</span>
+                <span style="color:#0b6a0b;font-weight:700;font-size:12px">Active</span>
+              </div>
+              <div style="font-size:12px;color:var(--sf-text-weakest);margin-top:4px">Billed annually · renews 1 Jul 2026</div>
+            </div>
+            <div style="text-align:right">
+              <div style="font-weight:700;font-size:22px">CA$45<span style="color:var(--sf-text-weakest);font-size:12px;font-weight:400"> / user / mo</span></div>
+              <div style="font-size:12px;color:var(--sf-text-weakest)">12 of 15 seats used</div>
+            </div>
+          </div>
+        </div>
+        <div class="sf-card" style="padding:4px 18px 16px">
+          <div class="sf-section" style="border-bottom:0"><div class="sf-section__h">Subscription</div>
+            <div class="sf-rl__item"><div style="flex:1"><div style="font-weight:700">Plan tier</div><div style="font-size:12px;color:var(--sf-text-weakest)">Upgrade or downgrade at any time.</div></div><button class="sf-btn">Change Plan</button></div>
+            <div class="sf-rl__item"><div style="flex:1"><div style="font-weight:700">Billing cycle</div><div style="font-size:12px;color:var(--sf-text-weakest)">Switch between monthly and annual billing.</div></div><div style="font-weight:700">Annual</div></div>
+            <div class="sf-rl__item"><div style="flex:1"><div style="font-weight:700">Seats</div><div style="font-size:12px;color:var(--sf-text-weakest)">Number of licensed users on this account.</div></div><div style="font-weight:700">15</div></div>
+            <div class="sf-rl__item" style="border-bottom:0"><div style="flex:1"><div style="font-weight:700">Cancel subscription</div><div style="font-size:12px;color:var(--sf-text-weakest)">Your plan stays active until the end of the period.</div></div><button class="sf-btn">Cancel Plan</button></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PAYMENT METHOD -->
+      <section class="sf-setsec" id="sec-payment" hidden>
+        <div class="sf-card" style="padding:16px;margin-bottom:12px">
+          <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap">
+            <span class="sf-objicon sf-objicon--lg" style="background:var(--sf-brand)"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 9.5h18"/></svg></span>
+            <div style="flex:1;min-width:160px"><div style="font-weight:700">Visa ending in 4242</div><div style="font-size:12px;color:var(--sf-text-weakest)">Expires 08 / 2027</div></div>
+            <span style="color:#0b6a0b;font-weight:700;font-size:12px">Default</span>
+            <a href="#">Update</a>
+          </div>
+        </div>
+        <div class="sf-card" style="padding:4px 18px 16px">
+          <div class="sf-section" style="border-bottom:0"><div class="sf-section__h">Billing Details</div>
+            <div class="sf-field"><div class="sf-field__label">Name on card</div><div class="sf-field__val">Nguyen Tam<svg class="i pencil" viewBox="0 0 24 24"><path d="M4 20l4.2-1L19 8.2 15.8 5 5 15.8 4 20z"/></svg></div></div>
+            <div class="sf-field"><div class="sf-field__label">Billing email</div><div class="sf-field__val">billing@osiris.one<svg class="i pencil" viewBox="0 0 24 24"><path d="M4 20l4.2-1L19 8.2 15.8 5 5 15.8 4 20z"/></svg></div></div>
+            <div class="sf-field"><div class="sf-field__label">Billing address</div><div class="sf-field__val">48 Tran Hung Dao, Hanoi<svg class="i pencil" viewBox="0 0 24 24"><path d="M4 20l4.2-1L19 8.2 15.8 5 5 15.8 4 20z"/></svg></div></div>
+            <div class="sf-field"><div class="sf-field__label">Tax ID / VAT</div><div class="sf-field__val">VN-0312456789</div></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- BILLING HISTORY -->
+      <section class="sf-setsec" id="sec-history" hidden>
+        <div class="sf-card" style="overflow:hidden">
+          <div class="sf-card__head"><span class="sf-card__title">Billing History <span class="sf-card__count">(5)</span></span></div>
+          <div style="overflow:auto">
+            <table class="sf-table">
+              <thead><tr>
+                <th>Invoice <svg class="i caret" viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></svg></th>
+                <th>Date <svg class="i caret" viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></svg></th>
+                <th>Plan <svg class="i caret" viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></svg></th>
+                <th class="num">Amount <svg class="i caret" viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></svg></th>
+                <th>Status <svg class="i caret" viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></svg></th>
+                <th class="num">Receipt</th>
+              </tr></thead>
+              <tbody>
+                <tr><td>INV-2026-0612</td><td>01 Jun 2026</td><td>Professional · Annual</td><td class="num">CA$8,100.00</td><td><span style="color:#0b6a0b;font-weight:700">Paid</span></td><td class="num"><a href="#">PDF</a></td></tr>
+                <tr><td>INV-2025-0588</td><td>01 Jun 2025</td><td>Professional · Annual</td><td class="num">CA$7,560.00</td><td><span style="color:#0b6a0b;font-weight:700">Paid</span></td><td class="num"><a href="#">PDF</a></td></tr>
+                <tr><td>INV-2025-0501</td><td>14 Mar 2025</td><td>Professional · Seat add-on</td><td class="num">CA$135.00</td><td><span style="color:#0b6a0b;font-weight:700">Paid</span></td><td class="num"><a href="#">PDF</a></td></tr>
+                <tr><td>INV-2024-0444</td><td>01 Jun 2024</td><td>Standard · Annual</td><td class="num">CA$3,600.00</td><td><span style="color:#b76e00;font-weight:700">Refunded</span></td><td class="num"><a href="#">PDF</a></td></tr>
+                <tr><td>INV-2026-0701</td><td>01 Jul 2026</td><td>Professional · Annual</td><td class="num">CA$8,100.00</td><td><span style="color:var(--sf-text-weakest);font-weight:700">Upcoming</span></td><td class="num" style="color:var(--sf-text-weakest)">—</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+    </div>
+
+  </div>
+
+</div>
+<script>
+(function(){
+  var nav = document.getElementById('setNav');
+  var items = [].slice.call(nav.querySelectorAll('.sf-menu__item'));
+  items.forEach(function(it){
+    it.addEventListener('click', function(){
+      items.forEach(function(x){ x.classList.remove('is-active'); });
+      it.classList.add('is-active');
+      var t = it.getAttribute('data-target');
+      document.querySelectorAll('.sf-setsec').forEach(function(sec){ sec.hidden = (sec.id !== t); });
+    });
+  });
+})();
+</script>
+<style>.sf-menu__item.is-active{background:var(--sf-selected);font-weight:700}.sf-rl__item{gap:12px}</style>
+</body>
+</html>

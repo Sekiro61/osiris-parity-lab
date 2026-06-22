@@ -1,0 +1,330 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dashboard</title>
+<link rel="stylesheet" href="../tokens.css">
+<link rel="stylesheet" href="../base.css">
+<link rel="stylesheet" href="../components.css">
+<link rel="stylesheet" href="../home.css">
+<script src="../theme.js"></script>
+<link rel="stylesheet" href="../app.css">
+<script src="../app.js" defer></script>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+<symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></symbol>
+<symbol id="i-settings" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 13.5a7.8 7.8 0 0 0 0-3l1.7-1.3-1.8-3.1-2 .8a7.6 7.6 0 0 0-2.6-1.5l-.3-2.1H7.6l-.3 2.1a7.6 7.6 0 0 0-2.6 1.5l-2-.8L.9 9.2l1.7 1.3a7.8 7.8 0 0 0 0 3L.9 14.8l1.8 3.1 2-.8a7.6 7.6 0 0 0 2.6 1.5l.3 2.1h3.8l.3-2.1a7.6 7.6 0 0 0 2.6-1.5l2 .8 1.8-3.1-1.7-1.3z"/></symbol>
+<symbol id="i-home" viewBox="0 0 24 24"><path d="M3.5 11.5L12 4l8.5 7.5"/><path d="M5.5 10v9.5h4.5v-6h4v6h4.5V10"/></symbol>
+<symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M20 20l-4.4-4.4"/></symbol>
+<symbol id="i-more" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></symbol>
+<symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+<symbol id="i-report" viewBox="0 0 24 24"><rect x="4" y="3.5" width="16" height="17" rx="2"/><path d="M8 13v4M12 9v8M16 11v6"/></symbol>
+<symbol id="i-chev-down" viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></symbol>
+<symbol id="i-chev-right" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 6.5"/></symbol>
+<symbol id="i-refresh" viewBox="0 0 24 24"><path d="M4.5 12a7.5 7.5 0 0 1 12.9-5.2L20 9M20 3.5V9h-5.5"/><path d="M19.5 12a7.5 7.5 0 0 1-12.9 5.2L4 15M4 20.5V15h5.5"/></symbol>
+<symbol id="i-share" viewBox="0 0 24 24"><circle cx="6" cy="12" r="2.4"/><circle cx="18" cy="6" r="2.4"/><circle cx="18" cy="18" r="2.4"/><path d="M8.1 10.9l7.8-3.7M8.1 13.1l7.8 3.7"/></symbol>
+<symbol id="i-save" viewBox="0 0 24 24"><path d="M5 3.5h11l3 3v14H5v-17z"/><path d="M8 3.5v6h7v-6M8.5 14h7v6.5h-7z"/></symbol>
+<symbol id="i-dashboard" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7" height="7" rx="1.2"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.2"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.2"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.2"/></symbol>
+<symbol id="i-rocket" viewBox="0 0 24 24"><path d="M12 3c2.8 0 5.5 2.8 5.5 6.6 0 2-.9 4-2.8 5.9l-2.7 1.8-2.7-1.8C7.4 13.6 6.5 11.6 6.5 9.6 6.5 5.8 9.2 3 12 3z"/><circle cx="12" cy="9" r="1.6"/><path d="M9 16l-2.5 3M15 16l2.5 3"/></symbol>
+<symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 9.5h17M8 3v4M16 3v4"/></symbol>
+<symbol id="i-tasks" viewBox="0 0 24 24"><path d="M10 7h10M10 12h10M10 17h10"/><path d="M4 6.5l1.3 1.3L7.5 5.5M4 16.5l1.3 1.3L7.5 15.5"/></symbol>
+<symbol id="i-phone" viewBox="0 0 24 24"><path d="M5.5 4h3.2l1.5 4-2.1 1.5a12.5 12.5 0 0 0 5.9 5.9l1.5-2.1 4 1.5v3.2a1.8 1.8 0 0 1-1.9 1.8A15.5 15.5 0 0 1 3.7 5.9 1.8 1.8 0 0 1 5.5 4z"/></symbol>
+<symbol id="i-leads" viewBox="0 0 24 24"><circle cx="8.5" cy="8.5" r="3"/><path d="M3 19c0-3 2.5-5.2 5.5-5.2S14 16 14 19"/><path d="M15.5 6.5a3 3 0 0 1 0 6M17.5 19c0-2.2-1.1-3.9-2.8-4.8"/></symbol>
+<symbol id="i-opportunities" viewBox="0 0 24 24"><path d="M4 8l3.2 3L12 5l4.8 6L20 8l-1.4 9.5H5.4L4 8z"/><path d="M5.4 17.5h13.2"/></symbol>
+<symbol id="i-forecast" viewBox="0 0 24 24"><path d="M4 17l5-5 3 3 7-7"/><path d="M15.5 8H20v4.5"/></symbol>
+<symbol id="i-contacts" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="11" r="2.3"/><path d="M5.5 16.4c.6-1.6 2-2.5 3.5-2.5s2.9.9 3.5 2.5M15.5 9.5H19M15.5 12.5H19M15.5 15.5h2.5"/></symbol>
+<symbol id="i-accounts" viewBox="0 0 24 24"><path d="M5 20.5V5a1 1 0 0 1 1-1h7a1 1 0 0 1 1 1v15.5M14 20.5V9h4.5a1 1 0 0 1 1 1v10.5M3.5 20.5h17"/><path d="M7.5 8h2.5M7.5 11.5h2.5M7.5 15h2.5M16.5 12.5h1M16.5 16h1"/></symbol>
+<symbol id="i-resources" viewBox="0 0 24 24"><path d="M4 5.2A2 2 0 0 1 6 3.2h6v16.6H6a2 2 0 0 0-2 2V5.2z"/><path d="M20 5.2a2 2 0 0 0-2-2h-6v16.6h6a2 2 0 0 1 2 2V5.2z"/></symbol>
+<symbol id="i-phone-out" viewBox="0 0 24 24"><path d="M5.5 4h3.2l1.5 4-2.1 1.5a12.5 12.5 0 0 0 5.9 5.9l1.5-2.1 4 1.5v3.2a1.8 1.8 0 0 1-1.9 1.8A15.5 15.5 0 0 1 3.7 5.9 1.8 1.8 0 0 1 5.5 4z"/></symbol>
+<symbol id="i-expand" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-7 7M10 20H4v-6M4 20l7-7"/></symbol>
+<symbol id="i-quote" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h4"/></symbol>
+<symbol id="i-order" viewBox="0 0 24 24"><path d="M6.5 7h11l-1 12.5H7.5L6.5 7z"/><path d="M9 7V5.5a3 3 0 0 1 6 0V7"/></symbol>
+<symbol id="i-invoice" viewBox="0 0 24 24"><path d="M6 3h12v18l-2-1.4L14 21l-2-1.4L10 21l-2-1.4L6 21V3z"/><path d="M9 8h6M9 12h6"/></symbol>
+<symbol id="i-product" viewBox="0 0 24 24"><path d="M12 3l8 4-8 4-8-4 8-4z"/><path d="M4 7v10l8 4 8-4V7M12 11v10"/></symbol>
+<symbol id="i-case" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5.5A2.5 2.5 0 0 1 10.5 3h3A2.5 2.5 0 0 1 16 5.5V7"/></symbol>
+</svg>
+
+<div class="app" id="app">
+  <div class="banner">
+    <span>Welcome to Business Suite! You have 30 days left in your free trial.</span>
+    <button class="btn btn--subtle btn--sm banner__cta">Compare plans</button>
+  </div>
+
+  <nav class="nav">
+    <div class="nav__top"><button class="btn btn--icon" id="hamburger" aria-label="Collapse"><svg class="ico"><use href="#i-menu"/></svg></button><a class="btn btn--icon" href="desktop-settings.html" aria-label="Settings"><svg class="ico"><use href="#i-settings"/></svg></a></div>
+    <div class="nav__group"><div class="nav__group-title">My work</div>
+      <a class="nav__item" href="desktop-home.html"><svg class="ico"><use href="#i-home"/></svg><span>Home</span></a>
+      <a class="nav__item nav__item--active" href="desktop-dashboard.html"><svg class="ico"><use href="#i-dashboard"/></svg><span>Dashboard</span></a>
+      <a class="nav__item" href="desktop-accelerator.html"><svg class="ico"><use href="#i-rocket"/></svg><span>Sales accelerator</span></a>
+    </div>
+    <div class="nav__group"><div class="nav__group-title">Activities</div>
+      <a class="nav__item" href="desktop-calendar.html"><svg class="ico"><use href="#i-calendar"/></svg><span>Calendar</span></a>
+      <a class="nav__item" href="desktop-tasks.html"><svg class="ico"><use href="#i-tasks"/></svg><span>Tasks</span></a>
+      <a class="nav__item" href="desktop-calls.html"><svg class="ico"><use href="#i-phone"/></svg><span>Calls</span></a>
+    </div>
+    <div class="nav__group"><div class="nav__group-title">Pipeline</div>
+      <a class="nav__item" href="desktop-leads.html"><svg class="ico"><use href="#i-leads"/></svg><span>Leads</span></a>
+      <a class="nav__item" href="desktop-grid.html"><svg class="ico"><use href="#i-opportunities"/></svg><span>Opportunities</span></a>
+      <a class="nav__item" href="desktop-forecasts.html"><svg class="ico"><use href="#i-forecast"/></svg><span>Forecasts</span></a>
+    </div>
+    <div class="nav__group"><div class="nav__group-title">Customers</div>
+      <a class="nav__item" href="desktop-contacts.html"><svg class="ico"><use href="#i-contacts"/></svg><span>Contacts</span></a>
+      <a class="nav__item" href="desktop-accounts.html"><svg class="ico"><use href="#i-accounts"/></svg><span>Accounts</span></a>
+    </div>
+    <div class="nav__group"><div class="nav__group-title">Collateral</div>
+      <a class="nav__item" href="desktop-quotes.html"><svg class="ico"><use href="#i-quote"/></svg><span>Quotes</span></a>
+      <a class="nav__item" href="desktop-orders.html"><svg class="ico"><use href="#i-order"/></svg><span>Orders</span></a>
+      <a class="nav__item" href="desktop-invoices.html"><svg class="ico"><use href="#i-invoice"/></svg><span>Invoices</span></a>
+      <a class="nav__item" href="desktop-products.html"><svg class="ico"><use href="#i-product"/></svg><span>Products</span></a>
+    </div>
+    <div class="nav__group"><div class="nav__group-title">Service</div>
+      <a class="nav__item" href="desktop-cases.html"><svg class="ico"><use href="#i-case"/></svg><span>Cases</span></a>
+    </div>
+    <div class="nav__group"><div class="nav__group-title">Learn</div>
+      <a class="nav__item" href="desktop-resources.html"><svg class="ico"><use href="#i-resources"/></svg><span>Resources</span></a>
+    </div>
+  </nav>
+
+  <div class="app__content">
+    <div class="cmdbar">
+      <button class="btn btn--subtle"><svg class="ico"><use href="#i-save"/></svg> Save As</button>
+      <button class="btn btn--subtle"><svg class="ico"><use href="#i-plus"/></svg> New <svg class="ico ico--sm"><use href="#i-chev-down"/></svg></button>
+      <button class="btn btn--subtle"><svg class="ico"><use href="#i-check"/></svg> Set As Default</button>
+      <button class="btn btn--subtle"><svg class="ico"><use href="#i-refresh"/></svg> Refresh All</button>
+      <span class="cmdbar__spacer"></span>
+      <button class="btn btn--subtle"><svg class="ico"><use href="#i-share"/></svg> Share</button>
+    </div>
+
+    <div class="dash">
+      <div class="dash__title">Dashboard <svg class="ico ico--sm"><use href="#i-chev-down"/></svg></div>
+
+      <div class="home-grid">
+
+        <!-- My Leads -->
+        <section class="home-card">
+          <div class="home-card__head">
+            <button class="home-card__sel" type="button">
+              <svg class="ico ico-entity"><use href="#i-leads"/></svg>
+              <span class="home-card__title">My Leads</span>
+              <svg class="ico ico-caret"><use href="#i-chev-down"/></svg>
+            </button>
+            <div class="home-card__tools">
+              <button class="btn btn--icon btn--subtle" aria-label="Search card"><svg class="ico"><use href="#i-search"/></svg></button>
+            </div>
+            <div class="home-card__actions">
+              <button class="btn btn--icon btn--subtle" aria-label="New record"><svg class="ico"><use href="#i-plus"/></svg></button>
+              <button class="btn btn--icon btn--subtle" aria-label="Card actions"><svg class="ico"><use href="#i-more"/></svg></button>
+            </div>
+          </div>
+          <div class="home-card__body">
+            <table class="home-mini"><thead><tr><th>Lead Status</th><th>First Name</th><th>Last Name</th></tr></thead>
+            <tbody>
+              <tr><td><a>Contacted</a></td><td>-</td><td>test</td></tr>
+              <tr><td><a>Won</a></td><td>Ismail</td><td>Gunaydin</td></tr>
+            </tbody></table>
+          </div>
+          <div class="home-card__foot">
+            <a>View Report</a>
+            <span class="home-card__asof">As of today at 10:01</span>
+            <button class="home-card__refresh" aria-label="Refresh card"><svg class="ico"><use href="#i-refresh"/></svg></button>
+          </div>
+        </section>
+
+        <!-- My Opportunities -->
+        <section class="home-card">
+          <div class="home-card__head">
+            <button class="home-card__sel" type="button">
+              <svg class="ico ico-entity"><use href="#i-opportunities"/></svg>
+              <span class="home-card__title">My Opportunities</span>
+              <svg class="ico ico-caret"><use href="#i-chev-down"/></svg>
+            </button>
+            <div class="home-card__tools">
+              <button class="btn btn--icon btn--subtle" aria-label="Search card"><svg class="ico"><use href="#i-search"/></svg></button>
+            </div>
+            <div class="home-card__actions">
+              <button class="btn btn--icon btn--subtle" aria-label="New record"><svg class="ico"><use href="#i-plus"/></svg></button>
+              <button class="btn btn--icon btn--subtle" aria-label="Card actions"><svg class="ico"><use href="#i-more"/></svg></button>
+            </div>
+          </div>
+          <div class="home-card__body">
+            <table class="home-mini"><thead><tr><th>Stage</th><th>Opportunity Name</th><th>Amount</th></tr></thead>
+            <tbody>
+              <tr><td><a>Qualify</a></td><td>New Business</td><td>200 d</td></tr>
+            </tbody></table>
+          </div>
+          <div class="home-card__foot">
+            <a>View Report</a>
+            <span class="home-card__asof">As of today at 10:01</span>
+            <button class="home-card__refresh" aria-label="Refresh card"><svg class="ico"><use href="#i-refresh"/></svg></button>
+          </div>
+        </section>
+
+        <!-- My Contacts (empty) -->
+        <section class="home-card">
+          <div class="home-card__head">
+            <button class="home-card__sel" type="button">
+              <svg class="ico ico-entity"><use href="#i-contacts"/></svg>
+              <span class="home-card__title">My Contacts</span>
+              <svg class="ico ico-caret"><use href="#i-chev-down"/></svg>
+            </button>
+            <div class="home-card__tools">
+              <button class="btn btn--icon btn--subtle" aria-label="Search card"><svg class="ico"><use href="#i-search"/></svg></button>
+            </div>
+            <div class="home-card__actions">
+              <button class="btn btn--icon btn--subtle" aria-label="New record"><svg class="ico"><use href="#i-plus"/></svg></button>
+              <button class="btn btn--icon btn--subtle" aria-label="Card actions"><svg class="ico"><use href="#i-more"/></svg></button>
+            </div>
+          </div>
+          <div class="home-card__body">
+            <div class="home-empty">
+              <div class="home-empty__art"><svg class="ico"><use href="#i-contacts"/></svg></div>
+              <div class="home-empty__text">Add contacts and see who is new.</div>
+              <button class="btn btn--outline btn--sm"><svg class="ico"><use href="#i-plus"/></svg> New</button>
+            </div>
+          </div>
+          <div class="home-card__foot">
+            <a>View Report</a>
+            <span class="home-card__asof">As of today at 10:01</span>
+            <button class="home-card__refresh" aria-label="Refresh card"><svg class="ico"><use href="#i-refresh"/></svg></button>
+          </div>
+        </section>
+
+        <!-- Recent Records -->
+        <section class="home-card">
+          <div class="home-card__head">
+            <button class="home-card__sel" type="button">
+              <svg class="ico ico-entity"><use href="#i-refresh"/></svg>
+              <span class="home-card__title">Recent Records</span>
+            </button>
+            <div class="home-card__actions" style="margin-left:auto">
+              <button class="btn btn--icon btn--subtle" aria-label="Card actions"><svg class="ico"><use href="#i-more"/></svg></button>
+            </div>
+          </div>
+          <div class="home-card__body">
+            <div class="home-recent">
+              <div class="home-recent__item">
+                <div class="home-recent__tile home-recent__tile--teal"><svg class="ico"><use href="#i-report"/></svg></div>
+                <div class="home-recent__body"><div class="home-recent__name">Open Cases for Accounts I Own</div><div class="home-recent__sub">Report</div></div>
+              </div>
+              <div class="home-recent__item">
+                <div class="home-recent__tile home-recent__tile--orange"><svg class="ico"><use href="#i-opportunities"/></svg></div>
+                <div class="home-recent__body"><div class="home-recent__name">New Business</div><div class="home-recent__sub">Opportunity</div></div>
+              </div>
+              <div class="home-recent__item">
+                <div class="home-recent__tile home-recent__tile--purple"><svg class="ico"><use href="#i-contacts"/></svg></div>
+                <div class="home-recent__body"><div class="home-recent__name">Gunaydin Ismail</div><div class="home-recent__sub">Contact</div></div>
+              </div>
+              <div class="home-recent__item">
+                <div class="home-recent__tile home-recent__tile--blue"><svg class="ico"><use href="#i-accounts"/></svg></div>
+                <div class="home-recent__body"><div class="home-recent__name">Ismail</div><div class="home-recent__sub">Account</div></div>
+              </div>
+              <div class="home-recent__item">
+                <div class="home-recent__tile home-recent__tile--teal"><svg class="ico"><use href="#i-report"/></svg></div>
+                <div class="home-recent__body"><div class="home-recent__name">test</div><div class="home-recent__sub">Lead</div></div>
+              </div>
+            </div>
+          </div>
+          <div class="home-card__foot">
+            <a>View Report</a>
+            <span class="home-card__asof">As of today at 10:01</span>
+            <button class="home-card__refresh" aria-label="Refresh card"><svg class="ico"><use href="#i-refresh"/></svg></button>
+          </div>
+        </section>
+
+      </div>
+
+      <div class="tiles">
+
+        <!-- Work items -->
+        <section class="tile">
+          <div class="tile__head"><span class="tile__title">Work items</span><a class="tile__link">Show all <svg class="ico"><use href="#i-expand"/></svg></a></div>
+          <div class="tile__body">
+            <div style="font-weight:600;margin-bottom:6px">My work list</div>
+            <div class="wl__group"><span>3 weeks ago</span><span>4</span></div>
+            <div class="wl__item"><span class="avatar av-4">LP</span><div><div class="wl__name">Lilly Pyles</div><div class="wl__role">Cafeteria Manager · A. Datum Corporation</div></div></div>
+            <div class="wl__item"><span class="avatar av-5">JL</span><div><div class="wl__name">Josiah Love</div><div class="wl__role">Store Manager · Alpine Ski House</div></div></div>
+            <div class="wl__item"><span class="avatar av-3">GC</span><div><div class="wl__name">Gabriela Christiansen</div><div class="wl__role">Purchasing Manager · A. Datum Corporation</div></div></div>
+          </div>
+          <div class="tile__foot"><span>4 items</span><span>Last updated at 3:34 AM</span></div>
+        </section>
+
+        <!-- Open Leads (pie) -->
+        <section class="tile">
+          <div class="tile__head"><span class="tile__title">Open Leads</span><a class="tile__link">Show all <svg class="ico"><use href="#i-expand"/></svg></a></div>
+          <div class="tile__body">
+            <div class="subhead" style="text-align:center">Leads by Source</div>
+            <div class="pie"></div>
+            <div class="legend">
+              <span class="legend__i"><span class="legend__sw" style="background:#0078d4"></span>Employee Referral</span>
+              <span class="legend__i"><span class="legend__sw" style="background:#5c2e91"></span>External Referral</span>
+              <span class="legend__i"><span class="legend__sw" style="background:#d83b01"></span>Other</span>
+              <span class="legend__i"><span class="legend__sw" style="background:#107c10"></span>Partner</span>
+              <span class="legend__i"><span class="legend__sw" style="background:#b4009e"></span>Trade Show</span>
+              <span class="legend__i"><span class="legend__sw" style="background:#008272"></span>Web</span>
+              <span class="legend__i"><span class="legend__sw" style="background:#c239b3"></span>Word of Mouth</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- Recent calls -->
+        <section class="tile">
+          <div class="tile__head"><span class="tile__title">Recent calls</span><a class="tile__link">Show all <svg class="ico"><use href="#i-expand"/></svg></a></div>
+          <div class="tile__body" style="padding:0">
+            <div class="calls__item"><span class="avatar av-3">Fc</span><div class="calls__t"><b>Follow-up call</b><br>Jeremy Johnson</div><span class="calls__date">5/26/2026</span></div>
+            <div class="calls__item"><span class="avatar av-3">Fc</span><div class="calls__t"><b>Follow-up call</b><br>Josiah Love</div><span class="calls__date">5/26/2026</span></div>
+            <div class="calls__item"><span class="avatar av-3">Fc</span><div class="calls__t"><b>Follow-up call</b><br>Gabriela Christiansen</div><span class="calls__date">5/26/2026</span></div>
+            <div class="calls__item"><span class="avatar av-3">Fc</span><div class="calls__t"><b>Follow-up call</b><br>Lilly Pyles</div><span class="calls__date">5/26/2026</span></div>
+            <div class="calls__item"><span class="avatar av-3">Fc</span><div class="calls__t"><b>Follow-up call</b><br>Avery Howard</div><span class="calls__date">5/26/2026</span></div>
+          </div>
+          <div class="tile__foot"><span>1 - 6 of 21</span><span>Page 1 →</span></div>
+        </section>
+
+        <!-- Pipeline by stage (funnel) -->
+        <section class="tile tile--wide">
+          <div class="tile__head"><span class="tile__title">Pipeline by stage</span><a class="tile__link">Show all <svg class="ico"><use href="#i-expand"/></svg></a></div>
+          <div class="tile__body" style="display:flex;flex-direction:column">
+            <div style="display:flex;flex:1">
+              <div style="writing-mode:vertical-rl;transform:rotate(180deg);color:var(--text-2);font-size:var(--fs-caption);padding:8px 4px">Est revenue</div>
+              <div style="flex:1">
+                <div class="funnel">
+                  <div class="funnel__seg s1"></div>
+                  <div class="funnel__seg s2"></div>
+                  <div class="funnel__seg s3"></div>
+                  <div class="funnel__seg s4"></div>
+                </div>
+                <div class="funnel__axis">Pipeline Phase</div>
+              </div>
+            </div>
+            <div class="legend" style="justify-content:flex-start;padding:8px 16px">
+              <span class="legend__i"><span class="legend__sw" style="background:#0a2a5e"></span>1-Qualify</span>
+              <span class="legend__i"><span class="legend__sw" style="background:#e36873"></span>2-Develop</span>
+              <span class="legend__i"><span class="legend__sw" style="background:#7a1f6e"></span>3-Propose</span>
+              <span class="legend__i"><span class="legend__sw" style="background:#a8c6ec"></span>4-Close</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- Opportunities at risk (empty) -->
+        <section class="tile">
+          <div class="tile__head"><span class="tile__title">Opportunities at risk</span><span class="card__actions"><button class="btn btn--icon btn--subtle"><svg class="ico ico--sm"><use href="#i-chev-down"/></svg></button></span></div>
+          <div class="tile__body" style="display:flex;align-items:center;justify-content:center">
+            <div class="railcard__empty"><svg class="ico"><use href="#i-opportunities"/></svg><div>No data available</div></div>
+          </div>
+          <div class="tile__foot"><span>0 - 0 of 0</span><span>Page 1</span></div>
+        </section>
+
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  document.getElementById('hamburger').addEventListener('click', () =>
+    document.getElementById('app').classList.toggle('app--collapsed'));
+</script>
+</body>
+</html>

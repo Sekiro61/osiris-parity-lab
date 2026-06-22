@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dispatch | SalesOS</title>
+<link rel="stylesheet" href="../slds.css">
+<script src="../sf.js" defer></script>
+</head>
+<body data-app="supply" data-tab="Dispatch">
+<div id="sf-main" class="sf-main">
+
+  <div class="sf-pagehead">
+    <span class="sf-objicon sf-objicon--lg sf-objicon--calendar"><svg class="i" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 9.5h17M8 3v4M16 3v4"/></svg></span>
+    <div><div class="sf-pagehead__eyebrow">Dispatch</div><div class="sf-pagehead__title">Dispatch Board — Today, 06/20/26</div></div>
+    <div class="sf-pagehead__actions">
+      <button class="sf-btn">New Job</button>
+      <button class="sf-btn">Optimize Route</button>
+      <button class="sf-btn sf-btn--brand">Assign Technician</button>
+    </div>
+  </div>
+
+  <!-- metrics -->
+  <div class="sf-dash" style="--sf-dash-cols:3;margin-bottom:14px">
+    <section class="sf-board" style="--sf-board-h:110px"><div class="sf-board__head"><span class="sf-board__title">Jobs Today</span></div><div class="sf-board__body"><div class="sf-metric">9</div></div></section>
+    <section class="sf-board" style="--sf-board-h:110px"><div class="sf-board__head"><span class="sf-board__title">Unassigned</span></div><div class="sf-board__body"><div class="sf-metric">2</div></div></section>
+    <section class="sf-board" style="--sf-board-h:110px"><div class="sf-board__head"><span class="sf-board__title">On Route</span></div><div class="sf-board__body"><div class="sf-metric" style="color:var(--sf-brand)">4</div></div></section>
+  </div>
+
+  <div style="display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:12px;align-items:start">
+
+    <!-- jobs table -->
+    <section class="sf-card">
+      <div class="sf-card__head"><span class="sf-card__title">Today's Jobs <span class="sf-card__count">(9)</span></span>
+        <span class="sf-card__actions"><button class="sf-btn sf-btn--icon" aria-label="New">＋</button></span>
+      </div>
+      <div class="sf-tablewrap" style="border:0">
+        <table class="sf-table">
+          <thead><tr>
+            <th class="sf-check"><span class="sf-cbx"></span></th>
+            <th>Time</th><th>Customer</th><th>Service</th><th>Address</th><th>Technician</th><th>Status</th>
+          </tr></thead>
+          <tbody>
+            <tr><td class="sf-check"><span class="sf-cbx"></span></td><td>08:00</td><td><a href="#">Highland Café Group</a></td><td>Equipment install</td><td>14 Maple Ave, Westbrook</td><td>Marcus Reed</td><td style="color:#0b6a0b">Completed</td></tr>
+            <tr><td class="sf-check"><span class="sf-cbx"></span></td><td>09:15</td><td><a href="#">Roast &amp; Co.</a></td><td>On-site consultation</td><td>200 Harbor St, Eastvale</td><td>Priya Nair</td><td style="color:#0b6a0b">Completed</td></tr>
+            <tr><td class="sf-check"><span class="sf-cbx"></span></td><td>10:30</td><td><a href="#">A. Datum Cafés</a></td><td>Annual maintenance</td><td>88 Birch Rd, Lakeside</td><td>Marcus Reed</td><td style="color:var(--sf-brand)">On route</td></tr>
+            <tr><td class="sf-check"><span class="sf-cbx"></span></td><td>11:45</td><td><a href="#">Fabrikam Coffee</a></td><td>Warranty repair</td><td>5 Quarry Ln, Millfield</td><td>Diego Santos</td><td style="color:var(--sf-brand)">On route</td></tr>
+            <tr><td class="sf-check"><span class="sf-cbx"></span></td><td>13:00</td><td><a href="#">Trey Hospitality</a></td><td>Espresso machine demo</td><td>411 Cedar Way, Brookhaven</td><td>Priya Nair</td><td style="color:var(--sf-brand)">On route</td></tr>
+            <tr><td class="sf-check"><span class="sf-cbx"></span></td><td>14:15</td><td><a href="#">Alpine Roastery</a></td><td>Site survey</td><td>27 Summit Dr, Pinecrest</td><td>Diego Santos</td><td style="color:var(--sf-brand)">On route</td></tr>
+            <tr><td class="sf-check"><span class="sf-cbx"></span></td><td>15:30</td><td><a href="#">Wide World Importers</a></td><td>Training session</td><td>901 Dock Rd, Bayview</td><td>Marcus Reed</td><td style="color:var(--sf-text-weak)">Scheduled</td></tr>
+            <tr><td class="sf-check"><span class="sf-cbx"></span></td><td>16:30</td><td><a href="#">Contoso Cafés</a></td><td>Equipment install</td><td>62 Elm St, Fairhaven</td><td style="color:var(--sf-text-weakest)">—</td><td style="color:#b45309">Unassigned</td></tr>
+            <tr><td class="sf-check"><span class="sf-cbx"></span></td><td>17:15</td><td><a href="#">Tailspin Roasters</a></td><td>Bulk order pickup</td><td>18 Willow Ct, Greenfield</td><td style="color:var(--sf-text-weakest)">—</td><td style="color:#b45309">Unassigned</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- technicians -->
+    <section class="sf-card">
+      <div class="sf-card__head"><span class="sf-card__title">Technicians <span class="sf-card__count">(3)</span></span></div>
+      <div class="sf-rl" style="padding:6px 14px 12px">
+        <div class="sf-rl__item">
+          <span class="sf-objicon sf-objicon--contact" style="width:1.5rem;height:1.5rem"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="11" r="2.3"/><path d="M5.5 16.4c.6-1.6 2-2.5 3.5-2.5s2.9.9 3.5 2.5"/></svg></span>
+          <div><div><a href="#">Marcus Reed</a> · Van 02</div><div style="font-size:12px;color:var(--sf-text-weakest)">3 jobs · On route · ETA next 12 min</div></div>
+        </div>
+        <div class="sf-rl__item">
+          <span class="sf-objicon sf-objicon--contact" style="width:1.5rem;height:1.5rem"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="11" r="2.3"/><path d="M5.5 16.4c.6-1.6 2-2.5 3.5-2.5s2.9.9 3.5 2.5"/></svg></span>
+          <div><div><a href="#">Priya Nair</a> · Van 04</div><div style="font-size:12px;color:var(--sf-text-weakest)">2 jobs · On route · 41.0 km to go</div></div>
+        </div>
+        <div class="sf-rl__item" style="border-bottom:0">
+          <span class="sf-objicon sf-objicon--contact" style="width:1.5rem;height:1.5rem"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="11" r="2.3"/><path d="M5.5 16.4c.6-1.6 2-2.5 3.5-2.5s2.9.9 3.5 2.5"/></svg></span>
+          <div><div><a href="#">Diego Santos</a> · Van 06</div><div style="font-size:12px;color:var(--sf-text-weakest)">2 jobs · On route · 28.5 km to go</div></div>
+        </div>
+      </div>
+      <div class="sf-card__head" style="border-top:1px solid var(--sf-border)"><span class="sf-card__title">Planned Route — Van 02</span></div>
+      <div class="sf-rl" style="padding:6px 14px 12px">
+        <div class="sf-rl__item"><span style="color:var(--sf-text-weakest)">Stops</span><span style="margin-left:auto;font-weight:700">9</span></div>
+        <div class="sf-rl__item"><span style="color:var(--sf-text-weakest)">Distance</span><span style="margin-left:auto;font-weight:700">64.2 km</span></div>
+        <div class="sf-rl__item" style="border-bottom:0"><span style="color:var(--sf-text-weakest)">ETA (last stop)</span><span style="margin-left:auto;font-weight:700">17:48</span></div>
+      </div>
+    </section>
+
+  </div>
+
+</div>
+</body>
+</html>

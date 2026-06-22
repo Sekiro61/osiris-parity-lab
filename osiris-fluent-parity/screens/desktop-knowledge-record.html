@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Knowledge Article</title>
+<link rel="stylesheet" href="../tokens.css">
+<link rel="stylesheet" href="../base.css">
+<link rel="stylesheet" href="../components.css">
+<script src="../theme.js"></script>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+<symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></symbol>
+<symbol id="i-home" viewBox="0 0 24 24"><path d="M3.5 11.5L12 4l8.5 7.5"/><path d="M5.5 10v9.5h4.5v-6h4v6h4.5V10"/></symbol>
+<symbol id="i-chev-right" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol>
+<symbol id="i-chev-down" viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></symbol>
+<symbol id="i-chev-left" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+<symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M20 20l-4.4-4.4"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 6.5"/></symbol>
+<symbol id="i-more" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.5" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.5" fill="currentColor" stroke="none"/><circle cx="19" cy="12" r="1.5" fill="currentColor" stroke="none"/></symbol>
+<symbol id="i-dashboard" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7" height="7" rx="1.2"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.2"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.2"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.2"/></symbol>
+<symbol id="i-rocket" viewBox="0 0 24 24"><path d="M12 3c2.8 0 5.5 2.8 5.5 6.6 0 2-.9 4-2.8 5.9l-2.7 1.8-2.7-1.8C7.4 13.6 6.5 11.6 6.5 9.6 6.5 5.8 9.2 3 12 3z"/><circle cx="12" cy="9" r="1.6"/><path d="M9 16l-2.5 3M15 16l2.5 3"/></symbol>
+<symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 9.5h17M8 3v4M16 3v4"/></symbol>
+<symbol id="i-tasks" viewBox="0 0 24 24"><path d="M10 7h10M10 12h10M10 17h10"/><path d="M4 6.5l1.3 1.3L7.5 5.5M4 16.5l1.3 1.3L7.5 15.5"/></symbol>
+<symbol id="i-phone" viewBox="0 0 24 24"><path d="M5.5 4h3.2l1.5 4-2.1 1.5a12.5 12.5 0 0 0 5.9 5.9l1.5-2.1 4 1.5v3.2a1.8 1.8 0 0 1-1.9 1.8A15.5 15.5 0 0 1 3.7 5.9 1.8 1.8 0 0 1 5.5 4z"/></symbol>
+<symbol id="i-leads" viewBox="0 0 24 24"><circle cx="8.5" cy="8.5" r="3"/><path d="M3 19c0-3 2.5-5.2 5.5-5.2S14 16 14 19"/><path d="M15.5 6.5a3 3 0 0 1 0 6M17.5 19c0-2.2-1.1-3.9-2.8-4.8"/></symbol>
+<symbol id="i-opportunities" viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="11.5" rx="2"/><path d="M8 8V6.2A2.2 2.2 0 0 1 10.2 4h3.6A2.2 2.2 0 0 1 16 6.2V8M3 13h18"/></symbol>
+<symbol id="i-forecast" viewBox="0 0 24 24"><path d="M4 17l5-5 3 3 7-7"/><path d="M15.5 8H20v4.5"/></symbol>
+<symbol id="i-contacts" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="11" r="2.3"/><path d="M5.5 16.4c.6-1.6 2-2.5 3.5-2.5s2.9.9 3.5 2.5M15.5 9.5H19M15.5 12.5H19M15.5 15.5h2.5"/></symbol>
+<symbol id="i-accounts" viewBox="0 0 24 24"><path d="M5 20.5V5a1 1 0 0 1 1-1h7a1 1 0 0 1 1 1v15.5M14 20.5V9h4.5a1 1 0 0 1 1 1v10.5M3.5 20.5h17"/><path d="M7.5 8h2.5M7.5 11.5h2.5M7.5 15h2.5M16.5 12.5h1M16.5 16h1"/></symbol>
+<symbol id="i-resources" viewBox="0 0 24 24"><path d="M4 5.2A2 2 0 0 1 6 3.2h6v16.6H6a2 2 0 0 0-2 2V5.2z"/><path d="M20 5.2a2 2 0 0 0-2-2h-6v16.6h6a2 2 0 0 1 2 2V5.2z"/></symbol>
+<symbol id="i-settings" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 13.5a7.8 7.8 0 0 0 0-3l1.7-1.3-1.8-3.1-2 .8a7.6 7.6 0 0 0-2.6-1.5l-.3-2.1H7.6l-.3 2.1a7.6 7.6 0 0 0-2.6 1.5l-2-.8L.9 9.2l1.7 1.3a7.8 7.8 0 0 0 0 3L.9 14.8l1.8 3.1 2-.8a7.6 7.6 0 0 0 2.6 1.5l.3 2.1h3.8l.3-2.1a7.6 7.6 0 0 0 2.6-1.5l2 .8 1.8-3.1-1.7-1.3z"/></symbol>
+<symbol id="i-save" viewBox="0 0 24 24"><path d="M5 3.5h11l3 3v14H5v-17z"/><path d="M8 3.5v6h7v-6M8.5 14h7v6.5h-7z"/></symbol>
+<symbol id="i-delete" viewBox="0 0 24 24"><path d="M5 6.5h14M9.5 6.5V5a1 1 0 0 1 1-1h3a1 1 0 0 1 1 1v1.5M7 6.5l1 13.5h8l1-13.5M11 10.5v6M13 10.5v6"/></symbol>
+<symbol id="i-refresh" viewBox="0 0 24 24"><path d="M4.5 12a7.5 7.5 0 0 1 12.9-5.2L20 9M20 3.5V9h-5.5"/><path d="M19.5 12a7.5 7.5 0 0 1-12.9 5.2L4 15M4 20.5V15h5.5"/></symbol>
+<symbol id="i-filter" viewBox="0 0 24 24"><path d="M4 5.5h16l-6.2 7.2v5.6l-3.6 1.7v-7.3L4 5.5z"/></symbol>
+<symbol id="i-sort" viewBox="0 0 24 24"><path d="M7 4.5v15M4 16l3 3.2 3-3.2M13.5 7H20M13.5 11.5h5M13.5 16h3"/></symbol>
+<symbol id="i-share" viewBox="0 0 24 24"><circle cx="6" cy="12" r="2.4"/><circle cx="18" cy="6" r="2.4"/><circle cx="18" cy="18" r="2.4"/><path d="M8.1 10.9l7.8-3.7M8.1 13.1l7.8 3.7"/></symbol>
+<symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5.5" width="18" height="13" rx="2"/><path d="M3.5 7l8.5 6 8.5-6"/></symbol>
+<symbol id="i-warning" viewBox="0 0 24 24"><path d="M12 4l9 15.5H3L12 4z"/><path d="M12 10v4.5M12 17.3v.1"/></symbol>
+<symbol id="i-list" viewBox="0 0 24 24"><path d="M8 6h12M8 12h12M8 18h12"/><circle cx="4" cy="6" r="1.2" fill="currentColor" stroke="none"/><circle cx="4" cy="12" r="1.2" fill="currentColor" stroke="none"/><circle cx="4" cy="18" r="1.2" fill="currentColor" stroke="none"/></symbol>
+<symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.8 1.8H4.2L6 16.5z"/><path d="M10 20.3a2 2 0 0 0 4 0"/></symbol>
+<symbol id="i-pencil" viewBox="0 0 24 24"><path d="M4 20l4.2-1L19 8.2 15.8 5 5 15.8 4 20z"/><path d="M14.5 6.3l3.2 3.2"/></symbol>
+<symbol id="i-quote" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h4"/></symbol>
+<symbol id="i-order" viewBox="0 0 24 24"><path d="M6.5 7h11l-1 12.5H7.5L6.5 7z"/><path d="M9 7V5.5a3 3 0 0 1 6 0V7"/></symbol>
+<symbol id="i-invoice" viewBox="0 0 24 24"><path d="M6 3h12v18l-2-1.4L14 21l-2-1.4L10 21l-2-1.4L6 21V3z"/><path d="M9 8h6M9 12h6"/></symbol>
+<symbol id="i-product" viewBox="0 0 24 24"><path d="M12 3l8 4-8 4-8-4 8-4z"/><path d="M4 7v10l8 4 8-4V7M12 11v10"/></symbol>
+<symbol id="i-case" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5.5A2.5 2.5 0 0 1 10.5 3h3A2.5 2.5 0 0 1 16 5.5V7"/></symbol>
+<symbol id="i-knowledge" viewBox="0 0 24 24"><path d="M5 4.5h9a2 2 0 0 1 2 2V20H7a2 2 0 0 1-2-2V4.5z"/><path d="M16 6.5h3V20H7"/><path d="M8 8.5h5M8 11.5h5"/></symbol>
+<symbol id="i-publish" viewBox="0 0 24 24"><path d="M12 4v11M7.5 8.5L12 4l4.5 4.5"/><path d="M5 18.5h14"/></symbol>
+<symbol id="i-archive" viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="4" rx="1"/><path d="M5 8.5v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-10M9.5 12.5h5"/></symbol>
+</svg>
+
+<div class="app" id="app">
+
+  <!-- trial banner -->
+  <div class="banner">
+    <span>Welcome to Dynamics 365 Sales! You have 30 days left in your free trial.</span>
+    <button class="btn btn--subtle btn--sm banner__cta">Compare plans</button>
+  </div>
+
+  <!-- left nav -->
+  <nav class="nav">
+    <div class="nav__top"><button class="btn btn--icon" id="hamburger" aria-label="Collapse"><svg class="ico"><use href="#i-menu"/></svg></button><a class="btn btn--icon" href="desktop-settings.html" aria-label="Settings"><svg class="ico"><use href="#i-settings"/></svg></a></div>
+    <div class="nav__group">
+      <div class="nav__group-title">My work</div>
+      <a class="nav__item" href="desktop-home.html"><svg class="ico"><use href="#i-home"/></svg><span>Home</span></a>
+      <a class="nav__item" href="desktop-dashboard.html"><svg class="ico"><use href="#i-dashboard"/></svg><span>Dashboard</span></a>
+      <a class="nav__item" href="desktop-accelerator.html"><svg class="ico"><use href="#i-rocket"/></svg><span>Sales accelerator</span></a>
+    </div>
+    <div class="nav__group">
+      <div class="nav__group-title">Activities</div>
+      <a class="nav__item" href="desktop-calendar.html"><svg class="ico"><use href="#i-calendar"/></svg><span>Calendar</span></a>
+      <a class="nav__item" href="desktop-tasks.html"><svg class="ico"><use href="#i-tasks"/></svg><span>Tasks</span></a>
+      <a class="nav__item" href="desktop-calls.html"><svg class="ico"><use href="#i-phone"/></svg><span>Calls</span></a>
+    </div>
+    <div class="nav__group">
+      <div class="nav__group-title">Pipeline</div>
+      <a class="nav__item" href="desktop-leads.html"><svg class="ico"><use href="#i-leads"/></svg><span>Leads</span></a>
+      <a class="nav__item" href="desktop-grid.html"><svg class="ico"><use href="#i-opportunities"/></svg><span>Opportunities</span></a>
+      <a class="nav__item" href="desktop-forecasts.html"><svg class="ico"><use href="#i-forecast"/></svg><span>Forecasts</span></a>
+    </div>
+    <div class="nav__group">
+      <div class="nav__group-title">Customers</div>
+      <a class="nav__item" href="desktop-contacts.html"><svg class="ico"><use href="#i-contacts"/></svg><span>Contacts</span></a>
+      <a class="nav__item" href="desktop-accounts.html"><svg class="ico"><use href="#i-accounts"/></svg><span>Accounts</span></a>
+    </div>
+    <div class="nav__group">
+      <div class="nav__group-title">Collateral</div>
+      <a class="nav__item" href="desktop-quotes.html"><svg class="ico"><use href="#i-quote"/></svg><span>Quotes</span></a>
+      <a class="nav__item" href="desktop-orders.html"><svg class="ico"><use href="#i-order"/></svg><span>Orders</span></a>
+      <a class="nav__item" href="desktop-invoices.html"><svg class="ico"><use href="#i-invoice"/></svg><span>Invoices</span></a>
+      <a class="nav__item" href="desktop-products.html"><svg class="ico"><use href="#i-product"/></svg><span>Products</span></a>
+    </div>
+    <div class="nav__group">
+      <div class="nav__group-title">Service</div>
+      <a class="nav__item" href="desktop-cases.html"><svg class="ico"><use href="#i-case"/></svg><span>Cases</span></a>
+      <a class="nav__item nav__item--active" href="desktop-knowledge.html"><svg class="ico"><use href="#i-knowledge"/></svg><span>Knowledge</span></a>
+    </div>
+    <div class="nav__group">
+      <div class="nav__group-title">Learn</div>
+      <a class="nav__item" href="desktop-resources.html"><svg class="ico"><use href="#i-resources"/></svg><span>Resources</span></a>
+    </div>
+  </nav>
+
+  <!-- content -->
+  <div class="app__content">
+
+    <div class="cmdbar">
+      <button class="btn btn--icon btn--subtle" aria-label="Back"><svg class="ico"><use href="#i-chev-left"/></svg></button>
+      <button class="btn btn--subtle"><svg class="ico"><use href="#i-save"/></svg> Save</button>
+      <button class="btn btn--subtle"><svg class="ico"><use href="#i-pencil"/></svg> Edit</button>
+      <button class="btn btn--subtle"><svg class="ico"><use href="#i-publish"/></svg> Publish</button>
+      <button class="btn btn--subtle"><svg class="ico"><use href="#i-archive"/></svg> Archive</button>
+      <button class="btn btn--subtle"><svg class="ico"><use href="#i-refresh"/></svg> Refresh</button>
+      <span class="cmdbar__spacer"></span>
+      <button class="btn btn--subtle"><svg class="ico"><use href="#i-share"/></svg> Share</button>
+    </div>
+
+    <div class="workarea">
+
+      <!-- list pane -->
+      <aside class="listpane">
+        <div class="listpane__head">
+          <div class="listpane__title">Knowledge Articles <svg class="ico"><use href="#i-chev-down"/></svg></div>
+        </div>
+        <div class="listpane__tools">
+          <span class="searchbox"><svg class="ico"><use href="#i-search"/></svg><input placeholder="Search articles"></span>
+          <button class="btn btn--icon btn--subtle"><svg class="ico"><use href="#i-filter"/></svg></button>
+          <button class="btn btn--icon btn--subtle"><svg class="ico"><use href="#i-sort"/></svg></button>
+          <button class="btn btn--icon btn--subtle"><svg class="ico"><use href="#i-list"/></svg></button>
+        </div>
+        <div class="listpane__scroll">
+          <div class="listitem listitem--active">
+            <span class="avatar av-1"><svg class="ico ico--sm"><use href="#i-knowledge"/></svg></span>
+            <div class="listitem__body">
+              <div class="listitem__name">How to descale your espresso machine</div>
+              <div class="listitem__sub">000001 · How To · Validated</div>
+            </div>
+          </div>
+          <div class="listitem">
+            <span class="avatar av-2"><svg class="ico ico--sm"><use href="#i-knowledge"/></svg></span>
+            <div class="listitem__body">
+              <div class="listitem__name">Grinder burr replacement guide</div>
+              <div class="listitem__sub">000002 · How To · Validated</div>
+            </div>
+          </div>
+          <div class="listitem">
+            <span class="avatar av-3"><svg class="ico ico--sm"><use href="#i-knowledge"/></svg></span>
+            <div class="listitem__body">
+              <div class="listitem__name">Warranty terms &amp; coverage</div>
+              <div class="listitem__sub">000003 · FAQ · Validated</div>
+            </div>
+          </div>
+          <div class="listitem">
+            <span class="avatar av-5"><svg class="ico ico--sm"><use href="#i-knowledge"/></svg></span>
+            <div class="listitem__body">
+              <div class="listitem__name">Troubleshooting: boiler pressure</div>
+              <div class="listitem__sub">000004 · Troubleshooting · Draft</div>
+            </div>
+          </div>
+          <div class="listitem">
+            <span class="avatar av-6"><svg class="ico ico--sm"><use href="#i-knowledge"/></svg></span>
+            <div class="listitem__body">
+              <div class="listitem__name">Milk frother cleaning &amp; care</div>
+              <div class="listitem__sub">000005 · How To · Validated</div>
+            </div>
+          </div>
+          <div class="listitem">
+            <span class="avatar av-4"><svg class="ico ico--sm"><use href="#i-knowledge"/></svg></span>
+            <div class="listitem__body">
+              <div class="listitem__name">Bulk order &amp; volume pricing FAQ</div>
+              <div class="listitem__sub">000006 · FAQ · Validated</div>
+            </div>
+          </div>
+        </div>
+      </aside>
+
+      <!-- record -->
+      <main class="record">
+        <div class="record__inner">
+
+          <!-- record header -->
+          <div class="rechead">
+            <div class="rechead__main">
+              <div class="rechead__title">How to descale your espresso machine <span class="state">- Published</span></div>
+              <div class="rechead__sub">Knowledge Article</div>
+            </div>
+            <div class="rechead__facts">
+              <div class="fact"><span class="fact__label">Article Number</span><span class="fact__value">000001</span></div>
+              <div class="fact"><span class="fact__label">Type</span><span class="fact__value">How To</span></div>
+              <div class="fact"><span class="fact__label">Validation Status</span><span class="fact__value">Validated</span></div>
+              <div class="fact"><span class="fact__label">Owner</span><span class="fact__value" style="display:flex;align-items:center;gap:6px"><span class="avatar av-2 avatar--sm">NT</span>Nguyen Tam</span></div>
+            </div>
+          </div>
+
+          <!-- tabs -->
+          <div class="tabs">
+            <button class="tab tab--active">Summary</button>
+            <button class="tab">Content</button>
+            <button class="tab">Analytics</button>
+            <button class="tab">Related <svg class="ico"><use href="#i-chev-down"/></svg></button>
+          </div>
+
+          <!-- columns -->
+          <div class="reccols">
+
+            <!-- left: form -->
+            <div class="formgrid">
+              <section class="card">
+                <div class="card__head"><span class="card__title">Article information</span></div>
+                <div class="card__body">
+                  <div class="fieldrows">
+                    <div class="fieldrow"><span class="fieldrow__label">Title <span style="color:var(--danger)">*</span></span><span>How to descale your espresso machine</span></div>
+                    <hr class="divider">
+                    <div class="fieldrow"><span class="fieldrow__label">Article Number</span><span>000001</span></div>
+                    <hr class="divider">
+                    <div class="fieldrow"><span class="fieldrow__label">Type</span><span>How To</span></div>
+                    <hr class="divider">
+                    <div class="fieldrow"><span class="fieldrow__label">Validation Status</span><span>Validated</span></div>
+                    <hr class="divider">
+                    <div class="fieldrow"><span class="fieldrow__label">Last Modified</span><span>6/10/2026 9:14 AM</span></div>
+                    <hr class="divider">
+                    <div class="fieldrow"><span class="fieldrow__label">Language</span><span>English (United States)</span></div>
+                    <hr class="divider">
+                    <div class="fieldrow"><span class="fieldrow__label">Keywords</span><span>descale, maintenance, espresso, café lite</span></div>
+                  </div>
+                </div>
+              </section>
+            </div>
+
+            <!-- middle: body / answer -->
+            <section class="card">
+              <div class="card__head">
+                <span class="card__title">Content</span>
+                <span class="card__actions">
+                  <button class="btn btn--icon btn--subtle"><svg class="ico ico--sm"><use href="#i-pencil"/></svg></button>
+                  <button class="btn btn--icon btn--subtle"><svg class="ico ico--sm"><use href="#i-share"/></svg></button>
+                  <button class="btn btn--icon btn--subtle"><svg class="ico ico--sm"><use href="#i-more"/></svg></button>
+                </span>
+              </div>
+              <div class="card__body" style="line-height:1.7;color:var(--text)">
+                <h2 style="font-size:18px;font-weight:600;margin:0 0 10px">Descaling your Café Lite espresso machine</h2>
+                <p style="margin:0 0 12px;color:var(--text-2)">Mineral buildup affects temperature stability and flow. Descale every 2–3 months, or sooner with hard water, to keep extraction consistent across your café fleet.</p>
+                <h3 style="font-size:14px;font-weight:600;margin:14px 0 6px">Steps</h3>
+                <ol style="margin:0 0 12px 18px;color:var(--text);line-height:1.8">
+                  <li>Empty the water tank and add the Osiris descaling solution per the bottle ratio.</li>
+                  <li>Run the descale cycle from <b>Settings → Maintenance → Descale</b>.</li>
+                  <li>Rinse: refill with fresh water and run two full tanks through the group head.</li>
+                  <li>Wipe the group head and reset the descale counter.</li>
+                </ol>
+                <h3 style="font-size:14px;font-weight:600;margin:14px 0 6px">If pressure stays inconsistent</h3>
+                <p style="margin:0;color:var(--text-2)">If boiler pressure remains uneven after descaling, log a Case for an on-site service visit and reference article <b>000004</b>.</p>
+              </div>
+            </section>
+
+            <!-- right: rail -->
+            <div class="rail">
+              <section class="railcard">
+                <div class="railcard__title">Properties</div>
+                <div class="subhead">Status reason</div>
+                <div class="healthline"><svg class="ico ico--sm"><use href="#i-check"/></svg> Published — Validated</div>
+                <div class="subhead">Major version</div>
+                <div class="healthline">3.0 · Published 6/10/2026</div>
+                <div class="subhead">Expiration date</div>
+                <div class="healthline"><svg class="ico ico--sm x-icon"><use href="#i-calendar"/></svg> No expiration set</div>
+              </section>
+
+              <section class="railcard">
+                <div class="railcard__title">Article performance</div>
+                <div class="healthline"><span class="donut"></span> 1,284 views in the last 30 days</div>
+                <div class="subhead">Helpful votes</div>
+                <div class="healthline"><svg class="ico ico--sm"><use href="#i-check"/></svg> 92% found this helpful (210 votes)</div>
+                <div class="subhead">Linked cases</div>
+                <div class="healthline"><svg class="ico ico--sm"><use href="#i-case"/></svg> Resolved 18 cases</div>
+              </section>
+
+              <section class="railcard">
+                <div class="railcard__title">Related articles</div>
+                <div class="healthline"><svg class="ico ico--sm"><use href="#i-knowledge"/></svg> Grinder burr replacement guide</div>
+                <div class="healthline"><svg class="ico ico--sm"><use href="#i-knowledge"/></svg> Troubleshooting: boiler pressure</div>
+                <div class="healthline"><svg class="ico ico--sm"><use href="#i-knowledge"/></svg> Milk frother cleaning &amp; care</div>
+              </section>
+            </div>
+
+          </div>
+        </div>
+      </main>
+
+    </div>
+  </div>
+</div>
+
+<script>
+  // collapse nav
+  document.getElementById('hamburger').addEventListener('click', () =>
+    document.getElementById('app').classList.toggle('app--collapsed'));
+  // tab switch
+  document.querySelectorAll('.tab').forEach(t => t.addEventListener('click', () => {
+    document.querySelectorAll('.tab').forEach(x => x.classList.remove('tab--active'));
+    t.classList.add('tab--active');
+  }));
+</script>
+</body>
+</html>

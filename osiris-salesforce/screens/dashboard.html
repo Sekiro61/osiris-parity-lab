@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sales Dashboard | SalesOS</title>
+<link rel="stylesheet" href="../slds.css">
+<script src="../sf.js" defer></script>
+</head>
+<body data-app="sales" data-tab="Analytics">
+<div id="sf-main" class="sf-main">
+
+  <div class="sf-pagehead">
+    <span class="sf-objicon sf-objicon--lg sf-objicon--dashboard"><svg class="i" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7" height="7" rx="1.2"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.2"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.2"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.2"/></svg></span>
+    <div><div class="sf-pagehead__eyebrow">Dashboard</div><div class="sf-pagehead__title">Sales Performance</div></div>
+    <div class="sf-pagehead__actions">
+      <button class="sf-btn" id="sfAddWidget">+ Widget</button>
+      <button class="sf-btn" id="sfDashEdit">Edit</button>
+      <button class="sf-btn sf-btn--brand">Subscribe</button>
+    </div>
+  </div>
+
+  <div class="sf-dashbar">
+    <span style="color:var(--sf-text-weakest);font-size:12px">As of Today at 10:01 · Viewing as Nguyen Tam</span>
+    <span class="sf-dashbar__spacer"></span>
+    <span class="sf-stepper">Columns
+      <button class="sf-stepbtn" id="sfColMinus" aria-label="Fewer columns">−</button>
+      <b id="sfColN">3</b>
+      <button class="sf-stepbtn" id="sfColPlus" aria-label="More columns">+</button>
+    </span>
+  </div>
+
+  <div class="sf-dash" id="sfDash" style="--sf-dash-cols:3">
+
+    <section class="sf-board" data-id="b1">
+      <div class="sf-board__head"><span class="sf-board__grip" draggable="false"><svg class="i" viewBox="0 0 24 24"><circle cx="8" cy="7" r="1.3" fill="currentColor" stroke="none"/><circle cx="8" cy="12" r="1.3" fill="currentColor" stroke="none"/><circle cx="8" cy="17" r="1.3" fill="currentColor" stroke="none"/><circle cx="14" cy="7" r="1.3" fill="currentColor" stroke="none"/><circle cx="14" cy="12" r="1.3" fill="currentColor" stroke="none"/><circle cx="14" cy="17" r="1.3" fill="currentColor" stroke="none"/></svg></span><span class="sf-board__title">Open Pipeline by Stage</span><button class="sf-board__menu" aria-label="More">⋯</button></div>
+      <div class="sf-board__body"><div class="sf-bars"><span class="sf-bar" style="height:90%"></span><span class="sf-bar" style="height:70%;background:#5867e8"></span><span class="sf-bar" style="height:52%;background:#fcb95b"></span><span class="sf-bar" style="height:30%;background:#08a69e"></span></div><div class="sf-legend"><span><i style="background:#0078d4"></i>Qualify</span><span><i style="background:#5867e8"></i>Develop</span><span><i style="background:#fcb95b"></i>Propose</span><span><i style="background:#08a69e"></i>Close</span></div></div>
+      <div class="sf-board__foot">CA$433,057 across 13 deals</div>
+    </section>
+
+    <section class="sf-board" data-id="b2">
+      <div class="sf-board__head"><span class="sf-board__grip"></span><span class="sf-board__title">Closed Won (QTD)</span><button class="sf-board__menu">⋯</button></div>
+      <div class="sf-board__body"><div class="sf-metric">CA$96k</div><div class="sf-metric__sub">+18% vs last quarter</div></div>
+      <div class="sf-board__foot">8 opportunities</div>
+    </section>
+
+    <section class="sf-board" data-id="b3">
+      <div class="sf-board__head"><span class="sf-board__grip"></span><span class="sf-board__title">Leads by Source</span><button class="sf-board__menu">⋯</button></div>
+      <div class="sf-board__body"><div class="sf-donut"></div><div class="sf-legend"><span><i style="background:#0078d4"></i>Web</span><span><i style="background:#5867e8"></i>Referral</span><span><i style="background:#fcb95b"></i>Event</span><span><i style="background:#08a69e"></i>Partner</span></div></div>
+      <div class="sf-board__foot">1,103 leads</div>
+    </section>
+
+    <section class="sf-board" data-id="b4">
+      <div class="sf-board__head"><span class="sf-board__grip"></span><span class="sf-board__title">Win Rate</span><button class="sf-board__menu">⋯</button></div>
+      <div class="sf-board__body"><div class="sf-gauge"></div><div class="sf-metric" style="font-size:28px;margin-top:8px">60%</div></div>
+      <div class="sf-board__foot">Target 55%</div>
+    </section>
+
+    <section class="sf-board" data-id="b5">
+      <div class="sf-board__head"><span class="sf-board__grip"></span><span class="sf-board__title">Cases by Status</span><button class="sf-board__menu">⋯</button></div>
+      <div class="sf-board__body"><div class="sf-bars"><span class="sf-bar" style="height:80%;background:#f2cf5b"></span><span class="sf-bar" style="height:45%;background:#0078d4"></span><span class="sf-bar" style="height:20%;background:#08a69e"></span></div><div class="sf-legend"><span><i style="background:#f2cf5b"></i>New</span><span><i style="background:#0078d4"></i>Working</span><span><i style="background:#08a69e"></i>Closed</span></div></div>
+      <div class="sf-board__foot">12 open cases</div>
+    </section>
+
+    <section class="sf-board" data-id="b6">
+      <div class="sf-board__head"><span class="sf-board__grip"></span><span class="sf-board__title">Top Accounts by Revenue</span><button class="sf-board__menu">⋯</button></div>
+      <div class="sf-board__body" style="align-items:stretch;justify-content:flex-start"><table class="sf-tablemini"><tbody>
+        <tr><td>Trey Research</td><td style="text-align:right">CA$172.5k</td></tr>
+        <tr><td>A. Datum Corporation</td><td style="text-align:right">CA$120.5k</td></tr>
+        <tr><td>Northwind Traders</td><td style="text-align:right">CA$89.2k</td></tr>
+        <tr><td>Alpine Ski House</td><td style="text-align:right">CA$24.9k</td></tr>
+        <tr><td>Proseware, Inc.</td><td style="text-align:right">CA$18.8k</td></tr>
+      </tbody></table></div>
+      <div class="sf-board__foot">Closed + open pipeline</div>
+    </section>
+
+  </div>
+</div>
+
+<script>
+(function(){
+  'use strict';
+  var dash=document.getElementById('sfDash');
+  var editing=false;
+  var LS='sf.dash.v1';
+
+  /* ----- persistence ----- */
+  function save(){
+    try{
+      var st={cols:getComputedStyle(dash).getPropertyValue('--sf-dash-cols').trim(),
+        order:[].map.call(dash.children,function(b){return b.getAttribute('data-id')}),
+        boards:{}};
+      [].forEach.call(dash.children,function(b){st.boards[b.getAttribute('data-id')]={span:b.style.gridColumn||'',h:b.style.minHeight||''};});
+      localStorage.setItem(LS,JSON.stringify(st));
+    }catch(e){}
+  }
+  function load(){
+    try{
+      var st=JSON.parse(localStorage.getItem(LS)||'null'); if(!st)return;
+      if(st.cols){dash.style.setProperty('--sf-dash-cols',st.cols);document.getElementById('sfColN').textContent=st.cols;}
+      if(st.order){st.order.forEach(function(id){var b=dash.querySelector('[data-id="'+id+'"]');if(b)dash.appendChild(b);});}
+      if(st.boards){Object.keys(st.boards).forEach(function(id){var b=dash.querySelector('[data-id="'+id+'"]');if(b){if(st.boards[id].span)b.style.gridColumn=st.boards[id].span;if(st.boards[id].h)b.style.minHeight=st.boards[id].h;}});}
+    }catch(e){}
+  }
+
+  /* ----- edit mode adds grips + resize handles + remove ----- */
+  function setEditing(on){
+    editing=on;
+    dash.classList.toggle('is-editing',on);
+    document.getElementById('sfDashEdit').textContent=on?'Done':'Edit';
+    [].forEach.call(dash.querySelectorAll('.sf-board'),function(b){ decorate(b,on); });
+  }
+  function decorate(b,on){
+    b.setAttribute('draggable',on?'true':'false');
+    var grip=b.querySelector('.sf-board__grip');
+    if(grip)grip.innerHTML = on ? '<svg class="i" viewBox="0 0 24 24"><circle cx="8" cy="7" r="1.3" fill="currentColor" stroke="none"/><circle cx="8" cy="12" r="1.3" fill="currentColor" stroke="none"/><circle cx="8" cy="17" r="1.3" fill="currentColor" stroke="none"/><circle cx="14" cy="7" r="1.3" fill="currentColor" stroke="none"/><circle cx="14" cy="12" r="1.3" fill="currentColor" stroke="none"/><circle cx="14" cy="17" r="1.3" fill="currentColor" stroke="none"/></svg>' : '';
+    var rz=b.querySelector('.sf-board__resize');
+    if(on && !rz){ rz=document.createElement('span'); rz.className='sf-board__resize'; rz.innerHTML='<svg class="i" viewBox="0 0 24 24"><path d="M20 14v6h-6M14 20l6-6"/></svg>'; b.appendChild(rz); attachResize(rz,b); }
+    else if(!on && rz){ rz.remove(); }
+  }
+
+  /* ----- drag-resize (width snaps to columns, height free) ----- */
+  function attachResize(handle,board){
+    handle.addEventListener('pointerdown',function(ev){
+      ev.preventDefault(); ev.stopPropagation();
+      var cols=parseInt(getComputedStyle(dash).getPropertyValue('--sf-dash-cols'))||3;
+      var gap=12, dashW=dash.clientWidth, colW=(dashW-gap*(cols-1))/cols;
+      var startSpan=(board.style.gridColumn.match(/span (\d+)/)||[])[1]; startSpan=parseInt(startSpan)||1;
+      var startX=ev.clientX, startY=ev.clientY, startH=board.offsetHeight;
+      handle.setPointerCapture(ev.pointerId);
+      function move(e){
+        var dx=e.clientX-startX, dy=e.clientY-startY;
+        var span=Math.max(1,Math.min(cols,Math.round((startSpan*colW+dx)/colW)));
+        board.style.gridColumn='span '+span;
+        board.style.minHeight=Math.max(200,Math.min(640,startH+dy))+'px';
+      }
+      function up(e){ handle.releasePointerCapture(ev.pointerId); document.removeEventListener('pointermove',move); document.removeEventListener('pointerup',up); save(); }
+      document.addEventListener('pointermove',move); document.addEventListener('pointerup',up);
+    });
+  }
+
+  /* ----- drag-reorder ----- */
+  var dragged=null;
+  dash.addEventListener('dragstart',function(e){ var b=e.target.closest('.sf-board'); if(!b||!editing)return; dragged=b; b.classList.add('is-dragging'); e.dataTransfer.effectAllowed='move'; });
+  dash.addEventListener('dragend',function(e){ if(dragged){dragged.classList.remove('is-dragging');} dash.querySelectorAll('.is-drop').forEach(function(x){x.classList.remove('is-drop')}); dragged=null; save(); });
+  dash.addEventListener('dragover',function(e){ if(!dragged)return; e.preventDefault(); var t=e.target.closest('.sf-board'); dash.querySelectorAll('.is-drop').forEach(function(x){x.classList.remove('is-drop')}); if(t&&t!==dragged){ t.classList.add('is-drop'); var r=t.getBoundingClientRect(); var after=e.clientX> r.left+r.width/2; dash.insertBefore(dragged, after? t.nextSibling : t); } });
+
+  /* ----- column stepper ----- */
+  function setCols(n){ n=Math.max(2,Math.min(4,n)); dash.style.setProperty('--sf-dash-cols',n); document.getElementById('sfColN').textContent=n; save(); }
+  document.getElementById('sfColPlus').addEventListener('click',function(){ setCols((parseInt(getComputedStyle(dash).getPropertyValue('--sf-dash-cols'))||3)+1); });
+  document.getElementById('sfColMinus').addEventListener('click',function(){ setCols((parseInt(getComputedStyle(dash).getPropertyValue('--sf-dash-cols'))||3)-1); });
+
+  /* ----- add widget ----- */
+  var addN=0;
+  document.getElementById('sfAddWidget').addEventListener('click',function(){
+    addN++; var b=document.createElement('section'); b.className='sf-board'; b.setAttribute('data-id','add'+addN);
+    b.innerHTML='<div class="sf-board__head"><span class="sf-board__grip"></span><span class="sf-board__title">New Widget</span><button class="sf-board__menu">⋯</button></div>'
+      +'<div class="sf-board__body"><div class="sf-metric">—</div><div class="sf-metric__sub">Pick a report to populate</div></div>'
+      +'<div class="sf-board__foot">Empty</div>';
+    dash.appendChild(b); if(editing)decorate(b,true); save();
+  });
+
+  document.getElementById('sfDashEdit').addEventListener('click',function(){ setEditing(!editing); });
+
+  load();
+})();
+</script>
+</body>
+</html>

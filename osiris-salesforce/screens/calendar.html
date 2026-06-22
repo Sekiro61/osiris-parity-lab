@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calendar | SalesOS</title>
+<link rel="stylesheet" href="../slds.css">
+<script src="../sf.js" defer></script>
+<style>
+  .cal-grid{display:grid;grid-template-columns:repeat(7,1fr);background:var(--sf-border);gap:1px;border-top:1px solid var(--sf-border)}
+  .cal-dow{background:#fafaf9;padding:6px 8px;font-size:12px;font-weight:700;color:#514f4d;text-align:right}
+  .cal-cell{background:#fff;min-height:96px;padding:4px 6px;display:flex;flex-direction:column;gap:3px}
+  .cal-cell__n{font-size:12px;color:var(--sf-text);align-self:flex-end}
+  .cal-cell--muted{background:#fbfbfb}.cal-cell--muted .cal-cell__n{color:#c9c9c9}
+  .cal-cell--today .cal-cell__n{background:var(--sf-brand);color:#fff;border-radius:999px;width:22px;height:22px;display:flex;align-items:center;justify-content:center}
+  .cal-ev{font-size:11px;color:#fff;background:var(--sf-brand);border-radius:3px;padding:1px 5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .cal-ev--green{background:#08a69e}.cal-ev--purple{background:#5867e8}
+</style>
+</head>
+<body data-app="sales" data-tab="Calendar">
+<div id="sf-main" class="sf-main">
+  <div class="sf-card">
+    <div class="sf-card__head">
+      <span class="sf-objicon sf-objicon--home" style="background:#0b827c"><svg class="i" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 9.5h17M8 3v4M16 3v4"/></svg></span>
+      <span class="sf-card__title">Calendar</span>
+      <span class="sf-card__actions" style="align-items:center">
+        <button class="sf-btn">Today</button>
+        <button class="sf-btn sf-btn--icon">‹</button>
+        <button class="sf-btn sf-btn--icon">›</button>
+        <span style="font-weight:700;margin:0 10px">June 2026</span>
+        <span class="sf-btngroup"><button class="sf-btn">Day</button><button class="sf-btn">Week</button><button class="sf-btn sf-btn--brand">Month</button></span>
+        <button class="sf-btn sf-btn--brand" style="margin-left:8px">New Event</button>
+      </span>
+    </div>
+    <div class="cal-grid" id="cal"></div>
+  </div>
+</div>
+<script>
+(function(){
+  var dow=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+  var ev={19:['Demo — Trey Research 2:00'],22:['Call: Northwind 10:00','green'],25:['Follow-up: Alpine 4:00','purple']};
+  var cells=[{n:31,m:1}];
+  for(var d=1;d<=30;d++)cells.push({n:d,today:d===19});
+  for(var j=1;j<=4;j++)cells.push({n:j,m:1});
+  var html=dow.map(function(d){return '<div class="cal-dow">'+d+'</div>';}).join('');
+  cells.forEach(function(c){
+    var e=(!c.m&&ev[c.n])||null;
+    var chip=e?'<span class="cal-ev'+(e[1]?' cal-ev--'+e[1]:'')+'">'+e[0]+'</span>':'';
+    html+='<div class="cal-cell'+(c.m?' cal-cell--muted':'')+(c.today?' cal-cell--today':'')+'"><span class="cal-cell__n">'+c.n+'</span>'+chip+'</div>';
+  });
+  document.getElementById('cal').innerHTML=html;
+})();
+</script>
+</body>
+</html>

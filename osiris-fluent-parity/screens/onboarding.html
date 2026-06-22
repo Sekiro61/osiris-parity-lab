@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Onboarding</title>
+<link rel="stylesheet" href="../tokens.css">
+<link rel="stylesheet" href="../base.css">
+<link rel="stylesheet" href="../components.css">
+<link rel="stylesheet" href="../auth.css">
+<script src="../theme.js"></script>
+<link rel="stylesheet" href="../app.css">
+<script src="../app.js" defer></script>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M20 6 9 17l-5-5"/>
+  </symbol>
+</svg>
+
+<div class="auth">
+  <div class="auth__card" style="max-width:480px">
+
+    <!-- progress indicator: Company -> Team -> Done -->
+    <div style="display:flex;align-items:center;gap:8px;margin-bottom:24px">
+      <div style="display:flex;align-items:center;gap:8px;min-width:0">
+        <span style="width:28px;height:28px;border-radius:50%;background:var(--accent);color:#fff;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:var(--fw-semibold);flex:none">1</span>
+        <span style="font-size:13px;font-weight:var(--fw-semibold);color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Company</span>
+      </div>
+      <span style="flex:1;height:1px;background:var(--stroke);min-width:12px"></span>
+      <div style="display:flex;align-items:center;gap:8px;min-width:0">
+        <span style="width:28px;height:28px;border-radius:50%;background:var(--shell);color:var(--text-3);border:1px solid var(--stroke-strong);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:var(--fw-semibold);flex:none">2</span>
+        <span style="font-size:13px;color:var(--text-3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Team</span>
+      </div>
+      <span style="flex:1;height:1px;background:var(--stroke);min-width:12px"></span>
+      <div style="display:flex;align-items:center;gap:8px;min-width:0">
+        <span style="width:28px;height:28px;border-radius:50%;background:var(--shell);color:var(--text-3);border:1px solid var(--stroke-strong);display:flex;align-items:center;justify-content:center;flex:none"><svg class="ico" style="width:15px;height:15px"><use href="#i-check"/></svg></span>
+        <span style="font-size:13px;color:var(--text-3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Done</span>
+      </div>
+    </div>
+
+    <div class="auth__title">Tell us about your business</div>
+    <div class="auth__sub">A few details to set up your workspace. Step 1 of 3.</div>
+
+    <label class="auth__label" for="bizname">Business name</label>
+    <input class="auth__input" id="bizname" type="text" placeholder="Northwind Trading Co." autocomplete="organization">
+    <div class="auth__err" id="err-bizname" style="display:none"></div>
+
+    <label class="auth__label" for="industry">Industry</label>
+    <select class="auth__input" id="industry" style="appearance:auto">
+      <option value="" selected disabled>Select an industry</option>
+      <option>Retail &amp; e-commerce</option>
+      <option>Professional services</option>
+      <option>Manufacturing</option>
+      <option>Software &amp; technology</option>
+      <option>Healthcare</option>
+      <option>Other</option>
+    </select>
+    <div class="auth__err" id="err-industry" style="display:none"></div>
+
+    <label class="auth__label" for="size">Company size</label>
+    <select class="auth__input" id="size" style="appearance:auto">
+      <option value="" selected disabled>Select a size</option>
+      <option>1–10 employees</option>
+      <option>11–50 employees</option>
+      <option>51–200 employees</option>
+      <option>201–500 employees</option>
+      <option>500+ employees</option>
+    </select>
+
+    <label class="auth__label" for="country">Country / region</label>
+    <input class="auth__input" id="country" type="text" placeholder="United States" autocomplete="country-name">
+
+    <div class="auth__actions auth__actions--split" style="align-items:center">
+      <a class="auth__link" href="#" id="skip">Skip for now</a>
+      <button class="btn btn--primary" id="continue">Continue</button>
+    </div>
+
+    <div class="auth__foot"><a href="#">Terms of use</a><a href="#">Privacy &amp; cookies</a></div>
+  </div>
+</div>
+
+<script>
+  var bizname = document.getElementById('bizname');
+  var industry = document.getElementById('industry');
+
+  function showErr(id, msg){
+    var el = document.getElementById(id);
+    el.textContent = msg;
+    el.style.display = 'block';
+  }
+  function clearErr(id){
+    var el = document.getElementById(id);
+    el.textContent = '';
+    el.style.display = 'none';
+  }
+
+  bizname.oninput = function(){ clearErr('err-bizname'); };
+  industry.onchange = function(){ clearErr('err-industry'); };
+
+  document.getElementById('continue').onclick = function(){
+    var ok = true;
+    clearErr('err-bizname'); clearErr('err-industry');
+
+    if(!bizname.value.trim()){ showErr('err-bizname', 'Please enter your business name.'); ok = false; }
+    if(!industry.value){ showErr('err-industry', 'Please select an industry.'); ok = false; }
+
+    if(!ok) return;
+    location.href = '#';
+  };
+
+  document.getElementById('skip').onclick = function(e){ e.preventDefault(); location.href = '#'; };
+</script>
+</body>
+</html>

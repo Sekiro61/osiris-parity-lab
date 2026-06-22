@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Templates | SalesOS</title>
+<link rel="stylesheet" href="../slds.css">
+<script src="../sf.js" defer></script>
+</head>
+<body data-app="productivity" data-tab="Templates">
+<div id="sf-main" class="sf-main">
+
+  <div class="sf-pagehead">
+    <span class="sf-objicon sf-objicon--lg sf-objicon--knowledge"><svg class="i" viewBox="0 0 24 24"><path d="M5 4.5h9a2 2 0 0 1 2 2V20H7a2 2 0 0 1-2-2V4.5z"/><path d="M16 6.5h3V20H7"/><path d="M8 8.5h5M8 11.5h5"/></svg></span>
+    <div><div class="sf-pagehead__eyebrow">Productivity</div><div class="sf-pagehead__title">Templates</div></div>
+    <div class="sf-pagehead__actions">
+      <button class="sf-btn">Import</button>
+      <button class="sf-btn sf-btn--brand"><svg class="i" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg> New Template</button>
+    </div>
+  </div>
+
+  <div style="font-size:12px;color:var(--sf-text-weakest);margin:-4px 2px 12px">Reusable message templates for email and SMS. Insert merge fields like {{first_name}} to personalize every send.</div>
+
+  <div style="display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:12px;align-items:start">
+
+    <!-- LIST -->
+    <div class="sf-card" style="overflow:hidden">
+      <div class="sf-listhead" style="border:0;border-bottom:1px solid var(--sf-border);border-radius:0">
+        <div class="sf-listhead__view" style="font-size:15px">All Templates <svg class="i" viewBox="0 0 24 24" style="width:14px;height:14px"><path d="M5 9l7 7 7-7"/></svg></div>
+        <div class="sf-listtools"><span class="sf-listhead__meta">6 items</span></div>
+      </div>
+      <div style="overflow:auto">
+        <table class="sf-table">
+          <thead><tr>
+            <th class="sf-check"><span class="sf-cbx"></span></th>
+            <th>Name <svg class="i caret" viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></svg></th>
+            <th>Channel <svg class="i caret" viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></svg></th>
+            <th>Subject <svg class="i caret" viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></svg></th>
+            <th>Folder <svg class="i caret" viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></svg></th>
+            <th>Updated <svg class="i caret" viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></svg></th>
+            <th class="sf-check"></th>
+          </tr></thead>
+          <tbody>
+            <tr><td class="sf-check"><span class="sf-cbx"></span></td><td><a href="#">Welcome email</a></td><td>Email</td><td>Welcome aboard, {{first_name}}!</td><td>Onboarding</td><td>Jun 18, 2026</td><td class="sf-rowmenu">▾</td></tr>
+            <tr><td class="sf-check"><span class="sf-cbx"></span></td><td><a href="#">Quote follow-up</a></td><td>Email</td><td>About your quote, {{first_name}}</td><td>Sales</td><td>Jun 16, 2026</td><td class="sf-rowmenu">▾</td></tr>
+            <tr><td class="sf-check"><span class="sf-cbx"></span></td><td><a href="#">Appointment reminder</a></td><td>SMS</td><td>—</td><td>Service</td><td>Jun 15, 2026</td><td class="sf-rowmenu">▾</td></tr>
+            <tr><td class="sf-check"><span class="sf-cbx"></span></td><td><a href="#">Invoice past due</a></td><td>Email</td><td>Outstanding balance reminder</td><td>Finance</td><td>Jun 12, 2026</td><td class="sf-rowmenu">▾</td></tr>
+            <tr><td class="sf-check"><span class="sf-cbx"></span></td><td><a href="#">Case resolved</a></td><td>Email</td><td>Your case is resolved</td><td>Service</td><td>Jun 9, 2026</td><td class="sf-rowmenu">▾</td></tr>
+            <tr><td class="sf-check"><span class="sf-cbx"></span></td><td><a href="#">Order shipped</a></td><td>SMS</td><td>—</td><td>Fulfillment</td><td>Jun 5, 2026</td><td class="sf-rowmenu">▾</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- PREVIEW -->
+    <section class="sf-card">
+      <div class="sf-card__head"><span class="sf-card__title">Preview · Welcome email</span></div>
+      <div style="padding:14px 16px 16px">
+        <div class="sf-field__label">Channel</div>
+        <div class="sf-field__val" style="margin-bottom:12px">Email</div>
+        <div class="sf-field__label">Subject</div>
+        <div class="sf-field__val" style="margin-bottom:12px">Welcome aboard, {{first_name}}!</div>
+        <div class="sf-field__label">Body</div>
+        <div style="background:var(--sf-bg);border:1px solid var(--sf-border);border-radius:var(--sf-radius);padding:12px;font-size:13px;line-height:1.6;white-space:pre-wrap;word-break:break-word;margin-top:4px">Hi {{first_name}},
+
+Thanks for joining {{company}} — we're glad to have you. Your account manager, {{owner_name}}, will reach out within one business day.
+
+In the meantime, you can explore your workspace and import your contacts.
+
+Best,
+The {{company}} Team</div>
+        <div style="font-size:12px;color:var(--sf-text-weakest);margin-top:12px">Merge fields auto-fill from each recipient's record.</div>
+        <div style="margin-top:14px"><button class="sf-btn">Edit Template</button></div>
+      </div>
+    </section>
+
+  </div>
+
+</div>
+</body>
+</html>

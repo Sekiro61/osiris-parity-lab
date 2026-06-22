@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Marketing Studio | SalesOS</title>
+<link rel="stylesheet" href="../slds.css">
+<script src="../sf.js" defer></script>
+</head>
+<body data-app="marketing" data-tab="Studio">
+<div id="sf-main" class="sf-main">
+
+  <div class="sf-pagehead">
+    <span class="sf-objicon sf-objicon--lg sf-objicon--marketing"><svg class="i" viewBox="0 0 24 24"><path d="M4 10v3l10 4.5V5.5L4 10z"/><path d="M14 8.5a3 3 0 0 1 0 6"/><path d="M6 13.5V17a1.5 1.5 0 0 0 3 0v-2.2"/></svg></span>
+    <div><div class="sf-pagehead__eyebrow">Marketing</div><div class="sf-pagehead__title">Marketing Studio</div></div>
+    <div class="sf-pagehead__actions">
+      <button class="sf-btn">Export Selected</button>
+      <button class="sf-btn sf-btn--brand">New Campaign</button>
+    </div>
+  </div>
+
+  <!-- generate prompt bar -->
+  <section class="sf-card" style="margin-bottom:14px">
+    <div class="sf-card__head"><span class="sf-card__title">✨ Compose a Creative</span></div>
+    <div style="padding:14px">
+      <div class="sf-field" style="padding:0 0 12px"><div class="sf-field__label">Prompt</div>
+        <input type="text" value="Bold spring espresso launch ad for office coffee buyers, warm gradient, energetic cafe scene" style="width:100%;height:32px;padding:0 10px;border:1px solid var(--sf-border-strong);border-radius:var(--sf-radius);font:inherit;font-size:13px">
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end">
+        <div style="min-width:180px;flex:1"><div class="sf-field__label" style="margin-bottom:2px">Format</div>
+          <select style="width:100%;height:32px;padding:0 8px;border:1px solid var(--sf-border-strong);border-radius:var(--sf-radius);font:inherit;font-size:13px;background:#fff"><option>Square 1:1 — Feed</option><option>Story 9:16 — Vertical</option><option>Landscape 16:9 — Display</option></select>
+        </div>
+        <div style="min-width:160px;flex:1"><div class="sf-field__label" style="margin-bottom:2px">Style</div>
+          <select style="width:100%;height:32px;padding:0 8px;border:1px solid var(--sf-border-strong);border-radius:var(--sf-radius);font:inherit;font-size:13px;background:#fff"><option>Vibrant</option><option>Minimal</option><option>Editorial</option><option>Retro</option></select>
+        </div>
+        <div style="width:120px"><div class="sf-field__label" style="margin-bottom:2px">Variations</div>
+          <select style="width:100%;height:32px;padding:0 8px;border:1px solid var(--sf-border-strong);border-radius:var(--sf-radius);font:inherit;font-size:13px;background:#fff"><option>4</option><option>2</option><option>6</option></select>
+        </div>
+        <button class="sf-btn sf-btn--brand" style="height:32px">✨ Generate Creatives</button>
+      </div>
+      <div style="margin-top:10px;color:var(--sf-text-weakest);font-size:12px">Each generation uses 4 credits · last run 2 minutes ago</div>
+    </div>
+  </section>
+
+  <!-- generated assets grid + credits tile -->
+  <div class="sf-dash" style="--sf-dash-cols:4">
+
+    <section class="sf-card">
+      <div class="sf-card__head"><span class="sf-card__title">Spring Brew · 1:1</span><span class="sf-card__actions"><button class="sf-btn sf-btn--icon">⤓</button><button class="sf-btn sf-btn--icon">⋯</button></span></div>
+      <div style="padding:14px">
+        <div style="position:relative;aspect-ratio:1/1;border-radius:8px;background:linear-gradient(135deg,#5c2e91,#0a2a5e 55%,#008272);display:flex;align-items:center;justify-content:center;overflow:hidden">
+          <svg class="i" viewBox="0 0 24 24" style="width:34px;height:34px;color:rgba(255,255,255,.55)"><rect x="3.5" y="4.5" width="17" height="15" rx="2"/><circle cx="8.5" cy="9.5" r="1.8"/><path d="M4 17l4.5-4.5 3.5 3 3-3 5 5"/></svg>
+          <span style="position:absolute;top:8px;right:8px;display:inline-flex;align-items:center;gap:4px;background:rgba(11,106,11,.92);color:#fff;font-size:11px;font-weight:700;padding:3px 8px;border-radius:999px">🔥 92</span>
+        </div>
+        <div style="margin-top:10px;font-weight:600">The Spring Roast is here</div>
+        <div style="color:var(--sf-text-weakest);font-size:12px">15% off your first case. Order before May 31.</div>
+      </div>
+      <div class="sf-card__foot"><a href="#">Open in editor</a><span>Generated 2 min ago</span></div>
+    </section>
+
+    <section class="sf-card">
+      <div class="sf-card__head"><span class="sf-card__title">Spring Brew · 9:16</span><span class="sf-card__actions"><button class="sf-btn sf-btn--icon">⤓</button><button class="sf-btn sf-btn--icon">⋯</button></span></div>
+      <div style="padding:14px">
+        <div style="position:relative;aspect-ratio:1/1;border-radius:8px;background:linear-gradient(135deg,#d83b01,#b4009e 60%,#5c2e91);display:flex;align-items:center;justify-content:center;overflow:hidden">
+          <svg class="i" viewBox="0 0 24 24" style="width:34px;height:34px;color:rgba(255,255,255,.55)"><rect x="3.5" y="4.5" width="17" height="15" rx="2"/><circle cx="8.5" cy="9.5" r="1.8"/><path d="M4 17l4.5-4.5 3.5 3 3-3 5 5"/></svg>
+          <span style="position:absolute;top:8px;right:8px;display:inline-flex;align-items:center;gap:4px;background:rgba(216,59,1,.92);color:#fff;font-size:11px;font-weight:700;padding:3px 8px;border-radius:999px">🔥 78</span>
+        </div>
+        <div style="margin-top:10px;font-weight:600">Brew bolder this season</div>
+        <div style="color:var(--sf-text-weakest);font-size:12px">Whole bean, freshly roasted. Tap to shop.</div>
+      </div>
+      <div class="sf-card__foot"><a href="#">Open in editor</a><span>Generated 2 min ago</span></div>
+    </section>
+
+    <section class="sf-card">
+      <div class="sf-card__head"><span class="sf-card__title">Spring Brew · 16:9</span><span class="sf-card__actions"><button class="sf-btn sf-btn--icon">⤓</button><button class="sf-btn sf-btn--icon">⋯</button></span></div>
+      <div style="padding:14px">
+        <div style="position:relative;aspect-ratio:1/1;border-radius:8px;background:linear-gradient(135deg,#0b6a0b,#008272 55%,#0078d4);display:flex;align-items:center;justify-content:center;overflow:hidden">
+          <svg class="i" viewBox="0 0 24 24" style="width:34px;height:34px;color:rgba(255,255,255,.55)"><rect x="3.5" y="4.5" width="17" height="15" rx="2"/><circle cx="8.5" cy="9.5" r="1.8"/><path d="M4 17l4.5-4.5 3.5 3 3-3 5 5"/></svg>
+          <span style="position:absolute;top:8px;right:8px;display:inline-flex;align-items:center;gap:4px;background:rgba(92,46,145,.92);color:#fff;font-size:11px;font-weight:700;padding:3px 8px;border-radius:999px">🔥 64</span>
+        </div>
+        <div style="margin-top:10px;font-weight:600">Coffee that means business</div>
+        <div style="color:var(--sf-text-weakest);font-size:12px">Office bundles built for busy teams. Learn more.</div>
+      </div>
+      <div class="sf-card__foot"><a href="#">Open in editor</a><span>Generated 2 min ago</span></div>
+    </section>
+
+    <!-- credits / usage board -->
+    <section class="sf-card">
+      <div class="sf-card__head"><span class="sf-card__title">Credits Balance</span><span class="sf-card__actions"><button class="sf-btn sf-btn--icon">⋯</button></span></div>
+      <div style="padding:14px">
+        <div style="display:flex;align-items:baseline;gap:8px;margin-bottom:4px">
+          <span style="font-size:34px;font-weight:700;line-height:1">1,840</span>
+          <span style="color:var(--sf-text-weakest)">/ 2,500 credits</span>
+        </div>
+        <div style="height:8px;border-radius:999px;background:var(--sf-border);overflow:hidden;margin:8px 0 4px">
+          <div style="height:100%;width:74%;background:var(--sf-brand);border-radius:999px"></div>
+        </div>
+        <div style="color:var(--sf-text-weakest);font-size:12px;margin-bottom:14px">Resets in 12 days · 660 used this cycle</div>
+        <div style="display:flex;justify-content:space-between;padding:6px 0;border-top:1px solid var(--sf-border)"><span style="color:var(--sf-text-weakest)">Generations</span><span style="font-weight:600">165</span></div>
+        <div style="display:flex;justify-content:space-between;padding:6px 0;border-top:1px solid var(--sf-border)"><span style="color:var(--sf-text-weakest)">Avg virality score</span><span style="font-weight:600">78</span></div>
+        <button class="sf-btn sf-btn--brand" style="margin-top:12px;width:100%">+ Buy More Credits</button>
+      </div>
+      <div class="sf-card__foot"><a href="#">View usage</a><span>As of today at 10:01</span></div>
+    </section>
+
+  </div>
+
+</div>
+</body>
+</html>

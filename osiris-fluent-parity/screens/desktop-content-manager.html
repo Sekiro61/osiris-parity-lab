@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Content Manager</title>
+<link rel="stylesheet" href="../tokens.css">
+<link rel="stylesheet" href="../base.css">
+<link rel="stylesheet" href="../components.css">
+<script src="../theme.js"></script>
+<link rel="stylesheet" href="../app.css">
+<script src="../app.js" defer></script>
+<style>
+  .cc{display:flex;flex-direction:column;flex:1;min-height:0}
+  .cc__bar{display:flex;align-items:center;gap:10px;padding:0 var(--s-5);height:48px;border-bottom:1px solid var(--stroke);background:var(--bg)}
+  .cc__store{display:flex;align-items:center;gap:8px;height:32px;padding:0 12px;border:1px solid var(--stroke-strong);border-radius:var(--r-sm);font-size:13px;color:var(--text);background:var(--bg)}
+  .cc__store .ico{width:14px;height:14px;color:var(--text-3)}
+  .cc__status{margin-left:auto;display:flex;align-items:center;gap:8px;font-size:13px;color:var(--text-2)}
+  .cc-sub{display:flex;gap:0;border-bottom:1px solid var(--stroke);padding:0 var(--s-5);background:var(--bg);overflow-x:auto}
+  .cc-sub__t{position:relative;display:inline-flex;align-items:center;gap:6px;height:40px;padding:0 14px;font-size:13px;color:var(--text-2);text-decoration:none;white-space:nowrap}
+  .cc-sub__t:hover{color:var(--text);text-decoration:none}
+  .cc-sub__t.is-active{color:var(--text);font-weight:var(--fw-semibold)}
+  .cc-sub__t.is-active::after{content:"";position:absolute;left:12px;right:12px;bottom:-1px;height:2px;background:var(--accent)}
+  .cc-sub__t .ico{width:15px;height:15px}
+  /* master-detail body */
+  .cm{flex:1;display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);min-height:0;background:var(--canvas)}
+  @media(max-width:900px){.cm{grid-template-columns:1fr}}
+  .cm__list{display:flex;flex-direction:column;min-height:0;border-right:1px solid var(--stroke);background:var(--bg)}
+  .cm__listhead{display:flex;align-items:center;gap:10px;padding:12px 16px;border-bottom:1px solid var(--stroke)}
+  .cm__listhead .cc-head__t{font-size:16px;font-weight:var(--fw-semibold)}
+  .cm__listhead .btn{margin-left:auto}
+  .cm__listbody{overflow:auto}
+  .cc-table{width:100%;border-collapse:collapse;font-size:var(--fs-body)}
+  .cc-table th{text-align:left;font-weight:var(--fw-semibold);color:var(--text-2);padding:9px 16px;border-bottom:1px solid var(--stroke);font-size:12px;white-space:nowrap}
+  .cc-table td{padding:0 16px;height:44px;border-bottom:1px solid var(--stroke);color:var(--text);white-space:nowrap}
+  .cc-table tbody tr{cursor:pointer}
+  .cc-table tbody tr:hover{background:var(--bg-hover)}
+  .cc-table tbody tr.is-sel{background:var(--accent-selected-bg)}
+  .cc-table a{color:var(--accent-link)}
+  .cc-st{display:inline-flex;align-items:center;gap:6px;font-size:13px}
+  .cc-st::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--success)}
+  .cc-st--draft::before{background:var(--warn)}
+  .cc-st--off::before{background:var(--text-3)}
+  /* preview pane */
+  .cm__pane{display:flex;flex-direction:column;min-height:0;overflow:auto;padding:var(--s-5);gap:14px}
+  .cm__panehead{display:flex;align-items:center;gap:8px}
+  .cm__panehead .cc-head__t{font-size:18px;font-weight:var(--fw-semibold)}
+  .cm__panehead .btn{margin-left:auto}
+  .cc-card{background:var(--bg);border:1px solid var(--stroke);border-radius:var(--r-card);box-shadow:var(--depth-4)}
+  .cm__meta{display:grid;grid-template-columns:auto 1fr;gap:8px 16px;padding:14px 18px;font-size:13px}
+  .cm__meta dt{color:var(--text-2)}
+  .cm__meta dd{margin:0;color:var(--text)}
+  .cm__preview{padding:0;overflow:hidden}
+  .cm__previewbar{display:flex;align-items:center;gap:6px;height:30px;padding:0 10px;background:var(--shell);border-bottom:1px solid var(--stroke);font-size:12px;color:var(--text-2)}
+  .cm__dot{width:9px;height:9px;border-radius:50%;background:var(--stroke-strong)}
+  .cm__render{padding:20px}
+  .cm__render h4{margin:0 0 6px;font-size:18px}
+  .cm__render p{margin:0 0 10px;color:var(--text-2);font-size:13px;line-height:1.55}
+  .cm__hero{height:96px;border-radius:var(--r-sm);background:linear-gradient(120deg,var(--accent),var(--accent-pressed));color:#fff;display:flex;align-items:center;padding:0 18px;font-weight:var(--fw-semibold);margin-bottom:12px}
+</style>
+</head>
+<body data-entity="content">
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+<symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></symbol>
+<symbol id="i-settings" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 13.5a7.8 7.8 0 0 0 0-3l1.7-1.3-1.8-3.1-2 .8a7.6 7.6 0 0 0-2.6-1.5l-.3-2.1H7.6l-.3 2.1a7.6 7.6 0 0 0-2.6 1.5l-2-.8L.9 9.2l1.7 1.3a7.8 7.8 0 0 0 0 3L.9 14.8l1.8 3.1 2-.8a7.6 7.6 0 0 0 2.6 1.5l.3 2.1h3.8l.3-2.1a7.6 7.6 0 0 0 2.6-1.5l2 .8 1.8-3.1-1.7-1.3z"/></symbol>
+<symbol id="i-home" viewBox="0 0 24 24"><path d="M3.5 11.5L12 4l8.5 7.5"/><path d="M5.5 10v9.5h4.5v-6h4v6h4.5V10"/></symbol>
+<symbol id="i-chev-down" viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+<symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M20 20l-4.4-4.4"/></symbol>
+<symbol id="i-edit" viewBox="0 0 24 24"><path d="M5 19h14"/><path d="M14 5l4 4-9 9H5v-4z"/></symbol>
+<symbol id="i-dashboard" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7" height="7" rx="1.2"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.2"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.2"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.2"/></symbol>
+<symbol id="i-rocket" viewBox="0 0 24 24"><path d="M12 3c2.8 0 5.5 2.8 5.5 6.6 0 2-.9 4-2.8 5.9l-2.7 1.8-2.7-1.8C7.4 13.6 6.5 11.6 6.5 9.6 6.5 5.8 9.2 3 12 3z"/><circle cx="12" cy="9" r="1.6"/><path d="M9 16l-2.5 3M15 16l2.5 3"/></symbol>
+<symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 9.5h17M8 3v4M16 3v4"/></symbol>
+<symbol id="i-tasks" viewBox="0 0 24 24"><path d="M10 7h10M10 12h10M10 17h10"/><path d="M4 6.5l1.3 1.3L7.5 5.5M4 16.5l1.3 1.3L7.5 15.5"/></symbol>
+<symbol id="i-phone" viewBox="0 0 24 24"><path d="M5.5 4h3.2l1.5 4-2.1 1.5a12.5 12.5 0 0 0 5.9 5.9l1.5-2.1 4 1.5v3.2a1.8 1.8 0 0 1-1.9 1.8A15.5 15.5 0 0 1 3.7 5.9 1.8 1.8 0 0 1 5.5 4z"/></symbol>
+<symbol id="i-leads" viewBox="0 0 24 24"><circle cx="8.5" cy="8.5" r="3"/><path d="M3 19c0-3 2.5-5.2 5.5-5.2S14 16 14 19"/><path d="M15.5 6.5a3 3 0 0 1 0 6M17.5 19c0-2.2-1.1-3.9-2.8-4.8"/></symbol>
+<symbol id="i-opportunities" viewBox="0 0 24 24"><path d="M4 8l3.2 3L12 5l4.8 6L20 8l-1.4 9.5H5.4L4 8z"/><path d="M5.4 17.5h13.2"/></symbol>
+<symbol id="i-forecast" viewBox="0 0 24 24"><path d="M4 17l5-5 3 3 7-7"/><path d="M15.5 8H20v4.5"/></symbol>
+<symbol id="i-contacts" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="11" r="2.3"/><path d="M5.5 16.4c.6-1.6 2-2.5 3.5-2.5s2.9.9 3.5 2.5M15.5 9.5H19M15.5 12.5H19M15.5 15.5h2.5"/></symbol>
+<symbol id="i-accounts" viewBox="0 0 24 24"><path d="M5 20.5V5a1 1 0 0 1 1-1h7a1 1 0 0 1 1 1v15.5M14 20.5V9h4.5a1 1 0 0 1 1 1v10.5M3.5 20.5h17"/><path d="M7.5 8h2.5M7.5 11.5h2.5M7.5 15h2.5M16.5 12.5h1M16.5 16h1"/></symbol>
+<symbol id="i-resources" viewBox="0 0 24 24"><path d="M4 5.2A2 2 0 0 1 6 3.2h6v16.6H6a2 2 0 0 0-2 2V5.2z"/><path d="M20 5.2a2 2 0 0 0-2-2h-6v16.6h6a2 2 0 0 1 2 2V5.2z"/></symbol>
+<symbol id="i-quote" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h4"/></symbol>
+<symbol id="i-order" viewBox="0 0 24 24"><path d="M6.5 7h11l-1 12.5H7.5L6.5 7z"/><path d="M9 7V5.5a3 3 0 0 1 6 0V7"/></symbol>
+<symbol id="i-invoice" viewBox="0 0 24 24"><path d="M6 3h12v18l-2-1.4L14 21l-2-1.4L10 21l-2-1.4L6 21V3z"/><path d="M9 8h6M9 12h6"/></symbol>
+<symbol id="i-product" viewBox="0 0 24 24"><path d="M12 3l8 4-8 4-8-4 8-4z"/><path d="M4 7v10l8 4 8-4V7M12 11v10"/></symbol>
+<symbol id="i-case" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5.5A2.5 2.5 0 0 1 10.5 3h3A2.5 2.5 0 0 1 16 5.5V7"/></symbol>
+<symbol id="i-store" viewBox="0 0 24 24"><path d="M4 9.5V20h16V9.5"/><path d="M3 4h18l1 5.5a3 3 0 0 1-6 0 3 3 0 0 1-6 0 3 3 0 0 1-6 0L3 4z"/><path d="M9.5 20v-5h5v5"/></symbol>
+<symbol id="i-curation" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/><circle cx="19" cy="18" r="2.2"/></symbol>
+<symbol id="i-content" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M4 9h16M8 13h8M8 16h5"/></symbol>
+<symbol id="i-builder" viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="15" rx="2"/><path d="M9 4.5v15M3.5 9.5h17"/></symbol>
+<symbol id="i-pay" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M3 10h18M7 14h4"/></symbol>
+</svg>
+
+<div class="app" id="app">
+  <div class="banner">
+    <span>Welcome to Business Suite! You have 30 days left in your free trial.</span>
+    <button class="btn btn--subtle btn--sm banner__cta">Compare plans</button>
+  </div>
+
+  <nav class="nav">
+    <div class="nav__top"><button class="btn btn--icon" id="hamburger" aria-label="Collapse"><svg class="ico"><use href="#i-menu"/></svg></button><a class="btn btn--icon" href="desktop-settings.html" aria-label="Settings"><svg class="ico"><use href="#i-settings"/></svg></a></div>
+    <div class="nav__group"><div class="nav__group-title">My work</div>
+      <a class="nav__item" href="desktop-home.html"><svg class="ico"><use href="#i-home"/></svg><span>Home</span></a>
+      <a class="nav__item" href="desktop-dashboard.html"><svg class="ico"><use href="#i-dashboard"/></svg><span>Dashboard</span></a>
+      <a class="nav__item" href="desktop-accelerator.html"><svg class="ico"><use href="#i-rocket"/></svg><span>Sales accelerator</span></a>
+    </div>
+    <div class="nav__group"><div class="nav__group-title">Activities</div>
+      <a class="nav__item" href="desktop-calendar.html"><svg class="ico"><use href="#i-calendar"/></svg><span>Calendar</span></a>
+      <a class="nav__item" href="desktop-tasks.html"><svg class="ico"><use href="#i-tasks"/></svg><span>Tasks</span></a>
+      <a class="nav__item" href="desktop-calls.html"><svg class="ico"><use href="#i-phone"/></svg><span>Calls</span></a>
+    </div>
+    <div class="nav__group"><div class="nav__group-title">Pipeline</div>
+      <a class="nav__item" href="desktop-leads.html"><svg class="ico"><use href="#i-leads"/></svg><span>Leads</span></a>
+      <a class="nav__item" href="desktop-grid.html"><svg class="ico"><use href="#i-opportunities"/></svg><span>Opportunities</span></a>
+      <a class="nav__item" href="desktop-forecasts.html"><svg class="ico"><use href="#i-forecast"/></svg><span>Forecasts</span></a>
+    </div>
+    <div class="nav__group"><div class="nav__group-title">Customers</div>
+      <a class="nav__item" href="desktop-contacts.html"><svg class="ico"><use href="#i-contacts"/></svg><span>Contacts</span></a>
+      <a class="nav__item" href="desktop-accounts.html"><svg class="ico"><use href="#i-accounts"/></svg><span>Accounts</span></a>
+    </div>
+    <div class="nav__group"><div class="nav__group-title">Collateral</div>
+      <a class="nav__item" href="desktop-quotes.html"><svg class="ico"><use href="#i-quote"/></svg><span>Quotes</span></a>
+      <a class="nav__item" href="desktop-orders.html"><svg class="ico"><use href="#i-order"/></svg><span>Orders</span></a>
+      <a class="nav__item" href="desktop-invoices.html"><svg class="ico"><use href="#i-invoice"/></svg><span>Invoices</span></a>
+      <a class="nav__item" href="desktop-products.html"><svg class="ico"><use href="#i-product"/></svg><span>Products</span></a>
+    </div>
+    <div class="nav__group"><div class="nav__group-title">Commerce</div>
+      <a class="nav__item nav__item--active" href="desktop-store.html"><svg class="ico"><use href="#i-store"/></svg><span>Store</span></a>
+    </div>
+    <div class="nav__group"><div class="nav__group-title">Service</div>
+      <a class="nav__item" href="desktop-cases.html"><svg class="ico"><use href="#i-case"/></svg><span>Cases</span></a>
+    </div>
+    <div class="nav__group"><div class="nav__group-title">Learn</div>
+      <a class="nav__item" href="desktop-resources.html"><svg class="ico"><use href="#i-resources"/></svg><span>Resources</span></a>
+    </div>
+  </nav>
+
+  <div class="app__content">
+    <div class="cmdbar">
+      <button class="btn btn--subtle"><svg class="ico"><use href="#i-plus"/></svg> New Content</button>
+      <button class="btn btn--subtle"><svg class="ico"><use href="#i-edit"/></svg> Edit</button>
+      <span class="cmdbar__spacer"></span>
+      <span class="searchbox" style="width:220px;flex:none"><svg class="ico"><use href="#i-search"/></svg><input placeholder="Search content"></span>
+    </div>
+
+    <!-- ===== Store console ===== -->
+    <div class="cc">
+      <div class="cc__bar">
+        <div class="cc__store"><svg class="ico"><use href="#i-store"/></svg> Osiris Coffee Equipment Co. <svg class="ico"><use href="#i-chev-down"/></svg></div>
+        <div class="cc__status">Administrator: Nguyen Tam · CA$</div>
+      </div>
+      <nav class="cc-sub">
+        <a class="cc-sub__t" href="desktop-store.html"><svg class="ico"><use href="#i-home"/></svg> Store</a>
+        <a class="cc-sub__t" href="desktop-products.html"><svg class="ico"><use href="#i-product"/></svg> Products</a>
+        <a class="cc-sub__t" href="desktop-curation.html"><svg class="ico"><use href="#i-curation"/></svg> Product Curation</a>
+        <a class="cc-sub__t is-active" href="desktop-content-manager.html"><svg class="ico"><use href="#i-content"/></svg> Content Manager</a>
+        <a class="cc-sub__t" href="desktop-experience-builder.html"><svg class="ico"><use href="#i-builder"/></svg> Experience Builder</a>
+        <a class="cc-sub__t" href="desktop-payment-links.html"><svg class="ico"><use href="#i-pay"/></svg> Payment Links</a>
+        <a class="cc-sub__t" href="desktop-store-settings.html"><svg class="ico"><use href="#i-settings"/></svg> Store Settings</a>
+      </nav>
+
+      <!-- master-detail -->
+      <div class="cm">
+        <!-- LIST -->
+        <div class="cm__list">
+          <div class="cm__listhead">
+            <div class="cc-head__t">Content blocks &amp; pages</div>
+            <button class="btn btn--subtle btn--sm"><svg class="ico"><use href="#i-plus"/></svg> New</button>
+          </div>
+          <div class="cm__listbody">
+            <table class="cc-table" id="cmTable">
+              <thead><tr><th>Title</th><th>Type</th><th>Status</th><th>Updated</th></tr></thead>
+              <tbody>
+                <tr class="is-sel"><td>Homepage Hero</td><td>Banner</td><td><span class="cc-st">Published</span></td><td>6/20/2026</td></tr>
+                <tr><td>Espresso Machines Landing</td><td>Page</td><td><span class="cc-st">Published</span></td><td>6/18/2026</td></tr>
+                <tr><td>Summer Brew Promo</td><td>Banner</td><td><span class="cc-st cc-st--draft">Draft</span></td><td>6/17/2026</td></tr>
+                <tr><td>Shipping &amp; Returns</td><td>Article</td><td><span class="cc-st">Published</span></td><td>6/10/2026</td></tr>
+                <tr><td>Wholesale Enquiry</td><td>Page</td><td><span class="cc-st cc-st--off">Unpublished</span></td><td>5/29/2026</td></tr>
+                <tr><td>Care &amp; Maintenance Guide</td><td>Article</td><td><span class="cc-st">Published</span></td><td>5/22/2026</td></tr>
+                <tr><td>About Osiris Coffee</td><td>Page</td><td><span class="cc-st">Published</span></td><td>5/12/2026</td></tr>
+                <tr><td>Free Shipping Bar</td><td>Block</td><td><span class="cc-st cc-st--draft">Draft</span></td><td>5/8/2026</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- PREVIEW / EDIT -->
+        <div class="cm__pane">
+          <div class="cm__panehead">
+            <div class="cc-head__t">Homepage Hero</div>
+            <button class="btn btn--primary"><svg class="ico"><use href="#i-edit"/></svg> Edit</button>
+          </div>
+
+          <div class="cc-card">
+            <dl class="cm__meta">
+              <dt>Type</dt><dd>Banner</dd>
+              <dt>Status</dt><dd><span class="cc-st">Published</span></dd>
+              <dt>Slug</dt><dd>/ (home)</dd>
+              <dt>Author</dt><dd>Nguyen Tam</dd>
+              <dt>Updated</dt><dd>6/20/2026 · 9:42 AM</dd>
+            </dl>
+          </div>
+
+          <div class="cc-card cm__preview">
+            <div class="cm__previewbar"><span class="cm__dot"></span><span class="cm__dot"></span><span class="cm__dot"></span><span style="margin-left:8px">store.osiris.one</span></div>
+            <div class="cm__render">
+              <div class="cm__hero">Commercial-grade coffee, built to last.</div>
+              <h4>Outfit your café with Osiris</h4>
+              <p>Espresso machines, grinders and brewers trusted by hundreds of cafés across Canada. Wholesale pricing, two-year warranty and next-day shipping on stocked parts.</p>
+              <button class="btn btn--primary">Shop equipment</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  document.getElementById('hamburger').addEventListener('click', () =>
+    document.getElementById('app').classList.toggle('app--collapsed'));
+  /* demo: row select highlights (preview pane stays static) */
+  document.querySelectorAll('#cmTable tbody tr').forEach(function (tr) {
+    tr.addEventListener('click', function () {
+      document.querySelectorAll('#cmTable tbody tr').forEach(function (x) { x.classList.remove('is-sel'); });
+      tr.classList.add('is-sel');
+    });
+  });
+</script>
+</body>
+</html>

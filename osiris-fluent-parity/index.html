@@ -1,0 +1,504 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Business Suite — UI kit</title>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="base.css">
+<link rel="stylesheet" href="components.css">
+<script src="theme.js"></script>
+<style>
+  body{background:var(--canvas)}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 24px 80px}
+  .sg-top{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--stroke);box-shadow:var(--depth-4)}
+  .sg-top__in{max-width:1080px;margin:0 auto;padding:14px 24px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+  .sg-brand{display:flex;align-items:center;gap:10px;font-size:var(--fs-title3);font-weight:var(--fw-semibold)}
+  .sg-eye{width:26px;height:26px;border-radius:6px;background:var(--accent);display:flex;align-items:center;justify-content:center;color:#fff}
+  .sg-accents{display:flex;align-items:center;gap:8px;margin-left:auto}
+  .sw{width:22px;height:22px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px var(--stroke-strong);cursor:pointer}
+  h2.sg{font-size:var(--fs-title3);margin:40px 0 4px}
+  .sg-note{color:var(--text-2);margin-bottom:18px}
+  .screens{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
+  .screen-card{display:block;background:var(--bg);border:1px solid var(--stroke);border-radius:var(--r-card);box-shadow:var(--depth-4);overflow:hidden;color:inherit;text-decoration:none}
+  .screen-card:hover{box-shadow:var(--depth-8);text-decoration:none}
+  .screen-card__top{height:120px;background:var(--shell);display:flex;align-items:center;justify-content:center;border-bottom:1px solid var(--stroke);color:var(--text-3)}
+  .screen-card__top .ico{width:46px;height:46px}
+  .screen-card__b{padding:12px 14px}
+  .screen-card__t{font-weight:var(--fw-semibold)}
+  .screen-card__s{color:var(--text-2);font-size:13px;margin-top:2px}
+  .panel{background:var(--bg);border:1px solid var(--stroke);border-radius:var(--r-card);box-shadow:var(--depth-4);padding:20px;display:flex;flex-wrap:wrap;gap:24px;align-items:flex-start}
+  .row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+  .toks{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+  .tok{border:1px solid var(--stroke);border-radius:var(--r-md);overflow:hidden}
+  .tok__sw{height:46px}
+  .tok__l{padding:6px 8px;font-size:12px}
+  .tok__l b{display:block}
+  .tok__l span{color:var(--text-2)}
+  .type-row{display:flex;align-items:baseline;gap:14px;padding:8px 0;border-bottom:1px solid var(--stroke)}
+  .type-row .meta{color:var(--text-2);font-size:12px;width:120px;flex:none}
+  .badge-soft{display:inline-block;padding:2px 8px;border-radius:var(--r-pill);background:var(--accent-selected-bg);color:var(--accent);font-size:12px}
+</style>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+<symbol id="i-leads" viewBox="0 0 24 24"><circle cx="8.5" cy="8.5" r="3"/><path d="M3 19c0-3 2.5-5.2 5.5-5.2S14 16 14 19"/><path d="M15.5 6.5a3 3 0 0 1 0 6M17.5 19c0-2.2-1.1-3.9-2.8-4.8"/></symbol>
+<symbol id="i-dashboard" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7" height="7" rx="1.2"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.2"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.2"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.2"/></symbol>
+<symbol id="i-opportunities" viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="11.5" rx="2"/><path d="M8 8V6.2A2.2 2.2 0 0 1 10.2 4h3.6A2.2 2.2 0 0 1 16 6.2V8M3 13h18"/></symbol>
+<symbol id="i-accounts" viewBox="0 0 24 24"><path d="M5 20.5V5a1 1 0 0 1 1-1h7a1 1 0 0 1 1 1v15.5M14 20.5V9h4.5a1 1 0 0 1 1 1v10.5M3.5 20.5h17"/><path d="M7.5 8h2.5M7.5 11.5h2.5M7.5 15h2.5M16.5 12.5h1M16.5 16h1"/></symbol>
+<symbol id="i-contacts" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="11" r="2.3"/><path d="M5.5 16.4c.6-1.6 2-2.5 3.5-2.5s2.9.9 3.5 2.5M15.5 9.5H19M15.5 12.5H19M15.5 15.5h2.5"/></symbol>
+<symbol id="i-home" viewBox="0 0 24 24"><path d="M3.5 11.5L12 4l8.5 7.5"/><path d="M5.5 10v9.5h4.5v-6h4v6h4.5V10"/></symbol>
+<symbol id="i-more" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.5" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.5" fill="currentColor" stroke="none"/><circle cx="19" cy="12" r="1.5" fill="currentColor" stroke="none"/></symbol>
+<symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M20 20l-4.4-4.4"/></symbol>
+<symbol id="i-save" viewBox="0 0 24 24"><path d="M5 3.5h11l3 3v14H5v-17z"/><path d="M8 3.5v6h7v-6M8.5 14h7v6.5h-7z"/></symbol>
+<symbol id="i-lock" viewBox="0 0 24 24"><rect x="4.5" y="10.5" width="15" height="10" rx="2"/><path d="M7.5 10.5V8a4.5 4.5 0 0 1 9 0v2.5"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 6.5"/></symbol>
+<symbol id="i-chev-down" viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></symbol>
+<symbol id="i-rocket" viewBox="0 0 24 24"><path d="M12 3c2.8 0 5.5 2.8 5.5 6.6 0 2-.9 4-2.8 5.9l-2.7 1.8-2.7-1.8C7.4 13.6 6.5 11.6 6.5 9.6 6.5 5.8 9.2 3 12 3z"/><circle cx="12" cy="9" r="1.6"/><path d="M9 16l-2.5 3M15 16l2.5 3"/></symbol>
+<symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 9.5h17M8 3v4M16 3v4"/></symbol>
+<symbol id="i-tasks" viewBox="0 0 24 24"><path d="M10 7h10M10 12h10M10 17h10"/><path d="M4 6.5l1.3 1.3L7.5 5.5M4 16.5l1.3 1.3L7.5 15.5"/></symbol>
+<symbol id="i-phone" viewBox="0 0 24 24"><path d="M5.5 4h3.2l1.5 4-2.1 1.5a12.5 12.5 0 0 0 5.9 5.9l1.5-2.1 4 1.5v3.2a1.8 1.8 0 0 1-1.9 1.8A15.5 15.5 0 0 1 3.7 5.9 1.8 1.8 0 0 1 5.5 4z"/></symbol>
+<symbol id="i-forecast" viewBox="0 0 24 24"><path d="M4 17l5-5 3 3 7-7"/><path d="M15.5 8H20v4.5"/></symbol>
+<symbol id="i-resources" viewBox="0 0 24 24"><path d="M4 5.2A2 2 0 0 1 6 3.2h6v16.6H6a2 2 0 0 0-2 2V5.2z"/><path d="M20 5.2a2 2 0 0 0-2-2h-6v16.6h6a2 2 0 0 1 2 2V5.2z"/></symbol>
+<symbol id="i-settings" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 13.5a7.8 7.8 0 0 0 0-3l1.7-1.3-1.8-3.1-2 .8a7.6 7.6 0 0 0-2.6-1.5l-.3-2.1H7.6l-.3 2.1a7.6 7.6 0 0 0-2.6 1.5l-2-.8L.9 9.2l1.7 1.3a7.8 7.8 0 0 0 0 3L.9 14.8l1.8 3.1 2-.8a7.6 7.6 0 0 0 2.6 1.5l.3 2.1h3.8l.3-2.1a7.6 7.6 0 0 0 2.6-1.5l2 .8 1.8-3.1-1.7-1.3z"/></symbol>
+<symbol id="i-quote" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h4"/></symbol>
+<symbol id="i-order" viewBox="0 0 24 24"><path d="M6.5 7h11l-1 12.5H7.5L6.5 7z"/><path d="M9 7V5.5a3 3 0 0 1 6 0V7"/></symbol>
+<symbol id="i-invoice" viewBox="0 0 24 24"><path d="M6 3h12v18l-2-1.4L14 21l-2-1.4L10 21l-2-1.4L6 21V3z"/><path d="M9 8h6M9 12h6"/></symbol>
+<symbol id="i-product" viewBox="0 0 24 24"><path d="M12 3l8 4-8 4-8-4 8-4z"/><path d="M4 7v10l8 4 8-4V7M12 11v10"/></symbol>
+<symbol id="i-case" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5.5A2.5 2.5 0 0 1 10.5 3h3A2.5 2.5 0 0 1 16 5.5V7"/></symbol>
+<symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5.5" width="18" height="13" rx="2"/><path d="M3.5 7l8.5 6 8.5-6"/></symbol>
+<symbol id="i-knowledge" viewBox="0 0 24 24"><path d="M5 4.5h9a2 2 0 0 1 2 2V20H7a2 2 0 0 1-2-2V4.5z"/><path d="M16 6.5h3V20H7"/><path d="M8 8.5h5M8 11.5h5"/></symbol>
+<symbol id="i-quicktext" viewBox="0 0 24 24"><path d="M4.5 5h15v10H10l-4 3.4V15H4.5z"/><path d="M8 9h8M8 12h5"/></symbol>
+<symbol id="i-project" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 9h18M7 13h6M7 16h9"/></symbol>
+<symbol id="i-contract" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M8.5 12.5l2 2 4-4M9 18h6"/></symbol>
+<symbol id="i-asset" viewBox="0 0 24 24"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/></symbol>
+<symbol id="i-store" viewBox="0 0 24 24"><path d="M4 9.5V20h16V9.5"/><path d="M3 4h18l1 5.5a3 3 0 0 1-6 0 3 3 0 0 1-6 0 3 3 0 0 1-6 0L3 4z"/><path d="M9.5 20v-5h5v5"/></symbol>
+<symbol id="i-curation" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/><circle cx="19" cy="18" r="2.2"/></symbol>
+<symbol id="i-content" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M4 9h16M8 13h8M8 16h5"/></symbol>
+<symbol id="i-builder" viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="15" rx="2"/><path d="M9 4.5v15M3.5 9.5h17"/></symbol>
+<symbol id="i-pay" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M3 10h18M7 14h4"/></symbol>
+</svg>
+
+<div class="sg-top">
+  <div class="sg-top__in">
+    <span class="sg-brand">Business Suite</span>
+    <span class="badge-soft">Fluent · UI kit</span>
+    <span class="sg-accents">
+      <span style="font-size:12px;color:var(--text-2)">--accent:</span>
+      <span class="sw" style="background:#0078d4" data-accent="#0078d4" title="Dynamics blue (default)"></span>
+      <span class="sw" style="background:#d9540b" data-accent="#d9540b" title="Warm orange"></span>
+      <span class="sw" style="background:#5c2e91" data-accent="#5c2e91" title="Purple"></span>
+      <span class="sw" style="background:#107c10" data-accent="#107c10" title="Green"></span>
+    </span>
+  </div>
+</div>
+
+<div class="wrap">
+
+  <h2 class="sg">Screens</h2>
+  <p class="sg-note">Fully-built 1:1 clones. Open in a new tab — desktop at ≥1280px, mobile at ≤430px.</p>
+  <div class="screens">
+    <a class="screen-card" href="screens/desktop-record.html" target="_blank">
+      <div class="screen-card__top"><svg class="ico"><use href="#i-leads"/></svg></div>
+      <div class="screen-card__b"><div class="screen-card__t">Record (master-detail)</div><div class="screen-card__s">Desktop · nav + list + form + process flow + rail</div></div>
+    </a>
+    <a class="screen-card" href="screens/desktop-dashboard.html" target="_blank">
+      <div class="screen-card__top"><svg class="ico"><use href="#i-dashboard"/></svg></div>
+      <div class="screen-card__b"><div class="screen-card__t">Sales dashboard</div><div class="screen-card__s">Desktop · tiles, pie, funnel, lists</div></div>
+    </a>
+    <a class="screen-card" href="screens/desktop-grid.html" target="_blank">
+      <div class="screen-card__top"><svg class="ico"><use href="#i-opportunities"/></svg></div>
+      <div class="screen-card__b"><div class="screen-card__t">Opportunities grid</div><div class="screen-card__s">Desktop · data grid + deal-tracker chart</div></div>
+    </a>
+    <a class="screen-card" href="screens/mobile-home.html" target="_blank">
+      <div class="screen-card__top"><svg class="ico"><use href="#i-home"/></svg></div>
+      <div class="screen-card__b"><div class="screen-card__t">Mobile · Home</div><div class="screen-card__s">Card feed · pinned report, recent records, events / tasks / favorites</div></div>
+    </a>
+    <a class="screen-card" href="screens/mobile-record.html" target="_blank">
+      <div class="screen-card__top"><svg class="ico"><use href="#i-opportunities"/></svg></div>
+      <div class="screen-card__b"><div class="screen-card__t">Mobile · Opportunity</div><div class="screen-card__s">Deal pipeline · stage path, key fields, guidance</div></div>
+    </a>
+    <a class="screen-card" href="screens/mobile-more.html" target="_blank">
+      <div class="screen-card__top"><svg class="ico"><use href="#i-more"/></svg></div>
+      <div class="screen-card__b"><div class="screen-card__t">Mobile · More</div><div class="screen-card__s">Full grouped nav list</div></div>
+    </a>
+  </div>
+
+  <h2 class="sg">Mobile</h2>
+  <div class="screens">
+    <a class="screen-card" href="screens/mobile-leads.html" target="_blank">
+      <div class="screen-card__top"><svg class="ico"><use href="#i-leads"/></svg></div>
+      <div class="screen-card__b"><div class="screen-card__t">Mobile · Leads</div><div class="screen-card__s">Lead list → lead record</div></div>
+    </a>
+    <a class="screen-card" href="screens/mobile-lead.html" target="_blank">
+      <div class="screen-card__top"><svg class="ico"><use href="#i-leads"/></svg></div>
+      <div class="screen-card__b"><div class="screen-card__t">Mobile · Lead</div><div class="screen-card__s">Qualify BPF · key details · timeline</div></div>
+    </a>
+    <a class="screen-card" href="screens/mobile-contacts.html" target="_blank">
+      <div class="screen-card__top"><svg class="ico"><use href="#i-contacts"/></svg></div>
+      <div class="screen-card__b"><div class="screen-card__t">Mobile · Contacts</div><div class="screen-card__s">Contact list → contact record</div></div>
+    </a>
+    <a class="screen-card" href="screens/mobile-contact.html" target="_blank">
+      <div class="screen-card__top"><svg class="ico"><use href="#i-contacts"/></svg></div>
+      <div class="screen-card__b"><div class="screen-card__t">Mobile · Contact</div><div class="screen-card__s">Person · details · timeline</div></div>
+    </a>
+    <a class="screen-card" href="screens/mobile-accounts.html" target="_blank">
+      <div class="screen-card__top"><svg class="ico"><use href="#i-accounts"/></svg></div>
+      <div class="screen-card__b"><div class="screen-card__t">Mobile · Accounts</div><div class="screen-card__s">Account list → account record</div></div>
+    </a>
+    <a class="screen-card" href="screens/mobile-account.html" target="_blank">
+      <div class="screen-card__top"><svg class="ico"><use href="#i-accounts"/></svg></div>
+      <div class="screen-card__b"><div class="screen-card__t">Mobile · Account</div><div class="screen-card__s">Company · contacts · opportunities</div></div>
+    </a>
+    <a class="screen-card" href="screens/mobile-opportunities.html" target="_blank">
+      <div class="screen-card__top"><svg class="ico"><use href="#i-opportunities"/></svg></div>
+      <div class="screen-card__b"><div class="screen-card__t">Mobile · Opportunities</div><div class="screen-card__s">Deal list · stage · value</div></div>
+    </a>
+    <a class="screen-card" href="screens/mobile-search.html" target="_blank">
+      <div class="screen-card__top"><svg class="ico"><use href="#i-search"/></svg></div>
+      <div class="screen-card__b"><div class="screen-card__t">Mobile · Search</div><div class="screen-card__s">Global search across records</div></div>
+    </a>
+    <a class="screen-card" href="screens/mobile-settings.html" target="_blank">
+      <div class="screen-card__top"><svg class="ico"><use href="#i-settings"/></svg></div>
+      <div class="screen-card__b"><div class="screen-card__t">Mobile · Settings</div><div class="screen-card__s">Theme · accent · preferences</div></div>
+    </a>
+    <a class="screen-card" href="screens/mobile-opportunity.html" target="_blank">
+      <div class="screen-card__top"><svg class="ico"><use href="#i-opportunities"/></svg></div>
+      <div class="screen-card__b"><div class="screen-card__t">Mobile · Opportunity</div><div class="screen-card__s">Coffee-equipment deal · stage path · key fields · timeline</div></div>
+    </a>
+    <a class="screen-card" href="screens/mobile-knowledge.html" target="_blank">
+      <div class="screen-card__top"><svg class="ico"><use href="#i-knowledge"/></svg></div>
+      <div class="screen-card__b"><div class="screen-card__t">Mobile · Knowledge</div><div class="screen-card__s">Article list · article# / type · validation status</div></div>
+    </a>
+    <a class="screen-card" href="screens/mobile-quicktext.html" target="_blank">
+      <div class="screen-card__top"><svg class="ico"><use href="#i-quicktext"/></svg></div>
+      <div class="screen-card__b"><div class="screen-card__t">Mobile · Quick Text</div><div class="screen-card__s">Canned messages · snippet · category</div></div>
+    </a>
+    <a class="screen-card" href="screens/mobile-listemails.html" target="_blank">
+      <div class="screen-card__top"><svg class="ico"><use href="#i-mail"/></svg></div>
+      <div class="screen-card__b"><div class="screen-card__t">Mobile · List Emails</div><div class="screen-card__s">List email blasts · recipients · status</div></div>
+    </a>
+    <a class="screen-card" href="screens/mobile-pricebooks.html" target="_blank">
+      <div class="screen-card__top"><svg class="ico"><use href="#i-product"/></svg></div>
+      <div class="screen-card__b"><div class="screen-card__t">Mobile · Price Books</div><div class="screen-card__s">Price book list · description · Active / Standard</div></div>
+    </a>
+  </div>
+
+  <h2 class="sg">Desktop · CRM</h2>
+  <p class="sg-note">Full app — left nav, command bar, list ↔ record. Sign in lands here.</p>
+  <div class="screens">
+    <a class="screen-card" href="screens/desktop-home.html" target="_blank">
+      <div class="screen-card__top"><svg class="ico"><use href="#i-home"/></svg></div>
+      <div class="screen-card__b"><div class="screen-card__t">Home</div><div class="screen-card__s">Customizable card overview (add / change cards)</div></div>
+    </a>
+    <a class="screen-card" href="screens/desktop-leads.html" target="_blank">
+      <div class="screen-card__top"><svg class="ico"><use href="#i-leads"/></svg></div>
+      <div class="screen-card__b"><div class="screen-card__t">Leads</div><div class="screen-card__s">List view (grid) → lead record</div></div>
+    </a>
+    <a class="screen-card" href="screens/desktop-lead.html" target="_blank">
+      <div class="screen-card__top"><svg class="ico"><use href="#i-leads"/></svg></div>
+      <div class="screen-card__b"><div class="screen-card__t">Lead record</div><div class="screen-card__s">Qualify BPF + key details + timeline</div></div>
+    </a>
+    <a class="screen-card" href="screens/desktop-opportunities.html" target="_blank">
+      <div class="screen-card__top"><svg class="ico"><use href="#i-opportunities"/></svg></div>
+      <div class="screen-card__b"><div class="screen-card__t">Opportunities</div><div class="screen-card__s">My Open Opportunities list view → record</div></div>
+    </a>
+    <a class="screen-card" href="screens/desktop-opportunity.html" target="_blank">
+      <div class="screen-card__top"><svg class="ico"><use href="#i-opportunities"/></svg></div>
+      <div class="screen-card__b"><div class="screen-card__t">Opportunity record</div><div class="screen-card__s">Qualify→Develop→Propose→Close BPF · line items · stakeholders</div></div>
+    </a>
+    <a class="screen-card" href="screens/desktop-accounts.html" target="_blank">
+      <div class="screen-card__top"><svg class="ico"><use href="#i-accounts"/></svg></div>
+      <div class="screen-card__b"><div class="screen-card__t">Accounts</div><div class="screen-card__s">List view → account record</div></div>
+    </a>
+    <a class="screen-card" href="screens/desktop-account.html" target="_blank">
+      <div class="screen-card__top"><svg class="ico"><use href="#i-accounts"/></svg></div>
+      <div class="screen-card__b"><div class="screen-card__t">Account record</div><div class="screen-card__s">Company · contacts · opportunities</div></div>
+    </a>
+    <a class="screen-card" href="screens/desktop-contacts.html" target="_blank">
+      <div class="screen-card__top"><svg class="ico"><use href="#i-contacts"/></svg></div>
+      <div class="screen-card__b"><div class="screen-card__t">Contacts</div><div class="screen-card__s">List view → contact record</div></div>
+    </a>
+    <a class="screen-card" href="screens/desktop-contact.html" target="_blank">
+      <div class="screen-card__top"><svg class="ico"><use href="#i-contacts"/></svg></div>
+      <div class="screen-card__b"><div class="screen-card__t">Contact record</div><div class="screen-card__s">Person · details + timeline</div></div>
+    </a>
+    <a class="screen-card" href="screens/desktop-calendar.html" target="_blank">
+      <div class="screen-card__top"><svg class="ico"><use href="#i-calendar"/></svg></div>
+      <div class="screen-card__b"><div class="screen-card__t">Calendar</div><div class="screen-card__s">Month · week · day activity scheduling</div></div>
+    </a>
+    <a class="screen-card" href="screens/desktop-tasks.html" target="_blank">
+      <div class="screen-card__top"><svg class="ico"><use href="#i-tasks"/></svg></div>
+      <div class="screen-card__b"><div class="screen-card__t">Tasks</div><div class="screen-card__s">My open tasks · due dates · quick complete</div></div>
+    </a>
+    <a class="screen-card" href="screens/desktop-calls.html" target="_blank">
+      <div class="screen-card__top"><svg class="ico"><use href="#i-phone"/></svg></div>
+      <div class="screen-card__b"><div class="screen-card__t">Calls</div><div class="screen-card__s">Call log · outcomes · follow-up activities</div></div>
+    </a>
+    <a class="screen-card" href="screens/desktop-accelerator.html" target="_blank">
+      <div class="screen-card__top"><svg class="ico"><use href="#i-rocket"/></svg></div>
+      <div class="screen-card__b"><div class="screen-card__t">Sales accelerator</div><div class="screen-card__s">Prioritized work list · up-next actions</div></div>
+    </a>
+    <a class="screen-card" href="screens/desktop-forecasts.html" target="_blank">
+      <div class="screen-card__top"><svg class="ico"><use href="#i-forecast"/></svg></div>
+      <div class="screen-card__b"><div class="screen-card__t">Forecasts</div><div class="screen-card__s">Pipeline roll-up · quota · projected revenue</div></div>
+    </a>
+    <a class="screen-card" href="screens/desktop-resources.html" target="_blank">
+      <div class="screen-card__top"><svg class="ico"><use href="#i-resources"/></svg></div>
+      <div class="screen-card__b"><div class="screen-card__t">Resources</div><div class="screen-card__s">Playbooks · documents · sales collateral</div></div>
+    </a>
+  </div>
+
+  <h2 class="sg">Desktop · Operations</h2>
+  <p class="sg-note">Enterprise delivery modules — projects, contracts and assets, each as a list and a record.</p>
+  <div class="screens">
+    <a class="screen-card" href="screens/desktop-projects.html" target="_blank">
+      <div class="screen-card__top"><svg class="ico"><use href="#i-project"/></svg></div>
+      <div class="screen-card__b"><div class="screen-card__t">Projects</div><div class="screen-card__s">Active projects list · status · % complete · due</div></div>
+    </a>
+    <a class="screen-card" href="screens/desktop-project.html" target="_blank">
+      <div class="screen-card__top"><svg class="ico"><use href="#i-project"/></svg></div>
+      <div class="screen-card__b"><div class="screen-card__t">Project record</div><div class="screen-card__s">Delivery BPF · milestones · budget · timeline</div></div>
+    </a>
+    <a class="screen-card" href="screens/desktop-contracts.html" target="_blank">
+      <div class="screen-card__top"><svg class="ico"><use href="#i-contract"/></svg></div>
+      <div class="screen-card__b"><div class="screen-card__t">Contracts</div><div class="screen-card__s">Contract list · status · term · value</div></div>
+    </a>
+    <a class="screen-card" href="screens/desktop-contract.html" target="_blank">
+      <div class="screen-card__top"><svg class="ico"><use href="#i-contract"/></svg></div>
+      <div class="screen-card__b"><div class="screen-card__t">Contract record</div><div class="screen-card__s">Lifecycle BPF · line items · totals · activate / clone</div></div>
+    </a>
+    <a class="screen-card" href="screens/desktop-assets.html" target="_blank">
+      <div class="screen-card__top"><svg class="ico"><use href="#i-asset"/></svg></div>
+      <div class="screen-card__b"><div class="screen-card__t">Assets</div><div class="screen-card__s">Installed-base list · product · serial · install date</div></div>
+    </a>
+    <a class="screen-card" href="screens/desktop-asset.html" target="_blank">
+      <div class="screen-card__top"><svg class="ico"><use href="#i-asset"/></svg></div>
+      <div class="screen-card__b"><div class="screen-card__t">Asset record</div><div class="screen-card__s">Details · warranty · related cases &amp; work orders</div></div>
+    </a>
+  </div>
+
+  <h2 class="sg">System</h2>
+  <p class="sg-note">Cross-cutting states — settings, search, empty, loading and error pages.</p>
+  <div class="screens">
+    <a class="screen-card" href="screens/desktop-settings.html" target="_blank">
+      <div class="screen-card__top"><svg class="ico"><use href="#i-settings"/></svg></div>
+      <div class="screen-card__b"><div class="screen-card__t">Settings</div><div class="screen-card__s">Preferences · profile · workspace configuration</div></div>
+    </a>
+    <a class="screen-card" href="screens/desktop-search.html" target="_blank">
+      <div class="screen-card__top"><svg class="ico"><use href="#i-search"/></svg></div>
+      <div class="screen-card__b"><div class="screen-card__t">Search results</div><div class="screen-card__s">Global search · grouped matches across records</div></div>
+    </a>
+    <a class="screen-card" href="screens/desktop-empty.html" target="_blank">
+      <div class="screen-card__top"><svg class="ico"><use href="#i-leads"/></svg></div>
+      <div class="screen-card__b"><div class="screen-card__t">Empty state</div><div class="screen-card__s">No records yet · guidance + primary action</div></div>
+    </a>
+    <a class="screen-card" href="screens/desktop-loading.html" target="_blank">
+      <div class="screen-card__top"><svg class="ico"><use href="#i-dashboard"/></svg></div>
+      <div class="screen-card__b"><div class="screen-card__t">Loading skeleton</div><div class="screen-card__s">Placeholder shimmer while data loads</div></div>
+    </a>
+    <a class="screen-card" href="screens/desktop-404.html" target="_blank">
+      <div class="screen-card__top"><svg class="ico"><use href="#i-more"/></svg></div>
+      <div class="screen-card__b"><div class="screen-card__t">Page not found</div><div class="screen-card__s">404 · broken link recovery + back to app</div></div>
+    </a>
+  </div>
+
+  <h2 class="sg">Collateral &amp; service</h2>
+  <p class="sg-note">Sales documents and support — quotes, orders, invoices, products and cases, each as a list and a record.</p>
+  <div class="screens">
+    <a class="screen-card" href="screens/desktop-quotes.html" target="_blank">
+      <div class="screen-card__top"><svg class="ico"><use href="#i-quote"/></svg></div>
+      <div class="screen-card__b"><div class="screen-card__t">Quotes</div><div class="screen-card__s">Quote list · status · value · expiry</div></div>
+    </a>
+    <a class="screen-card" href="screens/desktop-quote.html" target="_blank">
+      <div class="screen-card__top"><svg class="ico"><use href="#i-quote"/></svg></div>
+      <div class="screen-card__b"><div class="screen-card__t">Quote record</div><div class="screen-card__s">Line items · totals · convert to order</div></div>
+    </a>
+    <a class="screen-card" href="screens/desktop-orders.html" target="_blank">
+      <div class="screen-card__top"><svg class="ico"><use href="#i-order"/></svg></div>
+      <div class="screen-card__b"><div class="screen-card__t">Orders</div><div class="screen-card__s">Order list · fulfillment · order value</div></div>
+    </a>
+    <a class="screen-card" href="screens/desktop-order.html" target="_blank">
+      <div class="screen-card__top"><svg class="ico"><use href="#i-order"/></svg></div>
+      <div class="screen-card__b"><div class="screen-card__t">Order record</div><div class="screen-card__s">Products · shipping · fulfill &amp; invoice</div></div>
+    </a>
+    <a class="screen-card" href="screens/desktop-invoices.html" target="_blank">
+      <div class="screen-card__top"><svg class="ico"><use href="#i-invoice"/></svg></div>
+      <div class="screen-card__b"><div class="screen-card__t">Invoices</div><div class="screen-card__s">Invoice list · paid · due · overdue</div></div>
+    </a>
+    <a class="screen-card" href="screens/desktop-invoice.html" target="_blank">
+      <div class="screen-card__top"><svg class="ico"><use href="#i-invoice"/></svg></div>
+      <div class="screen-card__b"><div class="screen-card__t">Invoice record</div><div class="screen-card__s">Line items · balance · record payment</div></div>
+    </a>
+    <a class="screen-card" href="screens/desktop-products.html" target="_blank">
+      <div class="screen-card__top"><svg class="ico"><use href="#i-product"/></svg></div>
+      <div class="screen-card__b"><div class="screen-card__t">Products</div><div class="screen-card__s">Catalog · SKU · price list · stock</div></div>
+    </a>
+    <a class="screen-card" href="screens/desktop-product.html" target="_blank">
+      <div class="screen-card__top"><svg class="ico"><use href="#i-product"/></svg></div>
+      <div class="screen-card__b"><div class="screen-card__t">Product record</div><div class="screen-card__s">Pricing · units · description · related</div></div>
+    </a>
+    <a class="screen-card" href="screens/desktop-pricebook.html" target="_blank">
+      <div class="screen-card__top"><svg class="ico"><use href="#i-product"/></svg></div>
+      <div class="screen-card__b"><div class="screen-card__t">Price Book record</div><div class="screen-card__s">Active · currency · price list items table</div></div>
+    </a>
+    <a class="screen-card" href="screens/desktop-listemail.html" target="_blank">
+      <div class="screen-card__top"><svg class="ico"><use href="#i-mail"/></svg></div>
+      <div class="screen-card__b"><div class="screen-card__t">List Email record</div><div class="screen-card__s">Status · audience · content preview · sent/opened/clicked stats</div></div>
+    </a>
+    <a class="screen-card" href="screens/desktop-cases.html" target="_blank">
+      <div class="screen-card__top"><svg class="ico"><use href="#i-case"/></svg></div>
+      <div class="screen-card__b"><div class="screen-card__t">Cases</div><div class="screen-card__s">Support queue · priority · SLA · owner</div></div>
+    </a>
+    <a class="screen-card" href="screens/desktop-case.html" target="_blank">
+      <div class="screen-card__top"><svg class="ico"><use href="#i-case"/></svg></div>
+      <div class="screen-card__b"><div class="screen-card__t">Case record</div><div class="screen-card__s">Timeline · resolution · customer · notes</div></div>
+    </a>
+    <a class="screen-card" href="screens/desktop-knowledge-record.html" target="_blank">
+      <div class="screen-card__top"><svg class="ico"><use href="#i-knowledge"/></svg></div>
+      <div class="screen-card__b"><div class="screen-card__t">Knowledge · record</div><div class="screen-card__s">Article body · validation status · performance &amp; related</div></div>
+    </a>
+    <a class="screen-card" href="screens/desktop-quicktext-record.html" target="_blank">
+      <div class="screen-card__top"><svg class="ico"><use href="#i-quicktext"/></svg></div>
+      <div class="screen-card__b"><div class="screen-card__t">Quick Text · record</div><div class="screen-card__s">Canned message · category · channel · folder · usage</div></div>
+    </a>
+  </div>
+
+  <h2 class="sg">Desktop · Commerce</h2>
+  <p class="sg-note">Store console — Store · Products · Curation · Content · Experience Builder · Payment Links · Settings, with a secondary sub-nav inside the content area.</p>
+  <div class="screens">
+    <a class="screen-card" href="screens/desktop-store.html" target="_blank">
+      <div class="screen-card__top"><svg class="ico"><use href="#i-store"/></svg></div>
+      <div class="screen-card__b"><div class="screen-card__t">Store</div><div class="screen-card__s">Console home · status, quick links, recent orders &amp; top products</div></div>
+    </a>
+    <a class="screen-card" href="screens/desktop-curation.html" target="_blank">
+      <div class="screen-card__top"><svg class="ico"><use href="#i-curation"/></svg></div>
+      <div class="screen-card__b"><div class="screen-card__t">Product Curation</div><div class="screen-card__s">Rules table · type · target · action · score · dates + empty state</div></div>
+    </a>
+    <a class="screen-card" href="screens/desktop-content-manager.html" target="_blank">
+      <div class="screen-card__top"><svg class="ico"><use href="#i-content"/></svg></div>
+      <div class="screen-card__b"><div class="screen-card__t">Content Manager</div><div class="screen-card__s">Content blocks &amp; pages list · preview / edit pane</div></div>
+    </a>
+    <a class="screen-card" href="screens/desktop-experience-builder.html" target="_blank">
+      <div class="screen-card__top"><svg class="ico"><use href="#i-builder"/></svg></div>
+      <div class="screen-card__b"><div class="screen-card__t">Experience Builder</div><div class="screen-card__s">Page builder · component palette · canvas · properties</div></div>
+    </a>
+    <a class="screen-card" href="screens/desktop-payment-links.html" target="_blank">
+      <div class="screen-card__top"><svg class="ico"><use href="#i-pay"/></svg></div>
+      <div class="screen-card__b"><div class="screen-card__t">Payment Links</div><div class="screen-card__s">Link list · amount · status · created · copy link</div></div>
+    </a>
+    <a class="screen-card" href="screens/desktop-store-settings.html" target="_blank">
+      <div class="screen-card__top"><svg class="ico"><use href="#i-settings"/></svg></div>
+      <div class="screen-card__b"><div class="screen-card__t">Store Settings</div><div class="screen-card__s">General · Checkout · Shipping · Taxes · Domains</div></div>
+    </a>
+  </div>
+
+  <h2 class="sg">Sign-in &amp; onboarding</h2>
+  <p class="sg-note">Microsoft Entra–style auth set — click through Sign in → app.</p>
+  <div class="screens">
+    <a class="screen-card" href="screens/login.html" target="_blank">
+      <div class="screen-card__top"><svg class="ico"><use href="#i-lock"/></svg></div>
+      <div class="screen-card__b"><div class="screen-card__t">Sign in</div><div class="screen-card__s">Stepped email → password + Microsoft SSO</div></div>
+    </a>
+    <a class="screen-card" href="screens/signup.html" target="_blank">
+      <div class="screen-card__top"><svg class="ico"><use href="#i-leads"/></svg></div>
+      <div class="screen-card__b"><div class="screen-card__t">Create account</div><div class="screen-card__s">Name · company · work email · password</div></div>
+    </a>
+    <a class="screen-card" href="screens/forgot-password.html" target="_blank">
+      <div class="screen-card__top"><svg class="ico"><use href="#i-search"/></svg></div>
+      <div class="screen-card__b"><div class="screen-card__t">Recover account</div><div class="screen-card__s">Email → verification code</div></div>
+    </a>
+    <a class="screen-card" href="screens/verify.html" target="_blank">
+      <div class="screen-card__top"><svg class="ico"><use href="#i-check"/></svg></div>
+      <div class="screen-card__b"><div class="screen-card__t">Verify code</div><div class="screen-card__s">6-digit code, auto-advancing</div></div>
+    </a>
+  </div>
+
+  <h2 class="sg">Color tokens</h2>
+  <p class="sg-note">Override <code>--accent</code> to rebrand everything (try the swatches above).</p>
+  <div class="toks">
+    <div class="tok"><div class="tok__sw" style="background:var(--accent)"></div><div class="tok__l"><b>--accent</b><span>#0078d4</span></div></div>
+    <div class="tok"><div class="tok__sw" style="background:var(--bg)"></div><div class="tok__l"><b>--bg</b><span>#ffffff</span></div></div>
+    <div class="tok"><div class="tok__sw" style="background:var(--canvas)"></div><div class="tok__l"><b>--canvas</b><span>#faf9f8</span></div></div>
+    <div class="tok"><div class="tok__sw" style="background:var(--shell)"></div><div class="tok__l"><b>--shell</b><span>#f3f2f1</span></div></div>
+    <div class="tok"><div class="tok__sw" style="background:var(--stroke)"></div><div class="tok__l"><b>--stroke</b><span>#edebe9</span></div></div>
+    <div class="tok"><div class="tok__sw" style="background:var(--text)"></div><div class="tok__l"><b>--text</b><span>#242424</span></div></div>
+    <div class="tok"><div class="tok__sw" style="background:var(--text-2)"></div><div class="tok__l"><b>--text-2</b><span>#605e5c</span></div></div>
+    <div class="tok"><div class="tok__sw" style="background:var(--success)"></div><div class="tok__l"><b>--success</b><span>#107c10</span></div></div>
+    <div class="tok"><div class="tok__sw" style="background:var(--warn)"></div><div class="tok__l"><b>--warn</b><span>#ffaa44</span></div></div>
+    <div class="tok"><div class="tok__sw" style="background:var(--danger)"></div><div class="tok__l"><b>--danger</b><span>#d13438</span></div></div>
+  </div>
+
+  <h2 class="sg">Type ramp</h2>
+  <div class="panel" style="display:block">
+    <div class="type-row"><span class="meta">title · 28 / 700</span><span style="font-size:28px;font-weight:700">More</span></div>
+    <div class="type-row"><span class="meta">title3 · 20 / 600</span><span style="font-size:20px;font-weight:600">My Open Leads</span></div>
+    <div class="type-row"><span class="meta">subtitle · 16 / 600</span><span style="font-size:16px;font-weight:600">Key details</span></div>
+    <div class="type-row"><span class="meta">body · 14 / 400</span><span style="font-size:14px">Capture and manage all records in your timeline.</span></div>
+    <div class="type-row" style="border:0"><span class="meta">caption · 12 / 400</span><span style="font-size:12px;color:var(--text-2)">Created On: 5/13/2026 2:39 AM</span></div>
+  </div>
+
+  <h2 class="sg">Buttons</h2>
+  <div class="panel">
+    <div class="row">
+      <button class="btn btn--primary"><svg class="ico ico--sm"><use href="#i-check"/></svg> Finish</button>
+      <button class="btn btn--subtle"><svg class="ico"><use href="#i-save"/></svg> Save</button>
+      <button class="btn btn--outline">Open Opportunity</button>
+      <button class="btn btn--icon btn--subtle"><svg class="ico"><use href="#i-search"/></svg></button>
+      <button class="btn btn--subtle">Assign</button>
+    </div>
+  </div>
+
+  <h2 class="sg">Fields</h2>
+  <div class="panel">
+    <div class="field" style="min-width:220px"><span class="field__label">Topic <span class="req">*</span></span><div class="field__control"><input value="5 Café Lite Espresso Machines"></div></div>
+    <div class="field" style="min-width:200px"><span class="field__label">Purchase timeframe</span><div class="field__control"><span style="flex:1">Next Quarter</span><svg class="ico ico--sm"><use href="#i-chev-down"/></svg></div></div>
+    <div class="field" style="min-width:180px"><span class="field__label">Search</span><div class="field__control"><svg class="ico ico--sm"><use href="#i-search"/></svg><input placeholder="Search work items"></div></div>
+  </div>
+
+  <h2 class="sg">Pills · avatars · badges</h2>
+  <div class="panel">
+    <div class="row">
+      <span class="pill pill--hot">Hot</span>
+      <span class="pill pill--warm">Warm</span>
+      <span class="pill pill--cold">Cold</span>
+      <span class="currency-chip"><svg class="ico"><use href="#i-opportunities"/></svg> Canadian Dollar <span class="x">×</span></span>
+    </div>
+    <div class="row">
+      <span class="avatar av-1">IG</span><span class="avatar av-2">JP</span><span class="avatar av-3">GC</span><span class="avatar av-5">JL</span>
+      <span class="badge">New</span><span class="badge">3 weeks ago</span>
+    </div>
+  </div>
+
+  <h2 class="sg">Tabs</h2>
+  <div class="panel" style="display:block;padding:0">
+    <div class="tabs">
+      <button class="tab tab--active">Summary</button>
+      <button class="tab">Relationship analytics</button>
+      <button class="tab">Quotes</button>
+      <button class="tab">Products</button>
+    </div>
+  </div>
+
+  <h2 class="sg">Command bar</h2>
+  <div class="panel" style="display:block;padding:0;overflow:hidden">
+    <div class="cmdbar">
+      <button class="btn btn--subtle"><svg class="ico"><use href="#i-save"/></svg> Save</button>
+      <span class="cmdbar__sep"></span>
+      <button class="btn btn--subtle"><svg class="ico"><use href="#i-check"/></svg> Close as won</button>
+      <button class="btn btn--subtle">Close as lost</button>
+      <span class="cmdbar__spacer"></span>
+      <button class="btn btn--subtle"><svg class="ico"><use href="#i-search"/></svg> Share</button>
+    </div>
+  </div>
+
+  <p class="sg-note" style="margin-top:40px">Built with <code>tokens.css · base.css · components.css · mobile.css</code> — link those four files and use these classes. See <code>README.md</code>.</p>
+</div>
+
+<script>
+  document.querySelectorAll('.sw[data-accent]').forEach(s => s.addEventListener('click', () => {
+    window.setAccent(s.dataset.accent);
+  }));
+</script>
+</body>
+</html>

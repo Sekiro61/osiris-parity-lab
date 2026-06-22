@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Notifications | SalesOS</title>
+<link rel="stylesheet" href="../slds.css">
+<script src="../sf.js" defer></script>
+</head>
+<body data-app="productivity" data-tab="Notifications">
+<div id="sf-main" class="sf-main">
+
+  <div class="sf-pagehead">
+    <span class="sf-objicon sf-objicon--lg sf-objicon--case"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="11.5" rx="2"/><path d="M8 8V6.2A2.2 2.2 0 0 1 10.2 4h3.6A2.2 2.2 0 0 1 16 6.2V8"/><path d="M12 12v3"/></svg></span>
+    <div><div class="sf-pagehead__eyebrow">Productivity</div><div class="sf-pagehead__title">Notifications</div></div>
+    <div class="sf-pagehead__actions">
+      <button class="sf-btn">Mark all as read</button>
+      <button class="sf-btn">Notification Settings</button>
+      <button class="sf-btn">Refresh</button>
+    </div>
+  </div>
+
+  <div style="max-width:760px">
+
+    <!-- Today -->
+    <div class="sf-fact__label" style="text-transform:uppercase;letter-spacing:.4px;margin:6px 2px 6px">Today</div>
+    <div class="sf-card" style="overflow:hidden">
+
+      <div style="display:flex;align-items:flex-start;gap:12px;padding:12px 16px;border-left:3px solid var(--sf-brand);background:var(--sf-selected)">
+        <span class="sf-objicon sf-objicon--lead" style="width:34px;height:34px;flex:none"><svg class="i" viewBox="0 0 24 24"><circle cx="10.5" cy="8" r="3.3"/><path d="M4.5 19.5c0-3.4 2.7-5.6 6-5.6 1.05 0 2.05.23 2.95.66"/><path d="M18 14.3v5.4M15.3 17h5.4"/></svg></span>
+        <div style="flex:1;min-width:0">
+          <div style="display:flex;align-items:center;gap:8px"><strong style="font-size:13px">New lead assigned to you</strong><span style="flex:none;width:7px;height:7px;border-radius:999px;background:var(--sf-brand)"></span></div>
+          <div style="font-size:13px;color:var(--sf-text-weak);overflow:hidden;text-overflow:ellipsis;white-space:nowrap">Jabez Parker from Northwind Traders was routed to you by the assignment rule.</div>
+        </div>
+        <span style="flex:none;font-size:12px;color:var(--sf-text-weakest)">9:42 AM</span>
+      </div>
+
+      <div style="display:flex;align-items:flex-start;gap:12px;padding:12px 16px;border-top:1px solid var(--sf-border);border-left:3px solid var(--sf-brand);background:var(--sf-selected)">
+        <span class="sf-objicon sf-objicon--invoice" style="width:34px;height:34px;flex:none"><svg class="i" viewBox="0 0 24 24"><path d="M6 3h12v18l-2-1.4L14 21l-2-1.4L10 21l-2-1.4L6 21V3z"/><path d="M9 8h6M9 12h6"/></svg></span>
+        <div style="flex:1;min-width:0">
+          <div style="display:flex;align-items:center;gap:8px"><strong style="font-size:13px">Invoice INV-2041 was paid</strong><span style="flex:none;width:7px;height:7px;border-radius:999px;background:var(--sf-brand)"></span></div>
+          <div style="font-size:13px;color:var(--sf-text-weak);overflow:hidden;text-overflow:ellipsis;white-space:nowrap">Contoso Ltd. paid CA$4,820.00 — funds will settle in 2 business days.</div>
+        </div>
+        <span style="flex:none;font-size:12px;color:var(--sf-text-weakest)">8:15 AM</span>
+      </div>
+
+      <div style="display:flex;align-items:flex-start;gap:12px;padding:12px 16px;border-top:1px solid var(--sf-border)">
+        <span class="sf-objicon" style="width:34px;height:34px;flex:none;background:#9b9b9b"><svg class="i" viewBox="0 0 24 24"><path d="M10 7h10M10 12h10M10 17h10"/><path d="M4 6.5l1.3 1.3L7.5 5.5M4 16.5l1.3 1.3L7.5 15.5"/></svg></span>
+        <div style="flex:1;min-width:0">
+          <div><strong style="font-size:13px;font-weight:600">Task due in 1 hour</strong></div>
+          <div style="font-size:13px;color:var(--sf-text-weak);overflow:hidden;text-overflow:ellipsis;white-space:nowrap">"Send revised quote to Reuben Kidd" is due at 11:00 AM.</div>
+        </div>
+        <span style="flex:none;font-size:12px;color:var(--sf-text-weakest)">7:55 AM</span>
+      </div>
+
+    </div>
+
+    <!-- Earlier -->
+    <div class="sf-fact__label" style="text-transform:uppercase;letter-spacing:.4px;margin:18px 2px 6px">Earlier</div>
+    <div class="sf-card" style="overflow:hidden">
+
+      <div style="display:flex;align-items:flex-start;gap:12px;padding:12px 16px">
+        <span class="sf-objicon sf-objicon--opportunity" style="width:34px;height:34px;flex:none"><svg class="i" viewBox="0 0 24 24"><circle cx="5" cy="7" r="1.2"/><circle cx="12" cy="5" r="1.2"/><circle cx="19" cy="7" r="1.2"/><path d="M4.2 16l-1-7.5 4 3.2L12 6l4.8 5.7 4-3.2-1 7.5z"/><path d="M6 19h12"/></svg></span>
+        <div style="flex:1;min-width:0">
+          <div><strong style="font-size:13px;font-weight:600">Opportunity moved to Propose</strong></div>
+          <div style="font-size:13px;color:var(--sf-text-weak);overflow:hidden;text-overflow:ellipsis;white-space:nowrap">Espresso machine rollout — Fabrikam advanced to the Propose stage.</div>
+        </div>
+        <span style="flex:none;font-size:12px;color:var(--sf-text-weakest)">Yesterday</span>
+      </div>
+
+      <div style="display:flex;align-items:flex-start;gap:12px;padding:12px 16px;border-top:1px solid var(--sf-border)">
+        <span class="sf-objicon" style="width:34px;height:34px;flex:none;background:#9b9b9b"><svg class="i" viewBox="0 0 24 24"><path d="M6.5 3.5h3l1.5 4-2 1.5a11 11 0 0 0 5 5l1.5-2 4 1.5v3a2 2 0 0 1-2.2 2A16 16 0 0 1 4.5 5.7 2 2 0 0 1 6.5 3.5z"/></svg></span>
+        <div style="flex:1;min-width:0">
+          <div><strong style="font-size:13px;font-weight:600">Missed call logged</strong></div>
+          <div style="font-size:13px;color:var(--sf-text-weak);overflow:hidden;text-overflow:ellipsis;white-space:nowrap">Heriberto Nathan called about a support callback at 4:20 PM.</div>
+        </div>
+        <span style="flex:none;font-size:12px;color:var(--sf-text-weakest)">Yesterday</span>
+      </div>
+
+      <div style="display:flex;align-items:flex-start;gap:12px;padding:12px 16px;border-top:1px solid var(--sf-border)">
+        <span class="sf-objicon sf-objicon--case" style="width:34px;height:34px;flex:none"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="11.5" rx="2"/><path d="M8 8V6.2A2.2 2.2 0 0 1 10.2 4h3.6A2.2 2.2 0 0 1 16 6.2V8"/></svg></span>
+        <div style="flex:1;min-width:0">
+          <div><strong style="font-size:13px;font-weight:600">Case 00001180 was resolved</strong></div>
+          <div style="font-size:13px;color:var(--sf-text-weak);overflow:hidden;text-overflow:ellipsis;white-space:nowrap">Josiah Love marked the billing discrepancy case as resolved.</div>
+        </div>
+        <span style="flex:none;font-size:12px;color:var(--sf-text-weakest)">Mon</span>
+      </div>
+
+      <div style="display:flex;align-items:flex-start;gap:12px;padding:12px 16px;border-top:1px solid var(--sf-border)">
+        <span class="sf-objicon sf-objicon--email" style="width:34px;height:34px;flex:none"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="5.5" width="18" height="13" rx="2"/><path d="M3.5 7l8.5 6 8.5-6"/></svg></span>
+        <div style="flex:1;min-width:0">
+          <div><strong style="font-size:13px;font-weight:600">Email reply from Kevin Martin</strong></div>
+          <div style="font-size:13px;color:var(--sf-text-weak);overflow:hidden;text-overflow:ellipsis;white-space:nowrap">Re: Bulk order pricing — "Looks good, let's proceed with the 50-unit tier."</div>
+        </div>
+        <span style="flex:none;font-size:12px;color:var(--sf-text-weakest)">Mon</span>
+      </div>
+
+      <div style="display:flex;align-items:flex-start;gap:12px;padding:12px 16px;border-top:1px solid var(--sf-border)">
+        <span class="sf-objicon sf-objicon--order" style="width:34px;height:34px;flex:none"><svg class="i" viewBox="0 0 24 24"><path d="M6.5 7h11l-1 12.5H7.5L6.5 7z"/><path d="M9 7V5.5a3 3 0 0 1 6 0V7"/></svg></span>
+        <div style="flex:1;min-width:0">
+          <div><strong style="font-size:13px;font-weight:600">Order ORD-7720 shipped</strong></div>
+          <div style="font-size:13px;color:var(--sf-text-weak);overflow:hidden;text-overflow:ellipsis;white-space:nowrap">Tracking 1Z-998-AA was handed to the carrier for Reuben Kidd.</div>
+        </div>
+        <span style="flex:none;font-size:12px;color:var(--sf-text-weakest)">Sun</span>
+      </div>
+
+    </div>
+
+  </div>
+
+</div>
+</body>
+</html>

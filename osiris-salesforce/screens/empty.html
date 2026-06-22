@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Empty state | SalesOS</title>
+<link rel="stylesheet" href="../slds.css">
+<script src="../sf.js" defer></script>
+</head>
+<body data-app="sales" data-tab="Leads">
+<div id="sf-main" class="sf-main">
+
+  <div class="sf-card">
+    <!-- list view header -->
+    <div class="sf-listhead">
+      <span class="sf-objicon sf-objicon--lead"><svg class="i" viewBox="0 0 24 24"><circle cx="10.5" cy="8" r="3.3"/><path d="M4.5 19.5c0-3.4 2.7-5.6 6-5.6 1.05 0 2.05.23 2.95.66"/><path d="M18 14.3v5.4M15.3 17h5.4"/></svg></span>
+      <div>
+        <div class="sf-listhead__view">All Open Leads <svg class="i" viewBox="0 0 24 24" style="width:14px;height:14px;color:#747474"><path d="M5 9l7 7 7-7"/></svg></div>
+        <div class="sf-listhead__meta">0 items • Sorted by Name • Filtered by All leads • Updated a few seconds ago</div>
+      </div>
+      <div class="sf-listtools">
+        <span class="sf-search-list"><svg class="i" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M20 20l-4.4-4.4"/></svg><input placeholder="Search this list..."></span>
+        <button class="sf-btn sf-btn--icon" title="List view controls">⚙</button>
+        <button class="sf-btn sf-btn--icon" title="Refresh"><svg class="i" viewBox="0 0 24 24"><path d="M4.5 12a7.5 7.5 0 0 1 12.9-5.2L20 9M20 3.5V9h-5.5"/><path d="M19.5 12a7.5 7.5 0 0 1-12.9 5.2L4 15M4 20.5V15h5.5"/></svg></button>
+        <a class="sf-btn sf-btn--brand" href="lead-record.html"><svg class="i" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg> New Lead</a>
+      </div>
+    </div>
+
+    <!-- empty state -->
+    <div class="sf-tablewrap">
+      <div class="sf-empty" style="padding:72px 20px">
+        <svg class="sf-empty__art" viewBox="0 0 180 110" style="width:180px;height:110px">
+          <rect x="34" y="30" width="112" height="62" rx="6" fill="#dff0fc"/>
+          <rect x="34" y="30" width="112" height="16" rx="6" fill="#a5d6f3"/>
+          <path d="M34 64h112" stroke="#fff" stroke-width="2"/>
+          <path d="M34 78h112" stroke="#fff" stroke-width="2"/>
+          <circle cx="120" cy="80" r="20" fill="#fff" stroke="#a5d6f3" stroke-width="3"/>
+          <path d="M114 80h12M120 74v12" stroke="#066afe" stroke-width="3" stroke-linecap="round"/>
+        </svg>
+        <div class="sf-empty__title">No records to show</div>
+        <div style="max-width:460px">Nothing matches this list view yet. Create your first lead to start building your pipeline, or adjust the filters to widen your view.</div>
+        <a class="sf-btn sf-btn--brand" href="lead-record.html"><svg class="i" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg> New Lead</a>
+      </div>
+    </div>
+  </div>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Analytics | SalesOS</title>
+<link rel="stylesheet" href="../slds.css">
+<script src="../sf.js" defer></script>
+</head>
+<body data-app="analytics" data-tab="Analytics">
+<div id="sf-main" class="sf-main">
+
+  <div class="sf-pagehead">
+    <span class="sf-objicon sf-objicon--lg sf-objicon--dashboard"><svg class="i" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7" height="7" rx="1.2"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.2"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.2"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.2"/></svg></span>
+    <div><div class="sf-pagehead__eyebrow">Analytics</div><div class="sf-pagehead__title">Business Performance</div></div>
+    <div class="sf-pagehead__actions">
+      <button class="sf-btn">Last 30 days ▾</button>
+      <button class="sf-btn">Export</button>
+      <button class="sf-btn sf-btn--brand">Subscribe</button>
+    </div>
+  </div>
+
+  <div class="sf-dashbar">
+    <span style="color:var(--sf-text-weakest);font-size:12px">As of Today at 10:01 · Viewing as Nguyen Tam</span>
+  </div>
+
+  <!-- KPI tiles -->
+  <div class="sf-dash" style="--sf-dash-cols:4;margin-bottom:12px">
+    <section class="sf-board" style="--sf-board-h:150px">
+      <div class="sf-board__head"><span class="sf-board__title">Revenue</span><button class="sf-board__menu">⋯</button></div>
+      <div class="sf-board__body"><div class="sf-metric">CA$482.9k</div><div class="sf-metric__sub" style="color:#0b6a0b">▲ 12.4% vs prev. period</div></div>
+    </section>
+    <section class="sf-board" style="--sf-board-h:150px">
+      <div class="sf-board__head"><span class="sf-board__title">New Customers</span><button class="sf-board__menu">⋯</button></div>
+      <div class="sf-board__body"><div class="sf-metric">1,284</div><div class="sf-metric__sub" style="color:#0b6a0b">▲ 8.1% vs prev. period</div></div>
+    </section>
+    <section class="sf-board" style="--sf-board-h:150px">
+      <div class="sf-board__head"><span class="sf-board__title">Conversion</span><button class="sf-board__menu">⋯</button></div>
+      <div class="sf-board__body"><div class="sf-metric">3.92%</div><div class="sf-metric__sub" style="color:#a4262c">▼ 0.3 pts vs prev. period</div></div>
+    </section>
+    <section class="sf-board" style="--sf-board-h:150px">
+      <div class="sf-board__head"><span class="sf-board__title">Churn</span><button class="sf-board__menu">⋯</button></div>
+      <div class="sf-board__body"><div class="sf-metric">2.1%</div><div class="sf-metric__sub" style="color:#0b6a0b">▼ 0.4 pts vs prev. period</div></div>
+    </section>
+  </div>
+
+  <div class="sf-dash" style="--sf-dash-cols:3">
+
+    <!-- trend chart -->
+    <section class="sf-board sf-board--w2" style="--sf-board-h:320px">
+      <div class="sf-board__head"><span class="sf-board__grip"></span><span class="sf-board__title">Revenue &amp; New Customers Trend</span><button class="sf-board__menu">⋯</button></div>
+      <div class="sf-board__body" style="align-items:stretch;justify-content:flex-start">
+        <div class="sf-legend" style="justify-content:flex-start;margin:0 0 8px">
+          <span><i style="background:#0078d4"></i>Revenue</span>
+          <span><i style="background:#d83b01"></i>New customers</span>
+        </div>
+        <svg viewBox="0 0 640 220" preserveAspectRatio="none" style="width:100%;height:220px;display:block">
+          <line x1="40" y1="20" x2="40" y2="190" stroke="var(--sf-border)"/>
+          <line x1="40" y1="190" x2="630" y2="190" stroke="var(--sf-border)"/>
+          <line x1="40" y1="148" x2="630" y2="148" stroke="var(--sf-border)" stroke-dasharray="3 4"/>
+          <line x1="40" y1="106" x2="630" y2="106" stroke="var(--sf-border)" stroke-dasharray="3 4"/>
+          <line x1="40" y1="64" x2="630" y2="64" stroke="var(--sf-border)" stroke-dasharray="3 4"/>
+          <polyline fill="none" stroke="#0078d4" stroke-width="2.5" points="40,150 122,132 204,140 286,96 368,108 450,70 532,58 614,38"/>
+          <polyline fill="none" stroke="#d83b01" stroke-width="2.5" points="40,172 122,160 204,166 286,150 368,158 450,140 532,132 614,118"/>
+          <g fill="#0078d4"><circle cx="40" cy="150" r="3"/><circle cx="204" cy="140" r="3"/><circle cx="368" cy="108" r="3"/><circle cx="532" cy="58" r="3"/><circle cx="614" cy="38" r="3"/></g>
+          <g fill="#d83b01"><circle cx="40" cy="172" r="3"/><circle cx="204" cy="166" r="3"/><circle cx="368" cy="158" r="3"/><circle cx="532" cy="132" r="3"/><circle cx="614" cy="118" r="3"/></g>
+          <g fill="var(--sf-text-weak)" font-size="11">
+            <text x="36" y="205">W1</text><text x="118" y="205">W2</text><text x="200" y="205">W3</text><text x="282" y="205">W4</text><text x="364" y="205">W5</text><text x="446" y="205">W6</text><text x="528" y="205">W7</text><text x="606" y="205">W8</text>
+          </g>
+        </svg>
+      </div>
+      <div class="sf-board__foot">Weekly · last 8 weeks · Updated at 9:42 AM</div>
+    </section>
+
+    <!-- conversion funnel -->
+    <section class="sf-board" style="--sf-board-h:320px">
+      <div class="sf-board__head"><span class="sf-board__grip"></span><span class="sf-board__title">Conversion Funnel</span><button class="sf-board__menu">⋯</button></div>
+      <div class="sf-board__body" style="align-items:stretch;justify-content:flex-start">
+        <div style="display:flex;flex-direction:column;gap:8px">
+          <div style="display:flex;align-items:center;gap:10px"><div style="height:24px;width:100%;background:#0a2a5e;border-radius:2px"></div><span style="flex:0 0 58px;text-align:right;font-size:12px">48,200</span></div>
+          <div style="display:flex;align-items:center;gap:10px"><div style="height:24px;width:74%;background:#0078d4;border-radius:2px"></div><span style="flex:0 0 58px;text-align:right;font-size:12px">35,600</span></div>
+          <div style="display:flex;align-items:center;gap:10px"><div style="height:24px;width:41%;background:#008272;border-radius:2px"></div><span style="flex:0 0 58px;text-align:right;font-size:12px">19,800</span></div>
+          <div style="display:flex;align-items:center;gap:10px"><div style="height:24px;width:18%;background:#0b6a0b;border-radius:2px"></div><span style="flex:0 0 58px;text-align:right;font-size:12px">8,650</span></div>
+          <div style="display:flex;align-items:center;gap:10px"><div style="height:24px;width:8%;background:#5c2e91;border-radius:2px"></div><span style="flex:0 0 58px;text-align:right;font-size:12px">1,890</span></div>
+        </div>
+        <div class="sf-legend" style="justify-content:flex-start;margin-top:12px;flex-direction:column;gap:4px;align-items:flex-start">
+          <span><i style="background:#0a2a5e"></i>Visited</span>
+          <span><i style="background:#0078d4"></i>Viewed product</span>
+          <span><i style="background:#008272"></i>Added to cart</span>
+          <span><i style="background:#0b6a0b"></i>Checkout</span>
+          <span><i style="background:#5c2e91"></i>Purchased</span>
+        </div>
+      </div>
+      <div class="sf-board__foot">3.92% end-to-end</div>
+    </section>
+
+    <!-- lead source donut -->
+    <section class="sf-board" style="--sf-board-h:300px">
+      <div class="sf-board__head"><span class="sf-board__grip"></span><span class="sf-board__title">Pipeline by Stage</span><button class="sf-board__menu">⋯</button></div>
+      <div class="sf-board__body"><div class="sf-bars"><span class="sf-bar" style="height:90%"></span><span class="sf-bar" style="height:70%;background:#5867e8"></span><span class="sf-bar" style="height:52%;background:#fcb95b"></span><span class="sf-bar" style="height:30%;background:#08a69e"></span></div><div class="sf-legend"><span><i style="background:#0078d4"></i>Qualify</span><span><i style="background:#5867e8"></i>Develop</span><span><i style="background:#fcb95b"></i>Propose</span><span><i style="background:#08a69e"></i>Close</span></div></div>
+      <div class="sf-board__foot">CA$433,057 across 13 deals</div>
+    </section>
+
+    <!-- top products / channels table -->
+    <section class="sf-board sf-board--w2" style="--sf-board-h:300px">
+      <div class="sf-board__head"><span class="sf-board__grip"></span><span class="sf-board__title">Top Products &amp; Channels</span><button class="sf-board__menu">⋯</button></div>
+      <div class="sf-board__body" style="align-items:stretch;justify-content:flex-start;padding:0">
+        <table class="sf-tablemini">
+          <thead><tr><td style="font-weight:700">Product</td><td style="font-weight:700">Channel</td><td style="font-weight:700;text-align:right">Orders</td><td style="font-weight:700;text-align:right">Revenue</td><td style="font-weight:700;text-align:right">Share</td></tr></thead>
+          <tbody>
+            <tr><td><a href="#">Café Lite Espresso Machine</a></td><td>Organic search</td><td style="text-align:right">1,204</td><td style="text-align:right">CA$98,400</td><td style="text-align:right">20.4%</td></tr>
+            <tr><td><a href="#">Café A-100 Automatic</a></td><td>Paid social</td><td style="text-align:right">642</td><td style="text-align:right">CA$86,700</td><td style="text-align:right">18.0%</td></tr>
+            <tr><td><a href="#">Whole Bean — Spring Roast 1kg</a></td><td>Email</td><td style="text-align:right">1,510</td><td style="text-align:right">CA$61,250</td><td style="text-align:right">12.7%</td></tr>
+            <tr><td><a href="#">Office Bundle — Team of 20</a></td><td>Referral</td><td style="text-align:right">988</td><td style="text-align:right">CA$54,300</td><td style="text-align:right">11.2%</td></tr>
+            <tr><td><a href="#">Cold Brew Concentrate 2L</a></td><td>Direct</td><td style="text-align:right">1,332</td><td style="text-align:right">CA$47,900</td><td style="text-align:right">9.9%</td></tr>
+            <tr><td><a href="#">Burr Grinder Pro</a></td><td>Paid search</td><td style="text-align:right">754</td><td style="text-align:right">CA$42,150</td><td style="text-align:right">8.7%</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="sf-board__foot">1 - 6 of 38</div>
+    </section>
+
+  </div>
+</div>
+</body>
+</html>

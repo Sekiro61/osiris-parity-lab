@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Warehouse | SalesOS</title>
+<link rel="stylesheet" href="../slds.css">
+<script src="../sf.js" defer></script>
+</head>
+<body data-app="supply" data-tab="Warehouse">
+<div id="sf-main" class="sf-main">
+
+  <div class="sf-pagehead">
+    <span class="sf-objicon sf-objicon--lg sf-objicon--product"><svg class="i" viewBox="0 0 24 24"><path d="M12 3l8 4-8 4-8-4 8-4z"/><path d="M4 7v10l8 4 8-4V7M12 11v10"/></svg></span>
+    <div><div class="sf-pagehead__eyebrow">Warehouse</div><div class="sf-pagehead__title">Fulfillment Board</div></div>
+    <div class="sf-pagehead__actions">
+      <button class="sf-btn">New Fulfillment</button>
+      <button class="sf-btn">Print Pick List</button>
+      <button class="sf-btn sf-btn--brand">Refresh</button>
+    </div>
+  </div>
+
+  <!-- OTIF / cycle metrics -->
+  <div class="sf-dash" style="--sf-dash-cols:3;margin-bottom:14px">
+    <section class="sf-board" style="--sf-board-h:120px">
+      <div class="sf-board__head"><span class="sf-board__title">Open Fulfillments</span></div>
+      <div class="sf-board__body"><div class="sf-metric">42</div><div class="sf-metric__sub">across 3 stages</div></div>
+    </section>
+    <section class="sf-board" style="--sf-board-h:120px">
+      <div class="sf-board__head"><span class="sf-board__title">OTIF %</span></div>
+      <div class="sf-board__body"><div class="sf-metric" style="color:var(--sf-brand)">96.3%</div><div class="sf-metric__sub">on-time in full, 30 days</div></div>
+    </section>
+    <section class="sf-board" style="--sf-board-h:120px">
+      <div class="sf-board__head"><span class="sf-board__title">Avg Cycle Time</span></div>
+      <div class="sf-board__body"><div class="sf-metric">7h 12m</div><div class="sf-metric__sub">order to ship</div></div>
+    </section>
+  </div>
+
+  <!-- Pick / Pack / Ship board -->
+  <div style="display:flex;gap:12px;align-items:flex-start;overflow-x:auto;padding-bottom:8px">
+
+    <!-- Pick -->
+    <section class="sf-card" style="flex:1;min-width:280px">
+      <div class="sf-card__head"><span class="sf-card__title">To Pick <span class="sf-card__count">(12)</span></span></div>
+      <div style="padding:12px;display:flex;flex-direction:column;gap:10px">
+        <a href="#" class="sf-card" style="display:block;padding:12px 14px;text-decoration:none;color:inherit;border-top:3px solid #066afe">
+          <div style="font-weight:700;font-size:13px">#SO-10428</div>
+          <div style="font-size:12px;color:var(--sf-text-weakest);margin-top:4px">6 items · Highland Café Group</div>
+          <div style="font-size:12px;color:var(--sf-text-weakest);margin-top:8px">UPS Ground</div>
+        </a>
+        <a href="#" class="sf-card" style="display:block;padding:12px 14px;text-decoration:none;color:inherit;border-top:3px solid #066afe">
+          <div style="font-weight:700;font-size:13px">#SO-10431</div>
+          <div style="font-size:12px;color:var(--sf-text-weakest);margin-top:4px">2 items · Roast &amp; Co.</div>
+          <div style="font-size:12px;color:var(--sf-text-weakest);margin-top:8px">FedEx Express</div>
+        </a>
+        <a href="#" class="sf-card" style="display:block;padding:12px 14px;text-decoration:none;color:inherit;border-top:3px solid #066afe">
+          <div style="font-weight:700;font-size:13px">#SO-10433</div>
+          <div style="font-size:12px;color:var(--sf-text-weakest);margin-top:4px">14 items · Trey Hospitality</div>
+          <div style="font-size:12px;color:var(--sf-text-weakest);margin-top:8px">DHL Economy</div>
+        </a>
+      </div>
+    </section>
+
+    <!-- Pack -->
+    <section class="sf-card" style="flex:1;min-width:280px">
+      <div class="sf-card__head"><span class="sf-card__title">Packing <span class="sf-card__count">(9)</span></span></div>
+      <div style="padding:12px;display:flex;flex-direction:column;gap:10px">
+        <a href="#" class="sf-card" style="display:block;padding:12px 14px;text-decoration:none;color:inherit;border-top:3px solid #fcb95b">
+          <div style="font-weight:700;font-size:13px">#SO-10419</div>
+          <div style="font-size:12px;color:var(--sf-text-weakest);margin-top:4px">4 items · A. Datum Cafés</div>
+          <div style="font-size:12px;color:var(--sf-text-weakest);margin-top:8px">UPS Ground</div>
+        </a>
+        <a href="#" class="sf-card" style="display:block;padding:12px 14px;text-decoration:none;color:inherit;border-top:3px solid #fcb95b">
+          <div style="font-weight:700;font-size:13px">#SO-10422</div>
+          <div style="font-size:12px;color:var(--sf-text-weakest);margin-top:4px">1 item · Alpine Roastery</div>
+          <div style="font-size:12px;color:var(--sf-text-weakest);margin-top:8px">FedEx Ground</div>
+        </a>
+      </div>
+    </section>
+
+    <!-- Ship -->
+    <section class="sf-card" style="flex:1;min-width:280px">
+      <div class="sf-card__head"><span class="sf-card__title">To Ship <span class="sf-card__count">(7)</span></span></div>
+      <div style="padding:12px;display:flex;flex-direction:column;gap:10px">
+        <a href="#" class="sf-card" style="display:block;padding:12px 14px;text-decoration:none;color:inherit;border-top:3px solid #08a69e">
+          <div style="font-weight:700;font-size:13px">#SO-10401</div>
+          <div style="font-size:12px;color:var(--sf-text-weakest);margin-top:4px">3 items · Fabrikam Coffee</div>
+          <div style="font-size:12px;color:var(--sf-text-weakest);margin-top:8px">DHL Express</div>
+        </a>
+        <a href="#" class="sf-card" style="display:block;padding:12px 14px;text-decoration:none;color:inherit;border-top:3px solid #08a69e">
+          <div style="font-weight:700;font-size:13px">#SO-10406</div>
+          <div style="font-size:12px;color:var(--sf-text-weakest);margin-top:4px">8 items · Northwind Cafés</div>
+          <div style="font-size:12px;color:var(--sf-text-weakest);margin-top:8px">UPS 2-Day</div>
+        </a>
+        <a href="#" class="sf-card" style="display:block;padding:12px 14px;text-decoration:none;color:inherit;border-top:3px solid #08a69e">
+          <div style="font-weight:700;font-size:13px">#SO-10410</div>
+          <div style="font-size:12px;color:var(--sf-text-weakest);margin-top:4px">2 items · Trey Hospitality</div>
+          <div style="font-size:12px;color:var(--sf-text-weakest);margin-top:8px">FedEx Express</div>
+        </a>
+      </div>
+    </section>
+
+  </div>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Home | SalesOS</title>
+<link rel="stylesheet" href="../slds.css">
+<script src="../sf.js" defer></script>
+<style>
+  .home-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;align-items:stretch}
+  .home-grid > .sf-card{display:flex;flex-direction:column}
+  .card-body{flex:1 1 auto}
+  .welcome[data-collapsed="1"] .welcome-body{display:none !important}
+  .welcome[data-collapsed="1"] .welcome-toggle{display:none !important}
+  /* home: drop the object tabs, keep Sales · Home */
+  body[data-tab="Home"] .sf-tabs .sf-tab:not(.sf-tab--active){display:none}
+  body[data-tab="Home"] .sf-nav__pencil{display:none}
+  /* Home tab has no caret — balance padding so the underline centers under the label */
+  body[data-tab="Home"] .sf-tab--active .sf-tab__link{padding-right:14px}
+  /* collapsed welcome → slim teaser bar */
+  .welcome[data-collapsed="1"]{padding-top:13px;padding-bottom:13px}
+  .welcome[data-collapsed="1"] .welcome-teaser{display:flex !important}
+</style>
+</head>
+<body data-app="sales" data-tab="Home">
+<div id="sf-main" class="sf-main">
+
+  <!-- welcome panel -->
+  <div class="welcome" data-collapsed="0" style="background:#eaf1fc;border:1px solid #d6e3f7;border-radius:var(--sf-radius-lg);padding:18px 22px 20px;margin-bottom:14px;position:relative">
+    <button class="welcome-toggle" onclick="var w=this.closest('.welcome');w.setAttribute('data-collapsed',w.getAttribute('data-collapsed')==='1'?'0':'1')" style="position:absolute;left:12px;top:12px;display:flex;align-items:center;justify-content:center;width:22px;height:22px;border:0;background:transparent;color:var(--sf-text-weak);cursor:pointer;padding:0;outline:none;transition:transform .15s"><svg class="i" viewBox="0 0 24 24" style="width:18px;height:18px"><path d="M5 9l7 7 7-7"/></svg></button>
+    <div class="welcome-teaser" onclick="this.closest('.welcome').setAttribute('data-collapsed','0')" style="display:none;align-items:center;gap:8px;cursor:pointer;font-weight:600;color:var(--sf-text)"><svg class="i" viewBox="0 0 24 24" style="width:18px;height:18px;color:var(--sf-text-weak)"><path d="M9 6l6 6-6 6"/></svg>Psst! You have more to discover here. <span style="font-size:16px">☀️</span></div>
+    <div class="welcome-body" style="display:flex;gap:18px;align-items:stretch;padding-left:24px">
+      <div style="flex:0 0 250px;display:flex;flex-direction:column;justify-content:center">
+        <div style="font-size:26px;font-weight:600;letter-spacing:-.01em">Welcome, Nguyen Tam</div>
+        <div style="color:var(--sf-text-weak);margin-top:6px">Check out these suggestions to kick off your day.</div>
+        <a href="#" style="margin-top:14px;font-weight:600">View All Cards</a>
+      </div>
+      <div style="flex:1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px">
+
+        <div style="background:#fff;border-radius:8px;box-shadow:var(--sf-shadow);padding:16px;position:relative">
+          <button style="position:absolute;right:12px;top:12px;border:0;background:transparent;color:var(--sf-brand);cursor:pointer;padding:2px"><svg class="i" viewBox="0 0 24 24" style="width:16px;height:16px"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+          <span style="width:38px;height:38px;border-radius:8px;background:var(--sf-brand);display:flex;align-items:center;justify-content:center"><svg class="i" viewBox="0 0 24 24" style="width:20px;height:20px;color:#fff"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></span>
+          <a href="marketing.html" style="display:inline-flex;align-items:center;gap:6px;font-weight:600;margin-top:14px">Turn on marketing features <svg class="i" viewBox="0 0 24 24" style="width:13px;height:13px"><path d="M14 4h6v6M20 4l-8 8M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a>
+          <p style="color:var(--sf-text-weak);margin:6px 0 0;font-size:13px;line-height:1.45">Access powerful tools to reach new audiences and engage customers.</p>
+        </div>
+
+        <div style="background:#fff;border-radius:8px;box-shadow:var(--sf-shadow);padding:16px;position:relative">
+          <button style="position:absolute;right:12px;top:12px;border:0;background:transparent;color:var(--sf-brand);cursor:pointer;padding:2px"><svg class="i" viewBox="0 0 24 24" style="width:16px;height:16px"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+          <span style="width:38px;height:38px;border-radius:8px;background:var(--sf-brand);display:flex;align-items:center;justify-content:center"><svg class="i" viewBox="0 0 24 24" style="width:20px;height:20px;color:#fff"><path d="M4 16l5-5 3 3 8-8"/><path d="M17 6h4v4"/></svg></span>
+          <a href="contacts.html" style="display:inline-flex;align-items:center;gap:6px;font-weight:600;margin-top:14px">See what you need, quickly <svg class="i" viewBox="0 0 24 24" style="width:13px;height:13px"><path d="M14 4h6v6M20 4l-8 8M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a>
+          <p style="color:var(--sf-text-weak);margin:6px 0 0;font-size:13px;line-height:1.45">See how list views help you quickly filter records, such as contacts in a specific area.</p>
+        </div>
+
+        <div style="background:#fff;border-radius:8px;box-shadow:var(--sf-shadow);padding:16px;position:relative">
+          <button style="position:absolute;right:12px;top:12px;border:0;background:transparent;color:var(--sf-brand);cursor:pointer;padding:2px"><svg class="i" viewBox="0 0 24 24" style="width:16px;height:16px"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+          <span style="width:38px;height:38px;border-radius:8px;background:var(--sf-brand);display:flex;align-items:center;justify-content:center"><svg class="i" viewBox="0 0 24 24" style="width:20px;height:20px;color:#fff"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></span>
+          <a href="#" style="display:inline-flex;align-items:center;gap:6px;font-weight:600;margin-top:14px">Add team channels <svg class="i" viewBox="0 0 24 24" style="width:13px;height:13px"><path d="M14 4h6v6M20 4l-8 8M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a>
+          <p style="color:var(--sf-text-weak);margin:6px 0 0;font-size:13px;line-height:1.45">Embed team conversations directly in pages for easier collaboration without leaving Osiris.</p>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== report-card grid ===== -->
+  <div class="home-grid">
+
+    <!-- My Leads -->
+    <section class="sf-card">
+      <div class="sf-card__head" style="gap:8px;align-items:center">
+        <span class="sf-objicon sf-objicon--lead"><svg class="i" viewBox="0 0 24 24"><circle cx="10.5" cy="8" r="3.3"/><path d="M4.5 19.5c0-3.4 2.7-5.6 6-5.6 1.05 0 2.05.23 2.95.66"/><path d="M18 14.3v5.4M15.3 17h5.4"/></svg></span>
+        <div style="flex:1;min-width:0;display:flex;align-items:center;gap:8px;height:32px;padding:0 10px;border:1px solid var(--sf-border-strong);border-radius:var(--sf-radius);background:#fff">
+          <a href="leads.html" style="flex:1;color:var(--sf-text);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">My Leads</a>
+          <svg class="i" viewBox="0 0 24 24" style="width:15px;height:15px;color:var(--sf-text-weakest)"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M20 20l-4.4-4.4"/></svg>
+        </div>
+        <button class="sf-btn">New</button>
+        <button class="sf-btn sf-btn--icon"><svg class="i" viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></svg></button>
+      </div>
+      <div class="card-body" style="min-height:236px">
+        <table class="sf-table"><thead><tr><th>Lead Status</th><th>First Name</th><th>Last Name</th></tr></thead>
+          <tbody>
+            <tr><td>Contacted</td><td>-</td><td><a href="lead-record.html">test</a></td></tr>
+            <tr><td>Won</td><td>Ismail</td><td><a href="lead-record.html">Gunaydin</a></td></tr>
+          </tbody></table>
+      </div>
+      <div class="sf-card__foot"><a href="dashboard.html">View Report</a><span>As of today at 16:57</span></div>
+    </section>
+
+    <!-- My Opportunities -->
+    <section class="sf-card">
+      <div class="sf-card__head" style="gap:8px;align-items:center">
+        <span class="sf-objicon sf-objicon--opportunity"><svg class="i" viewBox="0 0 24 24"><circle cx="5" cy="7" r="1.2"/><circle cx="12" cy="5" r="1.2"/><circle cx="19" cy="7" r="1.2"/><path d="M4.2 16l-1-7.5 4 3.2L12 6l4.8 5.7 4-3.2-1 7.5z"/><path d="M6 19h12"/></svg></span>
+        <div style="flex:1;min-width:0;display:flex;align-items:center;gap:8px;height:32px;padding:0 10px;border:1px solid var(--sf-border-strong);border-radius:var(--sf-radius);background:#fff">
+          <a href="opportunities.html" style="flex:1;color:var(--sf-text);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">My Opportunities</a>
+          <svg class="i" viewBox="0 0 24 24" style="width:15px;height:15px;color:var(--sf-text-weakest)"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M20 20l-4.4-4.4"/></svg>
+        </div>
+        <button class="sf-btn">New</button>
+        <button class="sf-btn sf-btn--icon"><svg class="i" viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></svg></button>
+      </div>
+      <div class="card-body" style="min-height:236px">
+        <table class="sf-table"><thead><tr><th>Stage</th><th>Opportunity Name</th><th class="num">Amount</th></tr></thead>
+          <tbody>
+            <tr><td>Propose</td><td><a href="opportunity-record.html">New Business</a></td><td class="num">CA$200,000</td></tr>
+            <tr><td>Propose</td><td><a href="opportunity-record.html">Ipads 579th grn</a></td><td class="num">CA$12,500</td></tr>
+          </tbody></table>
+      </div>
+      <div class="sf-card__foot"><a href="dashboard.html">View Report</a><span>As of today at 16:57</span></div>
+    </section>
+
+    <!-- My Contacts -->
+    <section class="sf-card">
+      <div class="sf-card__head" style="gap:8px;align-items:center">
+        <span class="sf-objicon sf-objicon--contact"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="11" r="2.3"/><path d="M5.5 16.4c.6-1.6 2-2.5 3.5-2.5s2.9.9 3.5 2.5M15.5 9.5H19M15.5 12.5H19"/></svg></span>
+        <div style="flex:1;min-width:0;display:flex;align-items:center;gap:8px;height:32px;padding:0 10px;border:1px solid var(--sf-border-strong);border-radius:var(--sf-radius);background:#fff">
+          <a href="contacts.html" style="flex:1;color:var(--sf-text);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">My Contacts</a>
+          <svg class="i" viewBox="0 0 24 24" style="width:15px;height:15px;color:var(--sf-text-weakest)"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M20 20l-4.4-4.4"/></svg>
+        </div>
+        <button class="sf-btn">New</button>
+        <button class="sf-btn sf-btn--icon"><svg class="i" viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></svg></button>
+      </div>
+      <div class="card-body" style="min-height:236px;overflow:auto">
+        <table class="sf-table"><thead><tr><th>First Name</th><th>Last Name</th><th>Email</th></tr></thead>
+          <tbody>
+            <tr><td>-</td><td><a href="contact-record.html">iFixKwik</a></td><td>-</td></tr>
+            <tr><td>-</td><td><a href="contact-record.html">Digital Point</a></td><td>-</td></tr>
+            <tr><td>-</td><td><a href="contact-record.html">Tech Pros - Phone Repair, Tabl…</a></td><td>-</td></tr>
+            <tr><td>-</td><td><a href="contact-record.html">Gadget Guru - Columbia</a></td><td>-</td></tr>
+            <tr><td>-</td><td><a href="contact-record.html">iFixandRepair - Annapolis Mal…</a></td><td>-</td></tr>
+            <tr><td>-</td><td><a href="contact-record.html">ICFX Technologies</a></td><td>-</td></tr>
+            <tr><td>-</td><td><a href="contact-record.html">Cellaxs Mondawmin</a></td><td>-</td></tr>
+          </tbody></table>
+      </div>
+      <div class="sf-card__foot"><a href="contacts.html">View Report</a><span>As of today at 16:57</span></div>
+    </section>
+
+    <!-- Recent Records -->
+    <section class="sf-card">
+      <div class="sf-card__head"><span class="sf-card__title">Recent Records</span><span class="sf-card__actions"><button class="sf-btn sf-btn--icon"><svg class="i" viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></svg></button></span></div>
+      <div class="card-body" style="padding:4px 0;min-height:230px">
+        <a class="sf-sitem" href="lead-record.html"><span class="sf-objicon sf-objicon--lead"><svg class="i" viewBox="0 0 24 24"><circle cx="10.5" cy="8" r="3.3"/><path d="M4.5 19.5c0-3.4 2.7-5.6 6-5.6 1.05 0 2.05.23 2.95.66"/><path d="M18 14.3v5.4M15.3 17h5.4"/></svg></span><span><span class="sf-sitem__name">test</span></span></a>
+        <a class="sf-sitem" href="opportunity-record.html"><span class="sf-objicon sf-objicon--opportunity"><svg class="i" viewBox="0 0 24 24"><circle cx="5" cy="7" r="1.2"/><circle cx="12" cy="5" r="1.2"/><circle cx="19" cy="7" r="1.2"/><path d="M4.2 16l-1-7.5 4 3.2L12 6l4.8 5.7 4-3.2-1 7.5z"/><path d="M6 19h12"/></svg></span><span><span class="sf-sitem__name">New Business</span></span></a>
+        <a class="sf-sitem" href="contact-record.html"><span class="sf-objicon sf-objicon--contact"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="11" r="2.3"/></svg></span><span><span class="sf-sitem__name">iFixKwik</span></span></a>
+        <a class="sf-sitem" href="account-record.html"><span class="sf-objicon sf-objicon--account"><svg class="i" viewBox="0 0 24 24"><path d="M5 20.5V5a1 1 0 0 1 1-1h7a1 1 0 0 1 1 1v15.5M14 20.5V9h4.5a1 1 0 0 1 1 1v10.5M3.5 20.5h17"/></svg></span><span><span class="sf-sitem__name">Mobile Klinik Edmonton Tamarack</span></span></a>
+        <a class="sf-sitem" href="opportunity-record.html"><span class="sf-objicon sf-objicon--opportunity"><svg class="i" viewBox="0 0 24 24"><circle cx="5" cy="7" r="1.2"/><circle cx="12" cy="5" r="1.2"/><circle cx="19" cy="7" r="1.2"/><path d="M4.2 16l-1-7.5 4 3.2L12 6l4.8 5.7 4-3.2-1 7.5z"/><path d="M6 19h12"/></svg></span><span><span class="sf-sitem__name">Ipads 579th grn</span></span></a>
+      </div>
+      <div style="padding:12px;display:flex;justify-content:center;border-top:1px solid var(--sf-border)"><button class="sf-btn" style="border-radius:999px;padding:0 22px">View All</button></div>
+    </section>
+
+    <!-- All New Cases By Priority -->
+    <section class="sf-card">
+      <div class="sf-card__head" style="gap:8px;align-items:center">
+        <span class="sf-objicon sf-objicon--case"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="11.5" rx="2"/><path d="M8 8V6.2A2.2 2.2 0 0 1 10.2 4h3.6A2.2 2.2 0 0 1 16 6.2V8"/></svg></span>
+        <div style="flex:1;min-width:0;display:flex;align-items:center;gap:8px;height:32px;padding:0 10px;border:1px solid var(--sf-border-strong);border-radius:var(--sf-radius);background:#fff">
+          <a href="cases.html" style="flex:1;color:var(--sf-text);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">All New Cases By Priority</a>
+          <svg class="i" viewBox="0 0 24 24" style="width:15px;height:15px;color:var(--sf-text-weakest)"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M20 20l-4.4-4.4"/></svg>
+        </div>
+        <button class="sf-btn">New</button>
+        <button class="sf-btn sf-btn--icon"><svg class="i" viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></svg></button>
+      </div>
+      <div class="card-body" style="min-height:230px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:20px;text-align:center">
+        <div style="position:relative;width:120px;height:96px">
+          <div style="position:absolute;inset:0;border-radius:50%;background:#fde7ef"></div>
+          <div style="position:absolute;left:24px;top:26px;width:78px;height:48px;background:#fff;border:1px solid #f3c5d6;border-radius:6px;box-shadow:var(--sf-shadow);display:flex;flex-direction:column;gap:6px;padding:10px 10px">
+            <span style="height:4px;width:70%;background:#f3c5d6;border-radius:2px"></span>
+            <span style="height:4px;width:85%;background:#f7d8e3;border-radius:2px"></span>
+            <span style="height:4px;width:55%;background:#f7d8e3;border-radius:2px"></span>
+          </div>
+          <span style="position:absolute;right:8px;top:6px;width:20px;height:20px;border-radius:50%;background:#e0598b;display:flex;align-items:center;justify-content:center"><svg viewBox="0 0 24 24" style="width:12px;height:12px;fill:#fff"><path d="M12 21s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.5-7 10-7 10z"/></svg></span>
+        </div>
+        <div style="color:var(--sf-text-weak)">Tackle service issues when cases come in.</div>
+      </div>
+      <div class="sf-card__foot"><a href="cases.html">View Report</a></div>
+    </section>
+
+    <!-- Make It Your Home -->
+    <section class="sf-card">
+      <div class="sf-card__head"><span class="sf-card__title">Make It Your Home</span><span class="sf-card__actions"><button class="sf-btn sf-btn--icon"><svg class="i" viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></svg></button></span></div>
+      <div class="card-body" style="min-height:230px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;padding:18px 22px;text-align:center">
+        <p style="color:var(--sf-text-weak);margin:0;line-height:1.5">To replace a card, click its action menu and select <b style="color:var(--sf-text)">Change Home Card.</b> Use the filters on cards to personalize your view even more.</p>
+        <div style="width:100%;max-width:300px;border:2px solid var(--sf-brand);border-radius:14px;padding:16px;display:flex;align-items:center;gap:10px;position:relative">
+          <span style="width:18px;height:18px;border-radius:50%;background:var(--sf-brand);flex:none"></span>
+          <span style="flex:1;height:30px;border:1px solid var(--sf-border-strong);border-radius:999px;background:#fff;display:flex;align-items:center;padding:0 10px"><svg class="i" viewBox="0 0 24 24" style="width:14px;height:14px;color:var(--sf-text-weakest)"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M20 20l-4.4-4.4"/></svg></span>
+          <span style="width:34px;height:20px;border-radius:999px;background:var(--sf-brand)"></span>
+          <span style="width:24px;height:20px;border-radius:999px;border:1px solid var(--sf-border-strong);display:flex;align-items:center;justify-content:center"><svg class="i" viewBox="0 0 24 24" style="width:12px;height:12px"><path d="M5 9l7 7 7-7"/></svg></span>
+          <span style="position:absolute;right:54px;bottom:-14px;width:64px;height:34px;background:#fff;border:1px solid var(--sf-border-strong);border-radius:6px;box-shadow:var(--sf-shadow)"></span>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+</div>
+</body>
+</html>

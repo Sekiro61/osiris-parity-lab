@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Loading | SalesOS</title>
+<link rel="stylesheet" href="../slds.css">
+<script src="../sf.js" defer></script>
+</head>
+<body data-app="sales" data-tab="Leads">
+<div id="sf-main" class="sf-main">
+
+  <style>
+    @keyframes sf-shimmer{0%{background-position:-360px 0}100%{background-position:360px 0}}
+    .sk{border-radius:4px;background:#eef0f2;background-image:linear-gradient(90deg,#eef0f2 0%,#f7f8f9 40%,#eef0f2 80%);background-size:360px 100%;background-repeat:no-repeat;animation:sf-shimmer 1.15s ease-in-out infinite}
+    .sk-row{display:flex;align-items:center;gap:14px;height:40px;padding:0 14px;border-bottom:1px solid var(--sf-border)}
+    .sk-row:last-child{border-bottom:0}
+    .sk-cell{height:10px}
+    .sk-c-check{width:14px;height:14px;flex:none;border-radius:2px}
+    .sk-c-1{flex:2.2}.sk-c-2{flex:2}.sk-c-3{flex:1.4}.sk-c-4{flex:1.1}.sk-c-5{flex:1.4}.sk-c-6{flex:.9}
+    .sk-headcell{height:8px}
+  </style>
+
+  <div class="sf-card">
+    <!-- list view header -->
+    <div class="sf-listhead">
+      <span class="sf-objicon sf-objicon--lead"><svg class="i" viewBox="0 0 24 24"><circle cx="10.5" cy="8" r="3.3"/><path d="M4.5 19.5c0-3.4 2.7-5.6 6-5.6 1.05 0 2.05.23 2.95.66"/><path d="M18 14.3v5.4M15.3 17h5.4"/></svg></span>
+      <div>
+        <div class="sf-listhead__view">All Open Leads <svg class="i" viewBox="0 0 24 24" style="width:14px;height:14px;color:#747474"><path d="M5 9l7 7 7-7"/></svg></div>
+        <div class="sf-listhead__meta">Loading items…</div>
+      </div>
+      <div class="sf-listtools">
+        <span class="sf-search-list"><svg class="i" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M20 20l-4.4-4.4"/></svg><input placeholder="Search this list..." disabled></span>
+        <button class="sf-btn sf-btn--icon" title="List view controls">⚙</button>
+      </div>
+    </div>
+
+    <!-- skeleton table -->
+    <div class="sf-tablewrap" aria-busy="true" aria-label="Loading leads">
+      <!-- header row -->
+      <div class="sk-row" style="background:var(--sf-card);height:36px">
+        <span class="sk-c-check" style="background:#eef0f2;border-radius:2px"></span>
+        <span class="sk sk-headcell sk-c-1"></span>
+        <span class="sk sk-headcell sk-c-2"></span>
+        <span class="sk sk-headcell sk-c-3"></span>
+        <span class="sk sk-headcell sk-c-4"></span>
+        <span class="sk sk-headcell sk-c-5"></span>
+        <span class="sk sk-headcell sk-c-6"></span>
+      </div>
+      <!-- 9 shimmer rows -->
+      <div class="sk-row"><span class="sk sk-c-check"></span><span class="sk sk-cell sk-c-1"></span><span class="sk sk-cell sk-c-2"></span><span class="sk sk-cell sk-c-3"></span><span class="sk sk-cell sk-c-4"></span><span class="sk sk-cell sk-c-5"></span><span class="sk sk-cell sk-c-6"></span></div>
+      <div class="sk-row"><span class="sk sk-c-check"></span><span class="sk sk-cell sk-c-1"></span><span class="sk sk-cell sk-c-2"></span><span class="sk sk-cell sk-c-3"></span><span class="sk sk-cell sk-c-4"></span><span class="sk sk-cell sk-c-5"></span><span class="sk sk-cell sk-c-6"></span></div>
+      <div class="sk-row"><span class="sk sk-c-check"></span><span class="sk sk-cell sk-c-1"></span><span class="sk sk-cell sk-c-2"></span><span class="sk sk-cell sk-c-3"></span><span class="sk sk-cell sk-c-4"></span><span class="sk sk-cell sk-c-5"></span><span class="sk sk-cell sk-c-6"></span></div>
+      <div class="sk-row"><span class="sk sk-c-check"></span><span class="sk sk-cell sk-c-1"></span><span class="sk sk-cell sk-c-2"></span><span class="sk sk-cell sk-c-3"></span><span class="sk sk-cell sk-c-4"></span><span class="sk sk-cell sk-c-5"></span><span class="sk sk-cell sk-c-6"></span></div>
+      <div class="sk-row"><span class="sk sk-c-check"></span><span class="sk sk-cell sk-c-1"></span><span class="sk sk-cell sk-c-2"></span><span class="sk sk-cell sk-c-3"></span><span class="sk sk-cell sk-c-4"></span><span class="sk sk-cell sk-c-5"></span><span class="sk sk-cell sk-c-6"></span></div>
+      <div class="sk-row"><span class="sk sk-c-check"></span><span class="sk sk-cell sk-c-1"></span><span class="sk sk-cell sk-c-2"></span><span class="sk sk-cell sk-c-3"></span><span class="sk sk-cell sk-c-4"></span><span class="sk sk-cell sk-c-5"></span><span class="sk sk-cell sk-c-6"></span></div>
+      <div class="sk-row"><span class="sk sk-c-check"></span><span class="sk sk-cell sk-c-1"></span><span class="sk sk-cell sk-c-2"></span><span class="sk sk-cell sk-c-3"></span><span class="sk sk-cell sk-c-4"></span><span class="sk sk-cell sk-c-5"></span><span class="sk sk-cell sk-c-6"></span></div>
+      <div class="sk-row"><span class="sk sk-c-check"></span><span class="sk sk-cell sk-c-1"></span><span class="sk sk-cell sk-c-2"></span><span class="sk sk-cell sk-c-3"></span><span class="sk sk-cell sk-c-4"></span><span class="sk sk-cell sk-c-5"></span><span class="sk sk-cell sk-c-6"></span></div>
+      <div class="sk-row"><span class="sk sk-c-check"></span><span class="sk sk-cell sk-c-1"></span><span class="sk sk-cell sk-c-2"></span><span class="sk sk-cell sk-c-3"></span><span class="sk sk-cell sk-c-4"></span><span class="sk sk-cell sk-c-5"></span><span class="sk sk-cell sk-c-6"></span></div>
+    </div>
+  </div>
+
+</div>
+</body>
+</html>

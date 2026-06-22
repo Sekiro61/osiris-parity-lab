@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tasks | SalesOS</title>
+<link rel="stylesheet" href="../slds.css">
+<script src="../sf.js" defer></script>
+</head>
+<body data-app="sales" data-tab="Tasks">
+<div id="sf-main" class="sf-main">
+
+  <div class="sf-card">
+    <div class="sf-listhead" style="border:0;border-bottom:1px solid var(--sf-border);border-radius:0">
+      <span class="sf-objicon sf-objicon--lg sf-objicon--report"><svg class="i" viewBox="0 0 24 24"><path d="M10 7h10M10 12h10M10 17h10"/><path d="M4 6.5l1.3 1.3L7.5 5.5M4 16.5l1.3 1.3L7.5 15.5"/></svg></span>
+      <div><div class="sf-pagehead__eyebrow">Tasks</div>
+        <div class="sf-listhead__view">My Tasks <svg class="i" viewBox="0 0 24 24" style="width:14px;height:14px"><path d="M5 9l7 7 7-7"/></svg></div></div>
+      <div class="sf-listtools">
+        <button class="sf-btn">New</button>
+        <button class="sf-btn">Mark Complete</button>
+        <button class="sf-btn">Change Owner</button>
+        <button class="sf-btn">Delete</button>
+      </div>
+    </div>
+    <div style="display:flex;align-items:center;gap:8px;padding:7px 14px;border-bottom:1px solid var(--sf-border)">
+      <span class="sf-listhead__meta">8 items • Updated a few seconds ago</span>
+      <span class="sf-search-list" style="margin-left:auto"><svg class="i" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M20 20l-4.4-4.4"/></svg><input data-list-search placeholder="Search this list..."></span>
+      <button class="sf-btn sf-btn--icon">⚙</button>
+      <button class="sf-btn sf-btn--icon">⟳</button>
+      <button class="sf-btn sf-btn--icon">▦</button>
+      <button class="sf-btn sf-btn--icon">⌕</button>
+    </div>
+    <div style="overflow:auto">
+      <table class="sf-table">
+        <thead><tr>
+          <th class="sf-check"><span class="sf-cbx"></span></th>
+          <th>Subject <svg class="i caret" viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></svg></th>
+          <th>Related To <svg class="i caret" viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></svg></th>
+          <th>Due Date <svg class="i caret" viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></svg></th>
+          <th>Priority <svg class="i caret" viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></svg></th>
+          <th>Status <svg class="i caret" viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></svg></th>
+          <th>Assigned To <svg class="i caret" viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></svg></th>
+          <th class="sf-check"></th>
+        </tr></thead>
+        <tbody>
+          <tr><td class="sf-check"><span class="sf-cbx"></span></td><td><a href="#">Follow up with Jabez Parker</a></td><td>Proseware</td><td>20/06/2026</td><td><span style="color:#ba1b1b;font-weight:600">High</span></td><td>Not Started</td><td>Ismail Günaydin</td><td class="sf-rowmenu">▾</td></tr>
+          <tr><td class="sf-check"><span class="sf-cbx"></span></td><td><a href="#">Send proposal to Northwind Traders</a></td><td>Northwind Traders</td><td>21/06/2026</td><td>Normal</td><td>In Progress</td><td>Ismail Günaydin</td><td class="sf-rowmenu">▾</td></tr>
+          <tr><td class="sf-check"><span class="sf-cbx"></span></td><td><a href="#">Prepare demo for Trey Research</a></td><td>Trey Research</td><td>23/06/2026</td><td><span style="color:#ba1b1b;font-weight:600">High</span></td><td>Not Started</td><td>Ismail Günaydin</td><td class="sf-rowmenu">▾</td></tr>
+          <tr><td class="sf-check"><span class="sf-cbx"></span></td><td><a href="#">Call back Alpine Ski House</a></td><td>Alpine Ski House</td><td>19/06/2026</td><td><span style="color:var(--sf-text-weakest)">Low</span></td><td>Not Started</td><td>Ismail Günaydin</td><td class="sf-rowmenu">▾</td></tr>
+          <tr><td class="sf-check"><span class="sf-cbx"></span></td><td><a href="#">Review contract for A. Datum Corporation</a></td><td>A. Datum Corporation</td><td>24/06/2026</td><td>Normal</td><td>In Progress</td><td>Ismail Günaydin</td><td class="sf-rowmenu">▾</td></tr>
+          <tr><td class="sf-check"><span class="sf-cbx"></span></td><td><a href="#">Email pricing to Reuben Kidd</a></td><td>Fabrikam</td><td>22/06/2026</td><td>Normal</td><td>Not Started</td><td>Nguyen Tam</td><td class="sf-rowmenu">▾</td></tr>
+          <tr><td class="sf-check"><span class="sf-cbx"></span></td><td><a href="#">Schedule install for Fabrikam</a></td><td>Fabrikam</td><td>26/06/2026</td><td><span style="color:var(--sf-text-weakest)">Low</span></td><td>Not Started</td><td>Ismail Günaydin</td><td class="sf-rowmenu">▾</td></tr>
+          <tr><td class="sf-check"><span class="sf-cbx"></span></td><td><a href="#">Confirm order with Josiah Love</a></td><td>Alpine Ski House</td><td>20/06/2026</td><td><span style="color:#ba1b1b;font-weight:600">High</span></td><td>In Progress</td><td>Nguyen Tam</td><td class="sf-rowmenu">▾</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Expenses | SalesOS</title>
+<link rel="stylesheet" href="../slds.css">
+<script src="../sf.js" defer></script>
+</head>
+<body data-app="finance" data-tab="Expenses">
+<div id="sf-main" class="sf-main">
+
+  <div class="sf-card">
+    <div class="sf-listhead" style="border:0;border-bottom:1px solid var(--sf-border);border-radius:0">
+      <span class="sf-objicon sf-objicon--lg sf-objicon--invoice"><svg class="i" viewBox="0 0 24 24"><path d="M6 3h12v18l-2-1.4L14 21l-2-1.4L10 21l-2-1.4L6 21V3z"/><path d="M9 8h6M9 12h6"/></svg></span>
+      <div><div class="sf-pagehead__eyebrow">Expenses</div>
+        <div class="sf-listhead__view">All Expenses <svg class="i" viewBox="0 0 24 24" style="width:14px;height:14px"><path d="M5 9l7 7 7-7"/></svg></div></div>
+      <div class="sf-listtools">
+        <button class="sf-btn">New Expense</button>
+        <button class="sf-btn">Mark Paid</button>
+        <button class="sf-btn">Export</button>
+      </div>
+    </div>
+    <div style="display:flex;align-items:center;gap:8px;padding:7px 14px;border-bottom:1px solid var(--sf-border)">
+      <span class="sf-listhead__meta">8 items • Updated a few seconds ago</span>
+      <span class="sf-search-list" style="margin-left:auto"><svg class="i" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M20 20l-4.4-4.4"/></svg><input data-list-search placeholder="Search this list..."></span>
+      <button class="sf-btn sf-btn--icon">⚙</button>
+      <button class="sf-btn sf-btn--icon">⟳</button>
+      <button class="sf-btn sf-btn--icon">▦</button>
+      <button class="sf-btn sf-btn--icon">⌕</button>
+    </div>
+    <div style="overflow:auto">
+      <table class="sf-table">
+        <thead><tr>
+          <th class="sf-check"><span class="sf-cbx"></span></th>
+          <th>Expense # <svg class="i caret" viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></svg></th>
+          <th>Vendor <svg class="i caret" viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></svg></th>
+          <th>Category <svg class="i caret" viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></svg></th>
+          <th class="num">Amount <svg class="i caret" viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></svg></th>
+          <th>Date <svg class="i caret" viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></svg></th>
+          <th>Status <svg class="i caret" viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></svg></th>
+          <th class="sf-check"></th>
+        </tr></thead>
+        <tbody>
+          <tr><td class="sf-check"><span class="sf-cbx"></span></td><td><a href="expense-record.html">EXP-4012</a></td><td>Contoso Office Supply</td><td>Office supplies</td><td class="num">CA$1,240.00</td><td>12/06/2026</td><td>Unpaid</td><td class="sf-rowmenu">▾</td></tr>
+          <tr><td class="sf-check"><span class="sf-cbx"></span></td><td><a href="expense-record.html">EXP-4011</a></td><td>Skyline Properties</td><td>Rent</td><td class="num">CA$6,800.00</td><td>10/06/2026</td><td>Paid</td><td class="sf-rowmenu">▾</td></tr>
+          <tr><td class="sf-check"><span class="sf-cbx"></span></td><td><a href="expense-record.html">EXP-4010</a></td><td>Litware Cloud Services</td><td>Software</td><td class="num">CA$932.00</td><td>09/06/2026</td><td>Paid</td><td class="sf-rowmenu">▾</td></tr>
+          <tr><td class="sf-check"><span class="sf-cbx"></span></td><td><a href="expense-record.html">EXP-4009</a></td><td>Tailspin Logistics</td><td>Shipping</td><td class="num">CA$2,415.50</td><td>07/06/2026</td><td>Unpaid</td><td class="sf-rowmenu">▾</td></tr>
+          <tr><td class="sf-check"><span class="sf-cbx"></span></td><td><a href="expense-record.html">EXP-4008</a></td><td>Fourth Coffee</td><td>Meals &amp; entertainment</td><td class="num">CA$318.75</td><td>05/06/2026</td><td>Paid</td><td class="sf-rowmenu">▾</td></tr>
+          <tr><td class="sf-check"><span class="sf-cbx"></span></td><td><a href="expense-record.html">EXP-4007</a></td><td>Wide World Importers</td><td>Travel</td><td class="num">CA$3,560.00</td><td>03/06/2026</td><td>Unpaid</td><td class="sf-rowmenu">▾</td></tr>
+          <tr><td class="sf-check"><span class="sf-cbx"></span></td><td><a href="expense-record.html">EXP-4006</a></td><td>Margie's Travel</td><td>Travel</td><td class="num">CA$1,875.20</td><td>01/06/2026</td><td>Paid</td><td class="sf-rowmenu">▾</td></tr>
+          <tr><td class="sf-check"><span class="sf-cbx"></span></td><td><a href="expense-record.html">EXP-4005</a></td><td>Graphic Design Institute</td><td>Marketing</td><td class="num">CA$4,200.00</td><td>29/05/2026</td><td>Unpaid</td><td class="sf-rowmenu">▾</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+</div>
+</body>
+</html>

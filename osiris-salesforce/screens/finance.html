@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Finance | SalesOS</title>
+<link rel="stylesheet" href="../slds.css">
+<script src="../sf.js" defer></script>
+</head>
+<body data-app="finance" data-tab="Finance">
+<div id="sf-main" class="sf-main">
+
+  <div class="sf-pagehead">
+    <span class="sf-objicon sf-objicon--lg sf-objicon--report"><svg class="i" viewBox="0 0 24 24"><rect x="4.5" y="3.5" width="15" height="17" rx="2"/><path d="M8.5 16v-3M12 16v-6M15.5 16v-4"/></svg></span>
+    <div><div class="sf-pagehead__eyebrow">Finance</div><div class="sf-pagehead__title">Finance Overview</div></div>
+    <div class="sf-pagehead__actions">
+      <button class="sf-btn">New Invoice</button>
+      <button class="sf-btn">Record Payment</button>
+      <button class="sf-btn sf-btn--brand">Subscribe</button>
+    </div>
+  </div>
+
+  <div class="sf-dashbar">
+    <span style="color:var(--sf-text-weakest);font-size:12px">As of Today at 10:01 · Viewing as Nguyen Tam · CA$ · This month</span>
+    <span class="sf-dashbar__spacer"></span>
+    <span class="sf-stepper">Columns
+      <button class="sf-stepbtn" aria-label="Fewer columns">−</button>
+      <b>3</b>
+      <button class="sf-stepbtn" aria-label="More columns">+</button>
+    </span>
+  </div>
+
+  <div class="sf-dash" style="--sf-dash-cols:3">
+
+    <!-- Revenue MTD -->
+    <section class="sf-board" data-id="b1">
+      <div class="sf-board__head"><span class="sf-board__grip"></span><span class="sf-board__title">Revenue MTD</span><button class="sf-board__menu">⋯</button></div>
+      <div class="sf-board__body" style="align-items:flex-start;justify-content:flex-start">
+        <div class="sf-metric">CA$248.6k</div>
+        <div class="sf-metric__sub" style="color:#0b6a0b">▲ +12.4% vs last month</div>
+      </div>
+      <div class="sf-board__foot">Goal CA$260,000 · 96% to goal</div>
+    </section>
+
+    <!-- Outstanding AR -->
+    <section class="sf-board" data-id="b2">
+      <div class="sf-board__head"><span class="sf-board__grip"></span><span class="sf-board__title">Outstanding AR</span><button class="sf-board__menu">⋯</button></div>
+      <div class="sf-board__body" style="align-items:flex-start;justify-content:flex-start">
+        <div class="sf-metric">CA$83.2k</div>
+        <div class="sf-metric__sub" style="color:#d83b01">18 open invoices · CA$21,400 overdue</div>
+      </div>
+      <div class="sf-board__foot">5 invoices past due</div>
+    </section>
+
+    <!-- Accounts payable -->
+    <section class="sf-board" data-id="b3">
+      <div class="sf-board__head"><span class="sf-board__grip"></span><span class="sf-board__title">Accounts Payable</span><button class="sf-board__menu">⋯</button></div>
+      <div class="sf-board__body" style="align-items:flex-start;justify-content:flex-start">
+        <div class="sf-metric">CA$141.9k</div>
+        <div class="sf-metric__sub" style="color:#0b6a0b">▼ -3.1% expenses vs last month</div>
+      </div>
+      <div class="sf-board__foot">Budget CA$150,000 · 95% used</div>
+    </section>
+
+    <!-- Net profit -->
+    <section class="sf-board" data-id="b4">
+      <div class="sf-board__head"><span class="sf-board__grip"></span><span class="sf-board__title">Net Profit MTD</span><button class="sf-board__menu">⋯</button></div>
+      <div class="sf-board__body" style="align-items:flex-start;justify-content:flex-start">
+        <div class="sf-metric">CA$106.6k</div>
+        <div class="sf-metric__sub" style="color:#0b6a0b">42.9% margin · +13.2% MoM</div>
+      </div>
+      <div class="sf-board__foot">Prior CA$94,120</div>
+    </section>
+
+    <!-- Cash flow line chart (wide) -->
+    <section class="sf-board sf-board--w2" data-id="b5">
+      <div class="sf-board__head"><span class="sf-board__grip"></span><span class="sf-board__title">Cash Flow — inflow vs outflow (6 mo)</span><button class="sf-board__menu">⋯</button></div>
+      <div class="sf-board__body" style="align-items:stretch;justify-content:flex-start">
+        <svg viewBox="0 0 560 200" width="100%" height="200" preserveAspectRatio="none" role="img" aria-label="Cash flow line chart">
+          <g stroke="var(--sf-border)" stroke-width="1">
+            <line x1="40" y1="20" x2="540" y2="20"/>
+            <line x1="40" y1="65" x2="540" y2="65"/>
+            <line x1="40" y1="110" x2="540" y2="110"/>
+            <line x1="40" y1="155" x2="540" y2="155"/>
+            <line x1="40" y1="175" x2="540" y2="175"/>
+          </g>
+          <g fill="var(--sf-text-weakest)" font-size="11" text-anchor="end">
+            <text x="34" y="24">300k</text>
+            <text x="34" y="114">150k</text>
+            <text x="34" y="178">0</text>
+          </g>
+          <polyline fill="none" stroke="#0078d4" stroke-width="2.5" points="60,140 140,112 220,126 300,84 380,70 500,52"/>
+          <polyline fill="none" stroke="#d83b01" stroke-width="2.5" stroke-dasharray="5 4" points="60,152 140,140 220,131 300,121 380,110 500,100"/>
+          <g fill="#0078d4"><circle cx="60" cy="140" r="3"/><circle cx="140" cy="112" r="3"/><circle cx="220" cy="126" r="3"/><circle cx="300" cy="84" r="3"/><circle cx="380" cy="70" r="3"/><circle cx="500" cy="52" r="3"/></g>
+          <g fill="var(--sf-text-weakest)" font-size="11" text-anchor="middle">
+            <text x="60" y="195">Jan</text><text x="140" y="195">Feb</text><text x="220" y="195">Mar</text><text x="300" y="195">Apr</text><text x="380" y="195">May</text><text x="500" y="195">Jun</text>
+          </g>
+        </svg>
+        <div class="sf-legend" style="justify-content:flex-start"><span><i style="background:#0078d4"></i>Inflow</span><span><i style="background:#d83b01"></i>Outflow</span></div>
+      </div>
+      <div class="sf-board__foot">Net cash CA$106,580 this period</div>
+    </section>
+
+    <!-- AR aging bars -->
+    <section class="sf-board" data-id="b6">
+      <div class="sf-board__head"><span class="sf-board__grip"></span><span class="sf-board__title">AR Aging</span><button class="sf-board__menu">⋯</button></div>
+      <div class="sf-board__body"><div class="sf-bars"><span class="sf-bar" style="height:90%;background:#08a69e"></span><span class="sf-bar" style="height:62%;background:#0078d4"></span><span class="sf-bar" style="height:38%;background:#fcb95b"></span><span class="sf-bar" style="height:19%;background:#d83b01"></span></div><div class="sf-legend"><span><i style="background:#08a69e"></i>Current</span><span><i style="background:#0078d4"></i>1-30</span><span><i style="background:#fcb95b"></i>31-60</span><span><i style="background:#d83b01"></i>60+</span></div></div>
+      <div class="sf-board__foot">Current CA$42k · Overdue CA$21k</div>
+    </section>
+
+    <!-- P&L at a glance -->
+    <section class="sf-board sf-board--w2" data-id="b7">
+      <div class="sf-board__head"><span class="sf-board__grip"></span><span class="sf-board__title">Profit &amp; Loss — at a glance</span><button class="sf-board__menu">⋯</button></div>
+      <div class="sf-board__body" style="align-items:stretch;justify-content:flex-start"><table class="sf-tablemini"><tbody>
+        <tr><td>Revenue</td><td style="text-align:right">CA$248,560</td></tr>
+        <tr><td>Cost of goods sold</td><td style="text-align:right">CA$99,420</td></tr>
+        <tr><td style="font-weight:700">Gross profit</td><td style="text-align:right;font-weight:700">CA$149,140</td></tr>
+        <tr><td>Operating expenses</td><td style="text-align:right">CA$42,560</td></tr>
+        <tr><td style="font-weight:700">Net profit</td><td style="text-align:right;font-weight:700">CA$106,580</td></tr>
+      </tbody></table></div>
+      <div class="sf-board__foot">Net margin 42.9% · MTD</div>
+    </section>
+
+    <!-- Recent transactions -->
+    <section class="sf-board" data-id="b8">
+      <div class="sf-board__head"><span class="sf-board__grip"></span><span class="sf-board__title">Recent Transactions</span><button class="sf-board__menu">⋯</button></div>
+      <div class="sf-board__body" style="align-items:stretch;justify-content:flex-start"><table class="sf-tablemini"><tbody>
+        <tr><td>INV-10428 · A. Datum</td><td style="text-align:right;color:#0b6a0b">+CA$18,400</td></tr>
+        <tr><td>EXP-2291 · Contoso Web</td><td style="text-align:right;color:#d83b01">-CA$3,250</td></tr>
+        <tr><td>INV-10425 · Alpine Ski House</td><td style="text-align:right;color:#0b6a0b">+CA$9,120</td></tr>
+        <tr><td>EXP-2288 · Fabrikam Spaces</td><td style="text-align:right;color:#d83b01">-CA$6,800</td></tr>
+        <tr><td>INV-10422 · Wide World</td><td style="text-align:right;color:#0b6a0b">+CA$24,600</td></tr>
+      </tbody></table></div>
+      <div class="sf-board__foot">1 - 5 of 64</div>
+    </section>
+
+  </div>
+</div>
+</body>
+</html>

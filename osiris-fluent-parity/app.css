@@ -1,0 +1,96 @@
+/* ============================================================
+   Business Suite — APP (interaction layer chrome)
+   Quick-create COMPOSERS (docked), create modals, toasts.
+   Vanilla, no backend. Reuses tokens.css + components.css atoms
+   (.btn / .field). Self-contained Fluent styling.
+   ============================================================ */
+
+/* ---- docked composer stack (bottom-right, like a quick-action dock) ---- */
+.cmp-dock{position:fixed;right:16px;bottom:0;z-index:400;display:flex;align-items:flex-end;gap:14px;pointer-events:none}
+.cmp{
+  pointer-events:auto;width:368px;max-width:calc(100vw - 32px);
+  background:var(--bg);border:1px solid var(--stroke);border-bottom:0;
+  border-radius:8px 8px 0 0;box-shadow:0 10px 30px rgba(0,0,0,.18);
+  display:flex;flex-direction:column;max-height:76vh;overflow:hidden;
+}
+.cmp__head{
+  display:flex;align-items:center;gap:8px;height:44px;padding:0 6px 0 14px;
+  border-top:3px solid var(--accent);flex:none;
+}
+.cmp__head > .ico{width:18px;height:18px;color:var(--accent);flex:none}
+.cmp__title{font-size:15px;font-weight:var(--fw-semibold);color:var(--text);flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cmp__btn{width:30px;height:30px;border:0;background:transparent;color:var(--text-2);display:flex;align-items:center;justify-content:center;border-radius:6px;cursor:pointer;flex:none}
+.cmp__btn:hover{background:var(--bg-hover);color:var(--text)}
+.cmp__btn .ico{width:15px;height:15px}
+.cmp__body{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:13px;background:var(--bg)}
+.cmp__foot{flex:none;display:flex;justify-content:flex-end;gap:8px;padding:10px 14px;border-top:1px solid var(--stroke);background:var(--bg)}
+
+/* minimized: collapse to just the title bar */
+.cmp--min{align-self:flex-end}
+.cmp--min .cmp__body,.cmp--min .cmp__foot{display:none}
+
+/* maximized: large centred modal over a backdrop */
+.cmp--max{position:fixed;left:50%;top:44px;transform:translateX(-50%);width:min(880px,94vw);max-height:88vh;border:1px solid var(--stroke);border-radius:10px}
+
+/* fields */
+.cmp-field{display:flex;flex-direction:column;gap:5px;min-width:0}
+.cmp-field__label{font-size:12px;color:var(--text-2)}
+.cmp-field__label .req{color:#c50f1f;margin-right:3px}
+.cmp-field .field{width:100%}
+.cmp-field textarea.field{resize:vertical;min-height:62px;font-family:inherit}
+.cmp-row{display:flex;gap:12px}
+.cmp-row > .cmp-field{flex:1}
+.cmp-err{font-size:12px;color:#c50f1f}
+
+/* backdrop (used when a composer is maximized) */
+.app-backdrop{position:fixed;inset:0;background:rgba(0,0,0,.32);z-index:399}
+
+/* toast */
+.app-toast-wrap{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:600;display:flex;flex-direction:column;gap:8px;align-items:center;pointer-events:none}
+.app-toast{
+  display:flex;align-items:center;gap:9px;background:#0b3d26;color:#fff;
+  padding:11px 17px;border-radius:8px;box-shadow:0 6px 20px rgba(0,0,0,.22);
+  font-size:14px;animation:app-toast-in .18s ease;max-width:90vw;
+}
+.app-toast--info{background:#1b3a57}
+.app-toast .ico{width:17px;height:17px;flex:none;color:#7fe0a8}
+@keyframes app-toast-in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+
+/* ---- list interactivity (Phase 3) ---- */
+.cbx{cursor:pointer}
+.cbx--on{background:var(--accent);border-color:var(--accent);position:relative}
+.cbx--on::after{content:"";position:absolute;left:4px;top:1px;width:4px;height:8px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg)}
+.grid tbody tr.is-sel{background:var(--accent-selected-bg)}
+.grid thead th{cursor:pointer;user-select:none}
+.grid thead th[data-sort] .ico{color:var(--accent)}
+.grid thead th[data-sort="asc"] .ico{transform:rotate(180deg)}
+.cmdbar-sel{font-size:13px;color:var(--accent);font-weight:var(--fw-semibold);padding:0 8px;display:inline-flex;align-items:center}
+
+/* ---- inline field editing (Phase 2) ---- */
+.fact__value,[data-edit]{border-radius:4px;transition:background .12s}
+.fact__value:hover,[data-edit]:hover{background:var(--bg-hover);box-shadow:inset 0 0 0 1px var(--stroke);cursor:text}
+.m-frow__value{cursor:text}
+input.inline-edit{font:inherit;color:var(--text);border:1px solid var(--accent);border-radius:4px;padding:2px 7px;width:100%;max-width:300px;background:var(--bg);box-shadow:0 0 0 2px var(--accent-selected-bg)}
+
+/* ---- mobile per-list search bar ---- */
+.m-listsearch{display:flex;align-items:center;gap:8px;margin:10px 16px 2px;padding:0 11px;height:38px;background:var(--bg-hover);border:1px solid var(--stroke);border-radius:9px}
+.m-listsearch .ico{width:18px;height:18px;color:var(--text-2);flex:none}
+.m-listsearch input{flex:1;min-width:0;border:0;background:transparent;font:inherit;color:var(--text);outline:none}
+
+/* completed work-item (sales accelerator) */
+.card.is-done{opacity:.55;transition:opacity .15s}
+
+/* record activity composer bar (Email/Event/Call/Task) + timeline */
+.rec-actbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;padding:10px 0;margin-bottom:10px;border-bottom:1px solid var(--stroke)}
+.rec-actbar__btn{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 13px;border:1px solid var(--stroke);border-radius:16px;background:var(--bg);color:var(--text);font:inherit;font-size:13px;cursor:pointer}
+.rec-actbar__btn:hover{background:var(--bg-hover)}
+.rec-actbar__btn .ico{width:15px;height:15px;color:var(--accent)}
+.rec-timeline{color:var(--text-2);font-size:13px;padding:12px 0}
+
+/* mobile: composers become bottom sheets */
+@media (max-width:640px){
+  .cmp-dock{right:0;left:0;justify-content:stretch}
+  .cmp{width:100%;max-width:100%;border-radius:14px 14px 0 0;max-height:88vh}
+  .cmp--min{max-height:44px}
+  .cmp--max{position:fixed;inset:0;left:0;top:0;transform:none;width:100%;max-height:100vh;border-radius:0}
+}

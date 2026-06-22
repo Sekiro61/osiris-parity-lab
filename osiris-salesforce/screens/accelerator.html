@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Accelerator | SalesOS</title>
+<link rel="stylesheet" href="../slds.css">
+<script src="../sf.js" defer></script>
+</head>
+<body data-app="sales" data-tab="Accelerator">
+<div id="sf-main" class="sf-main">
+
+  <div class="sf-pagehead">
+    <span class="sf-objicon sf-objicon--lg sf-objicon--opportunity"><svg class="i" viewBox="0 0 24 24"><path d="M12 3c2.8 0 5.5 2.8 5.5 6.6 0 2-.9 4-2.8 5.9l-2.7 1.8-2.7-1.8C7.4 13.6 6.5 11.6 6.5 9.6 6.5 5.8 9.2 3 12 3z"/><circle cx="12" cy="9" r="1.6"/><path d="M9 16l-2.5 3M15 16l2.5 3"/></svg></span>
+    <div><div class="sf-pagehead__eyebrow">Sales Accelerator</div><div class="sf-pagehead__title">Work List</div></div>
+    <div class="sf-pagehead__actions">
+      <button class="sf-btn">Refresh</button>
+      <button class="sf-btn sf-btn--brand">Start Working</button>
+    </div>
+  </div>
+
+  <!-- today's stats -->
+  <div class="sf-dash" style="--sf-dash-cols:4;margin-bottom:14px">
+    <section class="sf-board" style="--sf-board-h:130px">
+      <div class="sf-board__head"><span class="sf-board__title">Up Next</span></div>
+      <div class="sf-board__body"><div class="sf-metric">6</div><div class="sf-metric__sub">actions in your queue</div></div>
+    </section>
+    <section class="sf-board" style="--sf-board-h:130px">
+      <div class="sf-board__head"><span class="sf-board__title">Overdue</span></div>
+      <div class="sf-board__body"><div class="sf-metric" style="color:#ba1b1b">1</div><div class="sf-metric__sub">needs attention today</div></div>
+    </section>
+    <section class="sf-board" style="--sf-board-h:130px">
+      <div class="sf-board__head"><span class="sf-board__title">Calls Logged</span></div>
+      <div class="sf-board__body"><div class="sf-metric">4</div><div class="sf-metric__sub">today · target 6</div></div>
+    </section>
+    <section class="sf-board" style="--sf-board-h:130px">
+      <div class="sf-board__head"><span class="sf-board__title">Emails Sent</span></div>
+      <div class="sf-board__body"><div class="sf-metric">9</div><div class="sf-metric__sub">today · 3 replies</div></div>
+    </section>
+  </div>
+
+  <!-- prioritized work list -->
+  <div class="sf-card">
+    <div class="sf-card__head"><span class="sf-card__title">Up Next <span class="sf-card__count">(6)</span></span>
+      <div class="sf-card__actions"><button class="sf-btn sf-btn--icon">⟳</button></div>
+    </div>
+
+    <div class="sf-rl__item" style="padding:12px 14px;align-items:flex-start">
+      <span class="sf-objicon sf-objicon--case" style="width:2rem;height:2rem"><svg class="i" viewBox="0 0 24 24"><path d="M5.5 4h3.2l1.5 4-2.1 1.5a12.5 12.5 0 0 0 5.9 5.9l1.5-2.1 4 1.5v3.2a1.8 1.8 0 0 1-1.9 1.8A15.5 15.5 0 0 1 3.7 5.9 1.8 1.8 0 0 1 5.5 4z"/></svg></span>
+      <div style="flex:1;min-width:0">
+        <div style="display:flex;align-items:center;gap:8px"><strong>Call back Alpine Ski House</strong><span style="background:#fde7e9;color:#ba1b1b;border-radius:999px;padding:1px 9px;font-size:11px;font-weight:600;margin-left:auto">Overdue</span></div>
+        <div style="color:var(--sf-text-weak);margin-top:3px">Promised follow-up on the 10 Airpot Duo Coffee Makers quote — due yesterday, 19 June. Josiah Love is waiting to confirm volume pricing.</div>
+        <div style="margin-top:8px"><button class="sf-btn">Complete Task</button></div>
+      </div>
+    </div>
+
+    <div class="sf-rl__item" style="padding:12px 14px;align-items:flex-start">
+      <span class="sf-objicon sf-objicon--email" style="width:2rem;height:2rem"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="5.5" width="18" height="13" rx="2"/><path d="M3.5 7l8.5 6 8.5-6"/></svg></span>
+      <div style="flex:1;min-width:0">
+        <div style="display:flex;align-items:center;gap:8px"><strong>Send proposal to Northwind Traders</strong><span style="background:#deecf9;color:#005a9e;border-radius:999px;padding:1px 9px;font-size:11px;font-weight:600;margin-left:auto">Due Today</span></div>
+        <div style="color:var(--sf-text-weak);margin-top:3px">The Café Duo Espresso Machine proposal for Harrison Curtis is ready to go out. Sending today keeps the CA$24,000 opportunity on track for end-of-quarter close.</div>
+        <div style="margin-top:8px"><button class="sf-btn">Send Proposal</button></div>
+      </div>
+    </div>
+
+    <div class="sf-rl__item" style="padding:12px 14px;align-items:flex-start">
+      <span class="sf-objicon sf-objicon--contact" style="width:2rem;height:2rem">HN</span>
+      <div style="flex:1;min-width:0">
+        <div style="display:flex;align-items:center;gap:8px"><strong>Heriberto Nathan replied to your email</strong><span style="background:#fef0cd;color:#8a6d00;border-radius:999px;padding:1px 9px;font-size:11px;font-weight:600;margin-left:auto">Reply Needed</span></div>
+        <div style="color:var(--sf-text-weak);margin-top:3px">Heriberto asked two questions about lead times for the Airpot XL order at Fabrikam. A quick reply keeps the conversation warm before the demo.</div>
+        <div style="margin-top:8px"><button class="sf-btn">Open Email</button></div>
+      </div>
+    </div>
+
+    <div class="sf-rl__item" style="padding:12px 14px;align-items:flex-start">
+      <span class="sf-objicon sf-objicon--opportunity" style="width:2rem;height:2rem"><svg class="i" viewBox="0 0 24 24"><circle cx="5" cy="7" r="1.2"/><circle cx="12" cy="5" r="1.2"/><circle cx="19" cy="7" r="1.2"/><path d="M4.2 16l-1-7.5 4 3.2L12 6l4.8 5.7 4-3.2-1 7.5z"/><path d="M6 19h12"/></svg></span>
+      <div style="flex:1;min-width:0">
+        <div style="display:flex;align-items:center;gap:8px"><strong>2 Café Corto for Northwind Traders</strong><span style="background:var(--sf-row-hover);color:var(--sf-text-weak);border-radius:999px;padding:1px 9px;font-size:11px;font-weight:600;margin-left:auto">Stalled</span></div>
+        <div style="color:var(--sf-text-weak);margin-top:3px">No activity in 14 days on this CA$6,500 opportunity. Owner Nguyen Tam — re-engage Reuben Kidd before it slips out of forecast.</div>
+        <div style="margin-top:8px"><button class="sf-btn">Open Opportunity</button></div>
+      </div>
+    </div>
+
+    <div class="sf-rl__item" style="padding:12px 14px;align-items:flex-start">
+      <span class="sf-objicon sf-objicon--lead" style="width:2rem;height:2rem">JP</span>
+      <div style="flex:1;min-width:0">
+        <div style="display:flex;align-items:center;gap:8px"><strong>New lead assigned: Jabez Parker</strong><span style="background:#dff3df;color:#0b6a0b;border-radius:999px;padding:1px 9px;font-size:11px;font-weight:600;margin-left:auto">New</span></div>
+        <div style="color:var(--sf-text-weak);margin-top:3px">5 Café Lite Espresso Machines for Proseware, sourced from a trade show. Rated Hot — qualify quickly to convert it into an opportunity.</div>
+        <div style="margin-top:8px"><button class="sf-btn">Qualify</button></div>
+      </div>
+    </div>
+
+    <div class="sf-rl__item" style="padding:12px 14px;align-items:flex-start;border-bottom:0">
+      <span class="sf-objicon sf-objicon--calendar" style="width:2rem;height:2rem"><svg class="i" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 9.5h17M8 3v4M16 3v4"/></svg></span>
+      <div style="flex:1;min-width:0">
+        <div style="display:flex;align-items:center;gap:8px"><strong>Demo for Trey Research tomorrow</strong><span style="background:#ede7f6;color:#5c2e91;border-radius:999px;padding:1px 9px;font-size:11px;font-weight:600;margin-left:auto">Prep</span></div>
+        <div style="color:var(--sf-text-weak);margin-top:3px">Product demo with Kevin Martin at 10:00 AM, 21 June. Review the account history and confirm the Airpot lineup before the call.</div>
+        <div style="margin-top:8px"><button class="sf-btn">Open</button></div>
+      </div>
+    </div>
+
+    <div class="sf-card__foot"><a href="#">View all work</a><span>Sorted by priority · As of Today at 10:01</span></div>
+  </div>
+
+</div>
+</body>
+</html>

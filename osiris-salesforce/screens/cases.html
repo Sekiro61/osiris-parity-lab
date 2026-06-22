@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cases | SalesOS</title>
+<link rel="stylesheet" href="../slds.css">
+<script src="../sf.js" defer></script>
+</head>
+<body data-app="service" data-tab="Cases">
+<div id="sf-main" class="sf-main">
+  <div class="sf-card">
+    <div class="sf-listhead" style="border:0;border-bottom:1px solid var(--sf-border);border-radius:0">
+      <span class="sf-objicon sf-objicon--lg sf-objicon--case"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="11.5" rx="2"/><path d="M8 8V6.2A2.2 2.2 0 0 1 10.2 4h3.6A2.2 2.2 0 0 1 16 6.2V8"/><path d="M12 12v3"/></svg></span>
+      <div><div class="sf-pagehead__eyebrow">Cases</div>
+        <div class="sf-listhead__view">All Open Cases <svg class="i" viewBox="0 0 24 24" style="width:14px;height:14px"><path d="M5 9l7 7 7-7"/></svg></div></div>
+      <div class="sf-listtools">
+        <button class="sf-btn">New</button><button class="sf-btn">Change Owner</button>
+        <button class="sf-btn">Merge Cases</button><button class="sf-btn">Printable View</button><button class="sf-btn">Assign Label</button>
+      </div>
+    </div>
+    <div style="display:flex;align-items:center;gap:8px;padding:7px 14px;border-bottom:1px solid var(--sf-border)">
+      <span class="sf-listhead__meta">4 items • Sorted by Case Number • Updated a few seconds ago</span>
+      <span class="sf-search-list" style="margin-left:auto"><svg class="i" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M20 20l-4.4-4.4"/></svg><input data-list-search placeholder="Search this list..."></span>
+      <button class="sf-btn sf-btn--icon">⚙</button><button class="sf-btn sf-btn--icon">⟳</button><button class="sf-btn sf-btn--icon">▦</button><button class="sf-btn sf-btn--icon">⌕</button>
+    </div>
+    <div style="overflow:auto">
+      <table class="sf-table">
+        <thead><tr><th class="sf-check"><span class="sf-cbx"></span></th>
+          <th>Case Number <svg class="i caret" viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></svg></th>
+          <th>Contact Name <svg class="i caret" viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></svg></th>
+          <th>Subject <svg class="i caret" viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></svg></th>
+          <th>Status <svg class="i caret" viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></svg></th>
+          <th>Priority <svg class="i caret" viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></svg></th>
+          <th>Date/Time Opened <svg class="i caret" viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></svg></th>
+          <th>Case Owner Alias <svg class="i caret" viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></svg></th>
+          <th class="sf-check"></th></tr></thead>
+        <tbody>
+          <tr><td class="sf-check"><span class="sf-cbx"></span></td><td><a href="case-record.html">00001001</a></td><td><a href="contact-record.html">Heriberto Nathan</a></td><td>Boiler pressure inconsistent</td><td>Working</td><td>High</td><td>18/06/2026, 14:22</td><td>Nguye</td><td class="sf-rowmenu">▾</td></tr>
+          <tr><td class="sf-check"><span class="sf-cbx"></span></td><td><a href="case-record.html">00001002</a></td><td><a href="contact-record.html">Alex Baker</a></td><td>Grinder won't power on</td><td>New</td><td>Medium</td><td>19/06/2026, 09:10</td><td>Nguye</td><td class="sf-rowmenu">▾</td></tr>
+          <tr><td class="sf-check"><span class="sf-cbx"></span></td><td><a href="case-record.html">00001003</a></td><td><a href="contact-record.html">Kevin Martin</a></td><td>Warranty coverage question</td><td>Escalated</td><td>Low</td><td>19/06/2026, 11:45</td><td>Nguye</td><td class="sf-rowmenu">▾</td></tr>
+          <tr><td class="sf-check"><span class="sf-cbx"></span></td><td><a href="case-record.html">00001004</a></td><td><a href="contact-record.html">Dwayne Elijah</a></td><td>Milk frother leaking</td><td>New</td><td>High</td><td>20/06/2026, 08:30</td><td>Nguye</td><td class="sf-rowmenu">▾</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+</body>
+</html>

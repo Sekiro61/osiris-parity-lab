@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Orders | SalesOS</title>
+<link rel="stylesheet" href="../slds.css">
+<script src="../sf.js" defer></script>
+</head>
+<body data-app="sales" data-tab="Orders">
+<div id="sf-main" class="sf-main">
+
+  <div class="sf-card">
+    <div class="sf-listhead" style="border:0;border-bottom:1px solid var(--sf-border);border-radius:0">
+      <span class="sf-objicon sf-objicon--lg sf-objicon--order"><svg class="i" viewBox="0 0 24 24"><path d="M6.5 7h11l-1 12.5H7.5L6.5 7z"/><path d="M9 7V5.5a3 3 0 0 1 6 0V7"/></svg></span>
+      <div><div class="sf-pagehead__eyebrow">Orders</div>
+        <div class="sf-listhead__view">Recently Viewed <svg class="i" viewBox="0 0 24 24" style="width:14px;height:14px"><path d="M5 9l7 7 7-7"/></svg></div></div>
+      <div class="sf-listtools">
+        <button class="sf-btn">New</button>
+        <button class="sf-btn">Import</button>
+        <button class="sf-btn">Change Owner</button>
+        <button class="sf-btn sf-btn--brand">New Order</button>
+      </div>
+    </div>
+    <div style="display:flex;align-items:center;gap:8px;padding:7px 14px;border-bottom:1px solid var(--sf-border)">
+      <span class="sf-listhead__meta">8 items • Updated a few seconds ago</span>
+      <span class="sf-search-list" style="margin-left:auto"><svg class="i" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M20 20l-4.4-4.4"/></svg><input data-list-search placeholder="Search this list..."></span>
+      <button class="sf-btn sf-btn--icon">⚙</button>
+      <button class="sf-btn sf-btn--icon">⟳</button>
+      <button class="sf-btn sf-btn--icon">▦</button>
+      <button class="sf-btn sf-btn--icon">⌕</button>
+    </div>
+    <div style="overflow:auto">
+      <table class="sf-table">
+        <thead><tr>
+          <th class="sf-check"><span class="sf-cbx"></span></th>
+          <th>Order Number <svg class="i caret" viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></svg></th>
+          <th>Account <svg class="i caret" viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></svg></th>
+          <th>Status <svg class="i caret" viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></svg></th>
+          <th class="num">Order Amount <svg class="i caret" viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></svg></th>
+          <th>Order Date <svg class="i caret" viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></svg></th>
+          <th>Owner <svg class="i caret" viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></svg></th>
+          <th class="sf-check"></th>
+        </tr></thead>
+        <tbody>
+          <tr><td class="sf-check"><span class="sf-cbx"></span></td><td><a href="order-record.html">ORD-2001</a></td><td><a href="account-record.html">Mobile Klinik Edmonton Tamarack</a></td><td>Activated</td><td class="num">CA$44,700.00</td><td>13/06/2026</td><td>Nguyen Tam</td><td class="sf-rowmenu">▾</td></tr>
+          <tr><td class="sf-check"><span class="sf-cbx"></span></td><td><a href="order-record.html">ORD-2002</a></td><td><a href="account-record.html">Proseware</a></td><td>Fulfilled</td><td class="num">CA$18,500.00</td><td>28/05/2026</td><td>Nguyen Tam</td><td class="sf-rowmenu">▾</td></tr>
+          <tr><td class="sf-check"><span class="sf-cbx"></span></td><td><a href="order-record.html">ORD-2003</a></td><td><a href="account-record.html">Fabrikam</a></td><td>Activated</td><td class="num">CA$12,250.00</td><td>26/05/2026</td><td>Nguyen Tam</td><td class="sf-rowmenu">▾</td></tr>
+          <tr><td class="sf-check"><span class="sf-cbx"></span></td><td><a href="order-record.html">ORD-2004</a></td><td><a href="account-record.html">Northwind Traders</a></td><td>Invoiced</td><td class="num">CA$61,900.00</td><td>22/05/2026</td><td>Nguyen Tam</td><td class="sf-rowmenu">▾</td></tr>
+          <tr><td class="sf-check"><span class="sf-cbx"></span></td><td><a href="order-record.html">ORD-2005</a></td><td><a href="account-record.html">Mobile Klinik Edmonton Tamarack</a></td><td>Draft</td><td class="num">CA$27,360.00</td><td>20/05/2026</td><td>Nguyen Tam</td><td class="sf-rowmenu">▾</td></tr>
+          <tr><td class="sf-check"><span class="sf-cbx"></span></td><td><a href="order-record.html">ORD-2006</a></td><td><a href="account-record.html">Trey Research</a></td><td>Fulfilled</td><td class="num">CA$22,140.00</td><td>19/05/2026</td><td>Nguyen Tam</td><td class="sf-rowmenu">▾</td></tr>
+          <tr><td class="sf-check"><span class="sf-cbx"></span></td><td><a href="order-record.html">ORD-2007</a></td><td><a href="account-record.html">Proseware</a></td><td>Activated</td><td class="num">CA$33,540.00</td><td>15/05/2026</td><td>Nguyen Tam</td><td class="sf-rowmenu">▾</td></tr>
+          <tr><td class="sf-check"><span class="sf-cbx"></span></td><td><a href="order-record.html">ORD-2008</a></td><td><a href="account-record.html">Fabrikam</a></td><td>Invoiced</td><td class="num">CA$27,750.00</td><td>12/05/2026</td><td>Nguyen Tam</td><td class="sf-rowmenu">▾</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,58 @@
+/* ============================================================
+   osiris-fluent — AUTH (sign-in · sign-up · recovery · verify)
+   Microsoft Entra–style centered card on a Fluent canvas.
+   Link: tokens.css · base.css · components.css · auth.css
+   ============================================================ */
+.auth{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  background:var(--canvas);padding:24px}
+.auth__card{width:100%;max-width:440px;background:var(--bg);border:1px solid var(--stroke);
+  border-radius:var(--r-card);box-shadow:var(--depth-16);padding:44px 44px 36px}
+@media (max-width:480px){.auth__card{padding:32px 24px 28px;box-shadow:var(--depth-8)}}
+
+.auth__brand{display:flex;align-items:center;gap:10px;font-size:var(--fs-title3);font-weight:var(--fw-semibold);margin-bottom:24px}
+.auth__eye{width:28px;height:28px;border-radius:6px;background:var(--accent);display:flex;align-items:center;justify-content:center;flex:none}
+.auth__eye .ico{width:18px;height:18px;stroke:#fff}
+
+.auth__title{font-size:24px;font-weight:var(--fw-semibold);margin-bottom:4px}
+.auth__sub{color:var(--text-2);font-size:var(--fs-body);margin-bottom:18px}
+.auth__hint{color:var(--text-2);font-size:var(--fs-body);margin:0 0 18px;line-height:1.5}
+
+.auth__back{display:inline-flex;align-items:center;gap:8px;margin-bottom:16px;font-size:var(--fs-body);color:var(--text)}
+.auth__back .ico{width:18px;height:18px;color:var(--text-2)}
+.auth__chip{display:inline-flex;align-items:center;gap:8px}
+.auth__avatar{width:24px;height:24px;border-radius:50%;background:var(--shell);display:flex;align-items:center;justify-content:center;color:var(--text-3);flex:none}
+.auth__avatar .ico{width:15px;height:15px}
+
+.auth__label{display:block;font-size:13px;color:var(--text-2);margin:16px 0 2px}
+.auth__input{width:100%;height:38px;border:0;border-bottom:1px solid var(--stroke-strong);background:transparent;
+  font-size:15px;color:var(--text);outline:none}
+.auth__input:focus{border-bottom:2px solid var(--accent)}
+.auth__input::placeholder{color:var(--text-3)}
+
+.auth__link{color:var(--accent);font-size:var(--fs-body)}
+.auth__meta{margin-top:10px;font-size:var(--fs-body);color:var(--text-2)}
+.auth__check{display:flex;align-items:center;gap:8px;color:var(--text);font-size:var(--fs-body);margin:18px 0 0;cursor:pointer}
+
+.auth__actions{display:flex;justify-content:flex-end;gap:8px;margin-top:26px}
+.auth__actions--split{justify-content:space-between}
+.auth__actions .btn{min-width:108px;height:40px;justify-content:center}
+
+.auth__divider{display:flex;align-items:center;gap:12px;color:var(--text-3);font-size:13px;margin:22px 0}
+.auth__divider::before,.auth__divider::after{content:"";flex:1;height:1px;background:var(--stroke)}
+.auth__alt{display:flex;align-items:center;gap:10px;width:100%;height:44px;padding:0 14px;
+  border:1px solid var(--stroke-strong);background:var(--bg);font-size:var(--fs-body);color:var(--text);border-radius:var(--r-sm)}
+.auth__alt:hover{background:var(--bg-hover)}
+.auth__alt .ms{width:20px;height:20px;flex:none}
+
+.auth__codeboxes{display:flex;gap:10px;margin:6px 0 2px}
+.auth__codeboxes input{width:46px;height:56px;text-align:center;font-size:22px;font-weight:var(--fw-semibold);
+  border:1px solid var(--stroke-strong);border-radius:var(--r-md);background:var(--bg);color:var(--text);outline:none}
+.auth__codeboxes input:focus{border-color:var(--accent);border-width:2px}
+
+.auth__foot{display:flex;gap:18px;margin-top:26px;color:var(--text-2);font-size:13px}
+.auth__foot a{color:var(--text-2)}
+.auth__pagefoot{display:flex;gap:18px;margin-top:22px;color:var(--text-3);font-size:12px}
+.auth__pagefoot a{color:var(--text-3)}
+
+/* inline validation error */
+.auth__err{color:#c50f1f;font-size:13px;line-height:1.35;margin:6px 2px 0}

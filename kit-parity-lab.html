@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Parity Lab — Fluent ⇄ SalesOS</title>
+<style>
+  :root{--bg:#0f1115;--panel:#171a21;--line:#2a2f3a;--ink:#e8eaed;--ink2:#9aa3b2;--accent:#2b88d8;--ok:#3fb950;--warn:#d29922}
+  *{box-sizing:border-box}
+  html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:14px/1.4 'Segoe UI',system-ui,-apple-system,Roboto,Arial,sans-serif}
+  .top{display:flex;align-items:center;gap:14px;padding:10px 16px;background:var(--panel);border-bottom:1px solid var(--line);flex-wrap:wrap}
+  .brand{display:flex;align-items:center;gap:9px;font-weight:700;font-size:15px}
+  .brand .dot{width:22px;height:22px;border-radius:6px;background:var(--accent);display:flex;align-items:center;justify-content:center;color:#fff;font-size:12px}
+  select{background:#0f1115;color:var(--ink);border:1px solid var(--line);border-radius:7px;padding:7px 10px;font:inherit;min-width:280px;max-width:46vw}
+  .seg{display:inline-flex;border:1px solid var(--line);border-radius:7px;overflow:hidden}
+  .seg button{background:transparent;color:var(--ink2);border:0;padding:7px 14px;font:inherit;cursor:pointer}
+  .seg button.on{background:var(--accent);color:#fff}
+  .nav{display:inline-flex;gap:6px}
+  .nav button{background:#0f1115;color:var(--ink);border:1px solid var(--line);border-radius:7px;width:34px;height:34px;font-size:16px;cursor:pointer}
+  .nav button:hover{border-color:var(--accent)}
+  .count{color:var(--ink2);font-size:12px;margin-left:auto}
+  .count b{color:var(--ink)}
+  .stage{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);height:calc(100vh - 56px)}
+  .pane{display:flex;flex-direction:column;min-width:0;background:var(--bg)}
+  .pane__h{display:flex;align-items:center;gap:8px;padding:8px 14px;background:var(--panel);border-bottom:1px solid var(--line);font-size:12px;color:var(--ink2)}
+  .pane__h b{color:var(--ink);font-size:13px}
+  .pane__h .tag{margin-left:auto;font-size:11px;padding:1px 8px;border-radius:999px;border:1px solid var(--line)}
+  .tag--flu{color:#7cc4ff;border-color:#23527c}
+  .tag--sos{color:#ffc08a;border-color:#7c5223}
+  .framewrap{flex:1;overflow:auto;display:flex;justify-content:center;background:#1b1e26}
+  iframe{border:0;background:#fff;width:100%;height:100%}
+  body.m .framewrap iframe{width:430px;height:100%;box-shadow:0 0 0 1px var(--line)}
+  .missing{margin:auto;color:var(--warn);font-size:13px;padding:20px;text-align:center}
+  a.open{color:var(--ink2);text-decoration:none;font-size:11px}
+  a.open:hover{color:var(--accent)}
+</style>
+</head>
+<body>
+  <div class="top">
+    <span class="brand"><span class="dot">⇄</span> Parity Lab</span>
+    <select id="pick" aria-label="Screen"></select>
+    <span class="nav"><button id="prev" title="Previous">‹</button><button id="next" title="Next">›</button></span>
+    <span class="seg" id="mode"><button data-m="d" class="on">Desktop</button><button data-m="m">Mobile</button></span>
+    <span class="count" id="count"></span>
+  </div>
+  <div class="stage">
+    <div class="pane">
+      <div class="pane__h"><b>Fluent</b> · Dynamics 365 <span class="tag tag--flu" id="pf"></span></div>
+      <div class="framewrap" id="wrapF"><iframe id="frameF" title="Fluent"></iframe></div>
+    </div>
+    <div class="pane">
+      <div class="pane__h"><b>SalesOS</b> · SalesOS <span class="tag tag--sos" id="ps"></span></div>
+      <div class="framewrap" id="wrapS"><iframe id="frameS" title="SalesOS"></iframe></div>
+    </div>
+  </div>
+
+<script>
+(function(){
+  'use strict';
+  var FLU='osiris-fluent-parity/screens/', SOS='osiris-salesforce/screens/';
+  // [group, label, fluentDesktop, salesosDesktop, fluentMobile|null, salesosMobile|null]
+  var PAIRS=[
+    ['Core CRM','Home','desktop-home','home','mobile-home','mobile-home'],
+    ['Core CRM','Dashboard','desktop-dashboard','dashboard','mobile-dashboard','mobile-dashboard'],
+    ['Core CRM','Leads','desktop-leads','leads','mobile-leads','mobile-leads'],
+    ['Core CRM','Lead · record','desktop-lead','lead-record','mobile-lead','mobile-lead'],
+    ['Core CRM','Contacts','desktop-contacts','contacts','mobile-contacts','mobile-contacts'],
+    ['Core CRM','Contact · record','desktop-contact','contact-record','mobile-contact','mobile-contact'],
+    ['Core CRM','Accounts','desktop-accounts','accounts','mobile-accounts','mobile-accounts'],
+    ['Core CRM','Account · record','desktop-account','account-record','mobile-account','mobile-account'],
+    ['Core CRM','Opportunities','desktop-opportunities','opportunities','mobile-opportunities','mobile-opportunities'],
+    ['Core CRM','Opportunity · record','desktop-opportunity','opportunity-record','mobile-record','mobile-opportunity'],
+    ['Core CRM','Opportunities · grid','desktop-grid','grid',null,null],
+    ['Sales','Quotes','desktop-quotes','quotes','mobile-quotes','mobile-quotes'],
+    ['Sales','Quote · record','desktop-quote','quote-record','mobile-quote','mobile-quote'],
+    ['Sales','Orders','desktop-orders','orders','mobile-orders','mobile-orders'],
+    ['Sales','Order · record','desktop-order','order-record','mobile-order','mobile-order'],
+    ['Sales','Forecasts','desktop-forecasts','forecasts','mobile-forecasts','mobile-forecasts'],
+    ['Sales','Tasks','desktop-tasks','tasks','mobile-tasks','mobile-tasks'],
+    ['Sales','Calls','desktop-calls','calls','mobile-calls','mobile-calls'],
+    ['Sales','Calendar','desktop-calendar','calendar','mobile-calendar','mobile-calendar'],
+    ['Sales','Sales accelerator','desktop-accelerator','accelerator','mobile-accelerator','mobile-accelerator'],
+    ['Sales','Resources','desktop-resources','resources','mobile-resources','mobile-resources'],
+    ['Sales','Price books','desktop-pricebooks','pricebooks','mobile-pricebooks','mobile-pricebooks'],
+    ['Sales','Price book · record','desktop-pricebook','pricebook-record',null,null],
+    ['Sales','Products','desktop-products','products','mobile-products','mobile-products'],
+    ['Sales','Product · record','desktop-product','product-record','mobile-product','mobile-product'],
+    ['Finance','Finance hub','desktop-finance','finance',null,null],
+    ['Finance','Invoices','desktop-invoices','invoices','mobile-invoices','mobile-invoices'],
+    ['Finance','Invoice · record','desktop-invoice','invoice-record','mobile-invoice','mobile-invoice'],
+    ['Finance','Estimates','desktop-estimates','estimates','mobile-estimates','mobile-estimates'],
+    ['Finance','Estimate · record','desktop-estimate','estimate-record','mobile-estimate','mobile-estimate'],
+    ['Finance','Expenses','desktop-expenses','expenses','mobile-expenses','mobile-expenses'],
+    ['Finance','Expense · record','desktop-expense','expense-record','mobile-expense','mobile-expense'],
+    ['Finance','Payments','desktop-payments','payments',null,null],
+    ['Finance','Recurring','desktop-recurring','recurring',null,null],
+    ['Finance','Recurring plan','desktop-recurring-plan','recurring-plan',null,null],
+    ['Finance','Financial reports','desktop-finreport','finreport',null,null],
+    ['Supply chain','Inventory','desktop-inventory','inventory','mobile-inventory','mobile-inventory'],
+    ['Supply chain','Suppliers','desktop-suppliers','suppliers','mobile-suppliers','mobile-suppliers'],
+    ['Supply chain','Supplier · record','desktop-supplier','supplier-record',null,null],
+    ['Supply chain','Purchase orders','desktop-purchaseorders','purchaseorders',null,null],
+    ['Supply chain','Purchase order · record','desktop-purchaseorder','purchaseorder-record',null,null],
+    ['Supply chain','Warehouse','desktop-warehouse','warehouse',null,null],
+    ['Supply chain','Dispatch','desktop-dispatch','dispatch',null,null],
+    ['Supply chain','Bookings','desktop-bookings','bookings','mobile-bookings','mobile-bookings'],
+    ['Operations','Projects','desktop-projects','projects',null,null],
+    ['Operations','Project · record','desktop-project','project-record',null,null],
+    ['Operations','Contracts','desktop-contracts','contracts',null,null],
+    ['Operations','Contract · record','desktop-contract','contract-record',null,null],
+    ['Operations','Assets','desktop-assets','assets',null,null],
+    ['Operations','Asset · record','desktop-asset','asset-record',null,null],
+    ['Service','Cases','desktop-cases','cases','mobile-cases','mobile-cases'],
+    ['Service','Case · record','desktop-case','case-record','mobile-case','mobile-case'],
+    ['Service','Knowledge','desktop-knowledge','knowledge','mobile-knowledge','mobile-knowledge'],
+    ['Service','Knowledge · record','desktop-knowledge-record','knowledge-record',null,null],
+    ['Service','Quick Text','desktop-quicktext','quicktext','mobile-quicktext','mobile-quicktext'],
+    ['Service','Quick Text · record','desktop-quicktext-record','quicktext-record',null,null],
+    ['Marketing','Marketing hub','desktop-marketinghub','marketing',null,null],
+    ['Marketing','Campaigns','desktop-campaigns','campaigns','mobile-campaigns','mobile-campaigns'],
+    ['Marketing','Campaign · record','desktop-campaign','campaign-record','mobile-campaign','mobile-campaign'],
+    ['Marketing','Outreach','desktop-outreach','outreach',null,null],
+    ['Marketing','Studio','desktop-studio','studio',null,null],
+    ['Marketing','List emails','desktop-listemails','listemails','mobile-listemails','mobile-listemails'],
+    ['Marketing','List email · record','desktop-listemail','listemail-record',null,null],
+    ['Analytics','Analytics','desktop-analytics','analytics',null,null],
+    ['Analytics','Reports','desktop-reports','reports',null,null],
+    ['Productivity','Inbox','desktop-inbox','inbox','mobile-inbox','mobile-inbox'],
+    ['Productivity','Templates','desktop-templates','templates',null,null],
+    ['Productivity','Automations','desktop-automations','automations',null,null],
+    ['Productivity','Copilot','desktop-copilot','copilot',null,null],
+    ['Productivity','Notifications','desktop-notifications','notifications',null,null],
+    ['Productivity','Search','desktop-search','search','mobile-search','mobile-search'],
+    ['Commerce','Store console','desktop-store','store',null,null],
+    ['Commerce','Product Curation','desktop-curation','curation',null,null],
+    ['Commerce','Content Manager','desktop-content-manager','content-manager',null,null],
+    ['Commerce','Experience Builder','desktop-experience-builder','experience-builder',null,null],
+    ['Commerce','Payment Links','desktop-payment-links','payment-links',null,null],
+    ['Commerce','Store Settings','desktop-store-settings','store-settings',null,null],
+    ['Settings & system','Settings','desktop-settings','settings','mobile-settings','mobile-settings'],
+    ['Settings & system','Profile','desktop-profile','profile',null,null],
+    ['Settings & system','Integrations','desktop-integrations','integrations',null,null],
+    ['Settings & system','Billing','desktop-billing','billing',null,null],
+    ['Settings & system','Team','desktop-team','team','mobile-team','mobile-team'],
+    ['Settings & system','Page not found (404)','desktop-404','notfound',null,null],
+    ['Settings & system','Error (500)','desktop-error','error',null,null],
+    ['Settings & system','Empty state','desktop-empty','empty',null,null],
+    ['Settings & system','Loading','desktop-loading','loading',null,null],
+    ['Auth','Sign in','login','login',null,null],
+    ['Auth','Create account','signup','signup',null,null],
+    ['Auth','Recover account','forgot-password','forgot-password',null,null],
+    ['Auth','Verify code','verify','verify',null,null],
+    ['Auth','Onboarding','onboarding','onboarding',null,null]
+  ];
+
+  var pick=document.getElementById('pick'), mode=document.getElementById('mode'),
+      frameF=document.getElementById('frameF'), frameS=document.getElementById('frameS'),
+      pf=document.getElementById('pf'), ps=document.getElementById('ps'), count=document.getElementById('count');
+  var cur=0, m='d';
+
+  // build grouped options
+  var lastG=null;
+  PAIRS.forEach(function(p,i){
+    if(p[0]!==lastG){ var og=document.createElement('optgroup'); og.label=p[0]; og.id='og'+i; pick.appendChild(og); lastG=p[0]; }
+    var o=document.createElement('option'); o.value=i; o.textContent=p[1];
+    pick.lastChild.appendChild(o);
+  });
+
+  function srcF(p){ var f=(m==='m')?p[4]:p[2]; return f?(FLU+f+'.html'):null; }
+  function srcS(p){ var s=(m==='m')?p[5]:p[3]; return s?(SOS+s+'.html'):null; }
+
+  function setPane(frame,wrapId,tag,src){
+    var wrap=document.getElementById(wrapId);
+    var old=wrap.querySelector('.missing'); if(old) old.remove();
+    if(src){ frame.style.display=''; frame.src=src; tag.textContent=src.split('/').pop(); }
+    else{ frame.style.display='none'; tag.textContent='— n/a in this kit'; var d=document.createElement('div'); d.className='missing'; d.textContent=(m==='m'?'No mobile screen in this kit':'Not applicable in this kit'); wrap.appendChild(d); }
+  }
+  function render(){
+    var p=PAIRS[cur];
+    setPane(frameF,'wrapF',pf,srcF(p));
+    setPane(frameS,'wrapS',ps,srcS(p));
+    pick.value=cur;
+    var both=PAIRS.filter(function(x){return (m==='m')?(x[4]&&x[5]):(x[2]&&x[3]);}).length;
+    count.innerHTML='<b>'+(cur+1)+'</b> / '+PAIRS.length+' · '+(m==='m'?'mobile':'desktop')+' pairs both kits: <b>'+both+'</b>';
+  }
+  pick.addEventListener('change',function(){ cur=+pick.value; render(); });
+  document.getElementById('prev').addEventListener('click',function(){ cur=(cur-1+PAIRS.length)%PAIRS.length; render(); });
+  document.getElementById('next').addEventListener('click',function(){ cur=(cur+1)%PAIRS.length; render(); });
+  mode.addEventListener('click',function(e){ var b=e.target.closest('button'); if(!b)return; m=b.dataset.m;
+    [].forEach.call(mode.children,function(x){x.classList.toggle('on',x===b);});
+    document.body.classList.toggle('m',m==='m'); render(); });
+  document.addEventListener('keydown',function(e){ if(e.key==='ArrowRight'){cur=(cur+1)%PAIRS.length;render();} else if(e.key==='ArrowLeft'){cur=(cur-1+PAIRS.length)%PAIRS.length;render();} });
+  render();
+})();
+</script>
+</body>
+</html>

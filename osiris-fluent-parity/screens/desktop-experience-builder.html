@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Experience Builder</title>
+<link rel="stylesheet" href="../tokens.css">
+<link rel="stylesheet" href="../base.css">
+<link rel="stylesheet" href="../components.css">
+<script src="../theme.js"></script>
+<link rel="stylesheet" href="../app.css">
+<script src="../app.js" defer></script>
+<style>
+  .cc{display:flex;flex-direction:column;flex:1;min-height:0}
+  .cc__bar{display:flex;align-items:center;gap:10px;padding:0 var(--s-5);height:48px;border-bottom:1px solid var(--stroke);background:var(--bg)}
+  .cc__store{display:flex;align-items:center;gap:8px;height:32px;padding:0 12px;border:1px solid var(--stroke-strong);border-radius:var(--r-sm);font-size:13px;color:var(--text);background:var(--bg)}
+  .cc__store .ico{width:14px;height:14px;color:var(--text-3)}
+  .cc__status{margin-left:auto;display:flex;align-items:center;gap:8px;font-size:13px;color:var(--text-2)}
+  .cc-sub{display:flex;gap:0;border-bottom:1px solid var(--stroke);padding:0 var(--s-5);background:var(--bg);overflow-x:auto}
+  .cc-sub__t{position:relative;display:inline-flex;align-items:center;gap:6px;height:40px;padding:0 14px;font-size:13px;color:var(--text-2);text-decoration:none;white-space:nowrap}
+  .cc-sub__t:hover{color:var(--text);text-decoration:none}
+  .cc-sub__t.is-active{color:var(--text);font-weight:var(--fw-semibold)}
+  .cc-sub__t.is-active::after{content:"";position:absolute;left:12px;right:12px;bottom:-1px;height:2px;background:var(--accent)}
+  .cc-sub__t .ico{width:15px;height:15px}
+  /* builder 3-col */
+  .eb{flex:1;display:grid;grid-template-columns:236px minmax(0,1fr) 264px;min-height:0;background:var(--shell)}
+  @media(max-width:980px){.eb{grid-template-columns:200px minmax(0,1fr)}.eb__props{display:none}}
+  .eb__panel{background:var(--bg);display:flex;flex-direction:column;min-height:0;overflow:auto}
+  .eb__palette{border-right:1px solid var(--stroke)}
+  .eb__props{border-left:1px solid var(--stroke)}
+  .eb__h{padding:12px 16px;font-size:12px;font-weight:var(--fw-semibold);color:var(--text-2);text-transform:uppercase;letter-spacing:.04em;border-bottom:1px solid var(--stroke)}
+  .eb__grp{padding:8px 0}
+  .eb__comp{display:flex;align-items:center;gap:10px;padding:9px 16px;font-size:13px;color:var(--text);cursor:grab}
+  .eb__comp:hover{background:var(--bg-hover)}
+  .eb__comp .ico{width:18px;height:18px;color:var(--text-2)}
+  .eb__drag{margin-left:auto;color:var(--text-3)}
+  /* canvas */
+  .eb__canvaswrap{overflow:auto;padding:24px;display:flex;justify-content:center}
+  .eb__device{display:flex;align-items:center;gap:8px;justify-content:center;margin-bottom:14px;font-size:12px;color:var(--text-2)}
+  .eb__canvas{width:100%;max-width:760px;background:var(--bg);border:1px solid var(--stroke);border-radius:var(--r-card);box-shadow:var(--depth-8);overflow:hidden}
+  .eb__sec{position:relative;padding:18px 22px;border-bottom:1px dashed var(--stroke)}
+  .eb__sec:last-child{border-bottom:0}
+  .eb__sec--sel{outline:2px solid var(--accent);outline-offset:-2px}
+  .eb__tag{position:absolute;top:6px;right:8px;font-size:11px;color:var(--accent);background:var(--accent-selected-bg);padding:1px 7px;border-radius:var(--r-pill)}
+  .eb__navbar{display:flex;align-items:center;gap:14px;font-size:13px}
+  .eb__navbar b{font-size:15px}
+  .eb__navbar span{color:var(--text-2)}
+  .eb__navbar .btn{margin-left:auto}
+  .eb__hero{height:130px;border-radius:var(--r-sm);background:linear-gradient(120deg,var(--accent),var(--accent-pressed));color:#fff;display:flex;flex-direction:column;justify-content:center;padding:0 22px;gap:8px}
+  .eb__hero h3{margin:0;font-size:22px}
+  .eb__hero p{margin:0;opacity:.9;font-size:13px}
+  .eb__cards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+  .eb__pc{border:1px solid var(--stroke);border-radius:var(--r-sm);overflow:hidden}
+  .eb__pcimg{height:64px;background:var(--shell)}
+  .eb__pcb{padding:8px 10px}
+  .eb__pcb b{display:block;font-size:13px}
+  .eb__pcb span{color:var(--text-2);font-size:12px}
+  .eb__cta{text-align:center;padding:6px 0}
+  /* props */
+  .eb__field{padding:12px 16px;border-bottom:1px solid var(--stroke)}
+  .eb__field label{display:block;font-size:12px;color:var(--text-2);margin-bottom:5px}
+  .eb__inp{width:100%;height:32px;border:1px solid var(--stroke-strong);border-radius:var(--r-sm);padding:0 10px;font-size:13px;background:var(--bg);color:var(--text)}
+  .eb__swatches{display:flex;gap:8px}
+  .eb__sw{width:24px;height:24px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px var(--stroke-strong);cursor:pointer}
+  .eb__sw--sel{box-shadow:0 0 0 2px var(--accent)}
+</style>
+</head>
+<body data-entity="builder">
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+<symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></symbol>
+<symbol id="i-settings" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 13.5a7.8 7.8 0 0 0 0-3l1.7-1.3-1.8-3.1-2 .8a7.6 7.6 0 0 0-2.6-1.5l-.3-2.1H7.6l-.3 2.1a7.6 7.6 0 0 0-2.6 1.5l-2-.8L.9 9.2l1.7 1.3a7.8 7.8 0 0 0 0 3L.9 14.8l1.8 3.1 2-.8a7.6 7.6 0 0 0 2.6 1.5l.3 2.1h3.8l.3-2.1a7.6 7.6 0 0 0 2.6-1.5l2 .8 1.8-3.1-1.7-1.3z"/></symbol>
+<symbol id="i-home" viewBox="0 0 24 24"><path d="M3.5 11.5L12 4l8.5 7.5"/><path d="M5.5 10v9.5h4.5v-6h4v6h4.5V10"/></symbol>
+<symbol id="i-chev-down" viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+<symbol id="i-save" viewBox="0 0 24 24"><path d="M5 4h11l3 3v13H5V4z"/><path d="M8 4v5h6V4M8 20v-6h8v6"/></symbol>
+<symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+<symbol id="i-drag" viewBox="0 0 24 24"><circle cx="9" cy="6" r="1.4" fill="currentColor" stroke="none"/><circle cx="15" cy="6" r="1.4" fill="currentColor" stroke="none"/><circle cx="9" cy="12" r="1.4" fill="currentColor" stroke="none"/><circle cx="15" cy="12" r="1.4" fill="currentColor" stroke="none"/><circle cx="9" cy="18" r="1.4" fill="currentColor" stroke="none"/><circle cx="15" cy="18" r="1.4" fill="currentColor" stroke="none"/></symbol>
+<symbol id="i-text" viewBox="0 0 24 24"><path d="M5 6h14M5 6v-.5M12 6v13M9 19h6"/></symbol>
+<symbol id="i-image" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="14" rx="2"/><circle cx="8.5" cy="10" r="1.6"/><path d="M5 17l4.5-4 3 2.5 3-3L19 16"/></symbol>
+<symbol id="i-grid2" viewBox="0 0 24 24"><rect x="3.5" y="4" width="7" height="7" rx="1"/><rect x="13.5" y="4" width="7" height="7" rx="1"/><rect x="3.5" y="13" width="7" height="7" rx="1"/><rect x="13.5" y="13" width="7" height="7" rx="1"/></symbol>
+<symbol id="i-button" viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="8" rx="4"/><path d="M8 12h8"/></symbol>
+<symbol id="i-banner" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="9" rx="2"/><path d="M3 19h18"/></symbol>
+<symbol id="i-dashboard" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7" height="7" rx="1.2"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.2"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.2"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.2"/></symbol>
+<symbol id="i-rocket" viewBox="0 0 24 24"><path d="M12 3c2.8 0 5.5 2.8 5.5 6.6 0 2-.9 4-2.8 5.9l-2.7 1.8-2.7-1.8C7.4 13.6 6.5 11.6 6.5 9.6 6.5 5.8 9.2 3 12 3z"/><circle cx="12" cy="9" r="1.6"/><path d="M9 16l-2.5 3M15 16l2.5 3"/></symbol>
+<symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 9.5h17M8 3v4M16 3v4"/></symbol>
+<symbol id="i-tasks" viewBox="0 0 24 24"><path d="M10 7h10M10 12h10M10 17h10"/><path d="M4 6.5l1.3 1.3L7.5 5.5M4 16.5l1.3 1.3L7.5 15.5"/></symbol>
+<symbol id="i-phone" viewBox="0 0 24 24"><path d="M5.5 4h3.2l1.5 4-2.1 1.5a12.5 12.5 0 0 0 5.9 5.9l1.5-2.1 4 1.5v3.2a1.8 1.8 0 0 1-1.9 1.8A15.5 15.5 0 0 1 3.7 5.9 1.8 1.8 0 0 1 5.5 4z"/></symbol>
+<symbol id="i-leads" viewBox="0 0 24 24"><circle cx="8.5" cy="8.5" r="3"/><path d="M3 19c0-3 2.5-5.2 5.5-5.2S14 16 14 19"/><path d="M15.5 6.5a3 3 0 0 1 0 6M17.5 19c0-2.2-1.1-3.9-2.8-4.8"/></symbol>
+<symbol id="i-opportunities" viewBox="0 0 24 24"><path d="M4 8l3.2 3L12 5l4.8 6L20 8l-1.4 9.5H5.4L4 8z"/><path d="M5.4 17.5h13.2"/></symbol>
+<symbol id="i-forecast" viewBox="0 0 24 24"><path d="M4 17l5-5 3 3 7-7"/><path d="M15.5 8H20v4.5"/></symbol>
+<symbol id="i-contacts" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="11" r="2.3"/><path d="M5.5 16.4c.6-1.6 2-2.5 3.5-2.5s2.9.9 3.5 2.5M15.5 9.5H19M15.5 12.5H19M15.5 15.5h2.5"/></symbol>
+<symbol id="i-accounts" viewBox="0 0 24 24"><path d="M5 20.5V5a1 1 0 0 1 1-1h7a1 1 0 0 1 1 1v15.5M14 20.5V9h4.5a1 1 0 0 1 1 1v10.5M3.5 20.5h17"/><path d="M7.5 8h2.5M7.5 11.5h2.5M7.5 15h2.5M16.5 12.5h1M16.5 16h1"/></symbol>
+<symbol id="i-resources" viewBox="0 0 24 24"><path d="M4 5.2A2 2 0 0 1 6 3.2h6v16.6H6a2 2 0 0 0-2 2V5.2z"/><path d="M20 5.2a2 2 0 0 0-2-2h-6v16.6h6a2 2 0 0 1 2 2V5.2z"/></symbol>
+<symbol id="i-quote" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h4"/></symbol>
+<symbol id="i-order" viewBox="0 0 24 24"><path d="M6.5 7h11l-1 12.5H7.5L6.5 7z"/><path d="M9 7V5.5a3 3 0 0 1 6 0V7"/></symbol>
+<symbol id="i-invoice" viewBox="0 0 24 24"><path d="M6 3h12v18l-2-1.4L14 21l-2-1.4L10 21l-2-1.4L6 21V3z"/><path d="M9 8h6M9 12h6"/></symbol>
+<symbol id="i-product" viewBox="0 0 24 24"><path d="M12 3l8 4-8 4-8-4 8-4z"/><path d="M4 7v10l8 4 8-4V7M12 11v10"/></symbol>
+<symbol id="i-case" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5.5A2.5 2.5 0 0 1 10.5 3h3A2.5 2.5 0 0 1 16 5.5V7"/></symbol>
+<symbol id="i-store" viewBox="0 0 24 24"><path d="M4 9.5V20h16V9.5"/><path d="M3 4h18l1 5.5a3 3 0 0 1-6 0 3 3 0 0 1-6 0 3 3 0 0 1-6 0L3 4z"/><path d="M9.5 20v-5h5v5"/></symbol>
+<symbol id="i-curation" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/><circle cx="19" cy="18" r="2.2"/></symbol>
+<symbol id="i-content" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M4 9h16M8 13h8M8 16h5"/></symbol>
+<symbol id="i-builder" viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="15" rx="2"/><path d="M9 4.5v15M3.5 9.5h17"/></symbol>
+<symbol id="i-pay" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M3 10h18M7 14h4"/></symbol>
+</svg>
+
+<div class="app" id="app">
+  <div class="banner">
+    <span>Welcome to Business Suite! You have 30 days left in your free trial.</span>
+    <button class="btn btn--subtle btn--sm banner__cta">Compare plans</button>
+  </div>
+
+  <nav class="nav">
+    <div class="nav__top"><button class="btn btn--icon" id="hamburger" aria-label="Collapse"><svg class="ico"><use href="#i-menu"/></svg></button><a class="btn btn--icon" href="desktop-settings.html" aria-label="Settings"><svg class="ico"><use href="#i-settings"/></svg></a></div>
+    <div class="nav__group"><div class="nav__group-title">My work</div>
+      <a class="nav__item" href="desktop-home.html"><svg class="ico"><use href="#i-home"/></svg><span>Home</span></a>
+      <a class="nav__item" href="desktop-dashboard.html"><svg class="ico"><use href="#i-dashboard"/></svg><span>Dashboard</span></a>
+      <a class="nav__item" href="desktop-accelerator.html"><svg class="ico"><use href="#i-rocket"/></svg><span>Sales accelerator</span></a>
+    </div>
+    <div class="nav__group"><div class="nav__group-title">Activities</div>
+      <a class="nav__item" href="desktop-calendar.html"><svg class="ico"><use href="#i-calendar"/></svg><span>Calendar</span></a>
+      <a class="nav__item" href="desktop-tasks.html"><svg class="ico"><use href="#i-tasks"/></svg><span>Tasks</span></a>
+      <a class="nav__item" href="desktop-calls.html"><svg class="ico"><use href="#i-phone"/></svg><span>Calls</span></a>
+    </div>
+    <div class="nav__group"><div class="nav__group-title">Pipeline</div>
+      <a class="nav__item" href="desktop-leads.html"><svg class="ico"><use href="#i-leads"/></svg><span>Leads</span></a>
+      <a class="nav__item" href="desktop-grid.html"><svg class="ico"><use href="#i-opportunities"/></svg><span>Opportunities</span></a>
+      <a class="nav__item" href="desktop-forecasts.html"><svg class="ico"><use href="#i-forecast"/></svg><span>Forecasts</span></a>
+    </div>
+    <div class="nav__group"><div class="nav__group-title">Customers</div>
+      <a class="nav__item" href="desktop-contacts.html"><svg class="ico"><use href="#i-contacts"/></svg><span>Contacts</span></a>
+      <a class="nav__item" href="desktop-accounts.html"><svg class="ico"><use href="#i-accounts"/></svg><span>Accounts</span></a>
+    </div>
+    <div class="nav__group"><div class="nav__group-title">Collateral</div>
+      <a class="nav__item" href="desktop-quotes.html"><svg class="ico"><use href="#i-quote"/></svg><span>Quotes</span></a>
+      <a class="nav__item" href="desktop-orders.html"><svg class="ico"><use href="#i-order"/></svg><span>Orders</span></a>
+      <a class="nav__item" href="desktop-invoices.html"><svg class="ico"><use href="#i-invoice"/></svg><span>Invoices</span></a>
+      <a class="nav__item" href="desktop-products.html"><svg class="ico"><use href="#i-product"/></svg><span>Products</span></a>
+    </div>
+    <div class="nav__group"><div class="nav__group-title">Commerce</div>
+      <a class="nav__item nav__item--active" href="desktop-store.html"><svg class="ico"><use href="#i-store"/></svg><span>Store</span></a>
+    </div>
+    <div class="nav__group"><div class="nav__group-title">Service</div>
+      <a class="nav__item" href="desktop-cases.html"><svg class="ico"><use href="#i-case"/></svg><span>Cases</span></a>
+    </div>
+    <div class="nav__group"><div class="nav__group-title">Learn</div>
+      <a class="nav__item" href="desktop-resources.html"><svg class="ico"><use href="#i-resources"/></svg><span>Resources</span></a>
+    </div>
+  </nav>
+
+  <div class="app__content">
+    <div class="cmdbar">
+      <button class="btn btn--subtle"><svg class="ico"><use href="#i-eye"/></svg> Preview</button>
+      <button class="btn btn--subtle">Desktop <svg class="ico ico--sm"><use href="#i-chev-down"/></svg></button>
+      <span class="cmdbar__spacer"></span>
+      <button class="btn btn--subtle"><svg class="ico"><use href="#i-save"/></svg> Save draft</button>
+      <button class="btn btn--primary">Publish</button>
+    </div>
+
+    <!-- ===== Store console ===== -->
+    <div class="cc">
+      <div class="cc__bar">
+        <div class="cc__store"><svg class="ico"><use href="#i-store"/></svg> Osiris Coffee Equipment Co. <svg class="ico"><use href="#i-chev-down"/></svg></div>
+        <div class="cc__status">Administrator: Nguyen Tam · CA$ · Editing: Home</div>
+      </div>
+      <nav class="cc-sub">
+        <a class="cc-sub__t" href="desktop-store.html"><svg class="ico"><use href="#i-home"/></svg> Store</a>
+        <a class="cc-sub__t" href="desktop-products.html"><svg class="ico"><use href="#i-product"/></svg> Products</a>
+        <a class="cc-sub__t" href="desktop-curation.html"><svg class="ico"><use href="#i-curation"/></svg> Product Curation</a>
+        <a class="cc-sub__t" href="desktop-content-manager.html"><svg class="ico"><use href="#i-content"/></svg> Content Manager</a>
+        <a class="cc-sub__t is-active" href="desktop-experience-builder.html"><svg class="ico"><use href="#i-builder"/></svg> Experience Builder</a>
+        <a class="cc-sub__t" href="desktop-payment-links.html"><svg class="ico"><use href="#i-pay"/></svg> Payment Links</a>
+        <a class="cc-sub__t" href="desktop-store-settings.html"><svg class="ico"><use href="#i-settings"/></svg> Store Settings</a>
+      </nav>
+
+      <!-- 3-column builder -->
+      <div class="eb">
+        <!-- PALETTE -->
+        <aside class="eb__panel eb__palette">
+          <div class="eb__h">Components</div>
+          <div class="eb__grp">
+            <div class="eb__comp" draggable="true"><svg class="ico"><use href="#i-banner"/></svg> Hero banner <svg class="ico eb__drag"><use href="#i-drag"/></svg></div>
+            <div class="eb__comp" draggable="true"><svg class="ico"><use href="#i-text"/></svg> Rich text <svg class="ico eb__drag"><use href="#i-drag"/></svg></div>
+            <div class="eb__comp" draggable="true"><svg class="ico"><use href="#i-image"/></svg> Image <svg class="ico eb__drag"><use href="#i-drag"/></svg></div>
+            <div class="eb__comp" draggable="true"><svg class="ico"><use href="#i-grid2"/></svg> Product grid <svg class="ico eb__drag"><use href="#i-drag"/></svg></div>
+            <div class="eb__comp" draggable="true"><svg class="ico"><use href="#i-button"/></svg> Button <svg class="ico eb__drag"><use href="#i-drag"/></svg></div>
+            <div class="eb__comp" draggable="true"><svg class="ico"><use href="#i-product"/></svg> Featured product <svg class="ico eb__drag"><use href="#i-drag"/></svg></div>
+          </div>
+          <div class="eb__h">Layout</div>
+          <div class="eb__grp">
+            <div class="eb__comp" draggable="true"><svg class="ico"><use href="#i-grid2"/></svg> Columns <svg class="ico eb__drag"><use href="#i-drag"/></svg></div>
+            <div class="eb__comp" draggable="true"><svg class="ico"><use href="#i-content"/></svg> Section <svg class="ico eb__drag"><use href="#i-drag"/></svg></div>
+          </div>
+        </aside>
+
+        <!-- CANVAS -->
+        <div class="eb__canvaswrap">
+          <div>
+            <div class="eb__device"><svg class="ico ico--sm"><use href="#i-eye"/></svg> Desktop · 1280px · store.osiris.one / Home</div>
+            <div class="eb__canvas">
+              <div class="eb__sec">
+                <span class="eb__tag">Navbar</span>
+                <div class="eb__navbar"><b>Osiris</b><span>Espresso</span><span>Grinders</span><span>Brewers</span><span>Parts</span><button class="btn btn--outline btn--sm">Cart · 0</button></div>
+              </div>
+              <div class="eb__sec eb__sec--sel">
+                <span class="eb__tag">Hero banner · selected</span>
+                <div class="eb__hero">
+                  <h3>Commercial-grade coffee, built to last.</h3>
+                  <p>Wholesale espresso machines, grinders &amp; brewers — two-year warranty, next-day parts.</p>
+                  <button class="btn btn--sm" style="align-self:flex-start;background:#fff;color:var(--accent)">Shop equipment</button>
+                </div>
+              </div>
+              <div class="eb__sec">
+                <span class="eb__tag">Product grid</span>
+                <div class="eb__cards">
+                  <div class="eb__pc"><div class="eb__pcimg"></div><div class="eb__pcb"><b>Café Lite Espresso</b><span>CA$1,499.00</span></div></div>
+                  <div class="eb__pc"><div class="eb__pcimg"></div><div class="eb__pcb"><b>Airpot Duo Maker</b><span>CA$894.00</span></div></div>
+                  <div class="eb__pc"><div class="eb__pcimg"></div><div class="eb__pcb"><b>Burr Grinder Pro 64</b><span>CA$649.00</span></div></div>
+                </div>
+              </div>
+              <div class="eb__sec">
+                <span class="eb__tag">Button</span>
+                <div class="eb__cta"><button class="btn btn--primary">View full catalog</button></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- PROPERTIES -->
+        <aside class="eb__panel eb__props">
+          <div class="eb__h">Hero banner</div>
+          <div class="eb__field">
+            <label>Heading</label>
+            <input class="eb__inp" value="Commercial-grade coffee, built to last.">
+          </div>
+          <div class="eb__field">
+            <label>Subheading</label>
+            <input class="eb__inp" value="Wholesale espresso machines, grinders & brewers.">
+          </div>
+          <div class="eb__field">
+            <label>Button label</label>
+            <input class="eb__inp" value="Shop equipment">
+          </div>
+          <div class="eb__field">
+            <label>Button link</label>
+            <input class="eb__inp" value="/collections/equipment">
+          </div>
+          <div class="eb__field">
+            <label>Background</label>
+            <div class="eb__swatches">
+              <span class="eb__sw eb__sw--sel" style="background:var(--accent)"></span>
+              <span class="eb__sw" style="background:#1f2937"></span>
+              <span class="eb__sw" style="background:#7a4a1f"></span>
+              <span class="eb__sw" style="background:#0b6a0b"></span>
+            </div>
+          </div>
+          <div class="eb__field">
+            <label>Alignment</label>
+            <div class="tabs" style="border-bottom:0;padding:0">
+              <button class="tab tab--active">Left</button>
+              <button class="tab">Center</button>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  document.getElementById('hamburger').addEventListener('click', () =>
+    document.getElementById('app').classList.toggle('app--collapsed'));
+</script>
+</body>
+</html>

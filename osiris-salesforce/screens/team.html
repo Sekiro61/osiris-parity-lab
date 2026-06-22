@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Team | SalesOS</title>
+<link rel="stylesheet" href="../slds.css">
+<script src="../sf.js" defer></script>
+</head>
+<body data-app="sales" data-tab="Team">
+<div id="sf-main" class="sf-main">
+
+  <!-- seats summary -->
+  <div class="sf-card" style="display:flex;align-items:center;gap:16px;max-width:380px;padding:14px 16px;margin-bottom:14px">
+    <span class="sf-objicon sf-objicon--lg sf-objicon--contact" style="width:2.4rem;height:2.4rem"><svg class="i" viewBox="0 0 24 24" style="width:1.4rem;height:1.4rem"><circle cx="9" cy="8.5" r="2.6"/><path d="M3.8 18c0-2.7 2.3-4.3 5.2-4.3s5.2 1.6 5.2 4.3"/><circle cx="16.6" cy="9" r="2"/><path d="M16 13.9c2.4.2 4.2 1.7 4.2 4.1"/></svg></span>
+    <div>
+      <div style="font-size:12px;color:var(--sf-text-weakest)">Seats used</div>
+      <div style="font-size:22px;font-weight:600;line-height:1.1">8 <span style="font-size:14px;font-weight:400;color:var(--sf-text-weak)">of 12</span></div>
+      <div style="font-size:12px;color:var(--sf-text-weak)">4 seats remaining on your plan</div>
+    </div>
+  </div>
+
+  <div class="sf-card">
+    <div class="sf-listhead" style="border:0;border-bottom:1px solid var(--sf-border);border-radius:0">
+      <span class="sf-objicon sf-objicon--lg sf-objicon--contact"><svg class="i" viewBox="0 0 24 24"><circle cx="9" cy="8.5" r="2.6"/><path d="M3.8 18c0-2.7 2.3-4.3 5.2-4.3s5.2 1.6 5.2 4.3"/><circle cx="16.6" cy="9" r="2"/><path d="M16 13.9c2.4.2 4.2 1.7 4.2 4.1"/></svg></span>
+      <div><div class="sf-pagehead__eyebrow">Team</div>
+        <div class="sf-listhead__view">Active Members <svg class="i" viewBox="0 0 24 24" style="width:14px;height:14px"><path d="M5 9l7 7 7-7"/></svg></div></div>
+      <div class="sf-listtools">
+        <button class="sf-btn">Invite User</button>
+        <button class="sf-btn">Resend Invite</button>
+        <button class="sf-btn">Remove</button>
+      </div>
+    </div>
+    <div style="display:flex;align-items:center;gap:8px;padding:7px 14px;border-bottom:1px solid var(--sf-border)">
+      <span class="sf-listhead__meta">8 members • Updated a few seconds ago</span>
+      <span class="sf-search-list" style="margin-left:auto"><svg class="i" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M20 20l-4.4-4.4"/></svg><input data-list-search placeholder="Search this list..."></span>
+      <button class="sf-btn sf-btn--icon">⚙</button>
+      <button class="sf-btn sf-btn--icon">⟳</button>
+      <button class="sf-btn sf-btn--icon">▦</button>
+      <button class="sf-btn sf-btn--icon">⌕</button>
+    </div>
+    <div style="overflow:auto">
+      <table class="sf-table">
+        <thead><tr>
+          <th class="sf-check"><span class="sf-cbx"></span></th>
+          <th>Name <svg class="i caret" viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></svg></th>
+          <th>Role <svg class="i caret" viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></svg></th>
+          <th>Email <svg class="i caret" viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></svg></th>
+          <th>Status <svg class="i caret" viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></svg></th>
+          <th>Last Active <svg class="i caret" viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></svg></th>
+          <th class="sf-check"></th>
+        </tr></thead>
+        <tbody>
+          <tr><td class="sf-check"><span class="sf-cbx"></span></td><td><a href="#">Nguyen Tam</a></td><td>Owner</td><td>nguyen.tam@osiris.one</td><td><span style="background:#dff3df;color:#0b6a0b;border-radius:999px;padding:2px 9px;font-size:11px;font-weight:600">Active</span></td><td>2 minutes ago</td><td class="sf-rowmenu">▾</td></tr>
+          <tr><td class="sf-check"><span class="sf-cbx"></span></td><td><a href="#">Ismail Günaydin</a></td><td>Admin</td><td>ismail.gunaydin@osiris.one</td><td><span style="background:#dff3df;color:#0b6a0b;border-radius:999px;padding:2px 9px;font-size:11px;font-weight:600">Active</span></td><td>1 hour ago</td><td class="sf-rowmenu">▾</td></tr>
+          <tr><td class="sf-check"><span class="sf-cbx"></span></td><td><a href="#">Priya Nair</a></td><td>Admin</td><td>priya.nair@osiris.one</td><td><span style="background:#dff3df;color:#0b6a0b;border-radius:999px;padding:2px 9px;font-size:11px;font-weight:600">Active</span></td><td>Today, 09:14</td><td class="sf-rowmenu">▾</td></tr>
+          <tr><td class="sf-check"><span class="sf-cbx"></span></td><td><a href="#">Mei Lin Chen</a></td><td>Member</td><td>mei.chen@osiris.one</td><td><span style="background:#dff3df;color:#0b6a0b;border-radius:999px;padding:2px 9px;font-size:11px;font-weight:600">Active</span></td><td>Yesterday</td><td class="sf-rowmenu">▾</td></tr>
+          <tr><td class="sf-check"><span class="sf-cbx"></span></td><td><a href="#">Lukas Fischer</a></td><td>Member</td><td>lukas.fischer@osiris.one</td><td><span style="background:#dff3df;color:#0b6a0b;border-radius:999px;padding:2px 9px;font-size:11px;font-weight:600">Active</span></td><td>2 days ago</td><td class="sf-rowmenu">▾</td></tr>
+          <tr><td class="sf-check"><span class="sf-cbx"></span></td><td><a href="#">Sofia Romano</a></td><td>Member</td><td>sofia.romano@osiris.one</td><td><span style="background:var(--sf-row-hover);color:var(--sf-text-weak);border-radius:999px;padding:2px 9px;font-size:11px;font-weight:600">Invited</span></td><td>—</td><td class="sf-rowmenu">▾</td></tr>
+          <tr><td class="sf-check"><span class="sf-cbx"></span></td><td><a href="#">Jamal Bradford</a></td><td>Member</td><td>jamal.bradford@osiris.one</td><td><span style="background:#dff3df;color:#0b6a0b;border-radius:999px;padding:2px 9px;font-size:11px;font-weight:600">Active</span></td><td>4 days ago</td><td class="sf-rowmenu">▾</td></tr>
+          <tr><td class="sf-check"><span class="sf-cbx"></span></td><td><a href="#">Hannah Whitfield</a></td><td>Member</td><td>hannah.whitfield@osiris.one</td><td><span style="background:var(--sf-row-hover);color:var(--sf-text-weak);border-radius:999px;padding:2px 9px;font-size:11px;font-weight:600">Invited</span></td><td>—</td><td class="sf-rowmenu">▾</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+</div>
+</body>
+</html>

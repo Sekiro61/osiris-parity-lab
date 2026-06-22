@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>INV-1001 | Invoice | SalesOS</title>
+<link rel="stylesheet" href="../slds.css">
+<script src="../sf.js" defer></script>
+</head>
+<body data-app="sales" data-tab="Invoices">
+<div id="sf-main" class="sf-main">
+  <div class="sf-highlights">
+    <span class="sf-objicon sf-objicon--lg sf-objicon--invoice"><svg class="i" viewBox="0 0 24 24"><path d="M6 3h12v18l-2-1.4L14 21l-2-1.4L10 21l-2-1.4L6 21V3z"/><path d="M9 8h6M9 12h6"/></svg></span>
+    <div class="sf-highlights__main"><div class="sf-highlights__eyebrow">Invoice</div><div class="sf-highlights__title">INV-1001</div></div>
+    <div class="sf-highlights__actions"><button class="sf-btn">Edit</button><button class="sf-btn">Send Invoice</button><button class="sf-btn sf-btn--icon"><svg class="i" viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></svg></button></div>
+  </div>
+  <div style="display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:12px;align-items:start">
+    <div class="sf-card" style="padding:4px 16px 12px">
+      <div class="sf-section" style="border-bottom:0"><div class="sf-section__h">Details</div>
+        <div class="sf-field"><div class="sf-field__label">Invoice Number</div><div class="sf-field__val">INV-1001</div></div>
+        <div class="sf-field"><div class="sf-field__label">Account</div><div class="sf-field__val"><a href="account-record.html">Trey Research</a></div></div>
+        <div class="sf-field"><div class="sf-field__label">Status</div><div class="sf-field__val">Open</div></div>
+        <div class="sf-field"><div class="sf-field__label">Amount</div><div class="sf-field__val">CA$77,500.00</div></div>
+        <div class="sf-field"><div class="sf-field__label">Invoice Date</div><div class="sf-field__val">15/06/2026</div></div>
+        <div class="sf-field"><div class="sf-field__label">Due Date</div><div class="sf-field__val">15/07/2026</div></div>
+      </div>
+    </div>
+    <section class="sf-card"><div class="sf-card__head"><span class="sf-card__title">Line Items <span class="sf-card__count">(2)</span></span></div>
+      <div style="padding:4px 0">
+        <div class="sf-rl__item" style="padding:8px 14px"><span>Café A-100 Automatic × 5</span><span style="margin-left:auto">CA$77,500.00</span></div>
+        <div class="sf-rl__item" style="padding:8px 14px;border-bottom:0"><span>Shipping</span><span style="margin-left:auto">CA$0.00</span></div>
+      </div>
+    </section>
+  </div>
+</div>
+</body>
+</html>

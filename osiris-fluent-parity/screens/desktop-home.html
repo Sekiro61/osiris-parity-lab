@@ -1,0 +1,511 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Home</title>
+<link rel="stylesheet" href="../tokens.css">
+<link rel="stylesheet" href="../base.css">
+<link rel="stylesheet" href="../components.css">
+<link rel="stylesheet" href="../home.css">
+<script src="../theme.js"></script>
+<link rel="stylesheet" href="../app.css">
+<script src="../app.js" defer></script>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+<symbol id="i-home" viewBox="0 0 24 24"><path d="M3.5 11.5L12 4l8.5 7.5"/><path d="M5.5 10v9.5h4.5v-6h4v6h4.5V10"/></symbol>
+<symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></symbol>
+<symbol id="i-chev-down" viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></symbol>
+<symbol id="i-chev-right" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+<symbol id="i-pencil" viewBox="0 0 24 24"><path d="M4 20h4l10-10-4-4L4 16v4z"/><path d="M13.5 6.5l4 4"/></symbol>
+<symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M20 20l-4.4-4.4"/></symbol>
+<symbol id="i-more" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></symbol>
+<symbol id="i-refresh" viewBox="0 0 24 24"><path d="M4.5 12a7.5 7.5 0 0 1 12.9-5.2L20 9M20 3.5V9h-5.5"/><path d="M19.5 12a7.5 7.5 0 0 1-12.9 5.2L4 15M4 20.5V15h5.5"/></symbol>
+<symbol id="i-share" viewBox="0 0 24 24"><circle cx="6" cy="12" r="2.4"/><circle cx="18" cy="6" r="2.4"/><circle cx="18" cy="18" r="2.4"/><path d="M8.1 10.9l7.8-3.7M8.1 13.1l7.8 3.7"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 6.5"/></symbol>
+<symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+<symbol id="i-dashboard" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7" height="7" rx="1.2"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.2"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.2"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.2"/></symbol>
+<symbol id="i-rocket" viewBox="0 0 24 24"><path d="M12 3c2.8 0 5.5 2.8 5.5 6.6 0 2-.9 4-2.8 5.9l-2.7 1.8-2.7-1.8C7.4 13.6 6.5 11.6 6.5 9.6 6.5 5.8 9.2 3 12 3z"/><circle cx="12" cy="9" r="1.6"/><path d="M9 16l-2.5 3M15 16l2.5 3"/></symbol>
+<symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 9.5h17M8 3v4M16 3v4"/></symbol>
+<symbol id="i-tasks" viewBox="0 0 24 24"><path d="M10 7h10M10 12h10M10 17h10"/><path d="M4 6.5l1.3 1.3L7.5 5.5M4 16.5l1.3 1.3L7.5 15.5"/></symbol>
+<symbol id="i-phone" viewBox="0 0 24 24"><path d="M5.5 4h3.2l1.5 4-2.1 1.5a12.5 12.5 0 0 0 5.9 5.9l1.5-2.1 4 1.5v3.2a1.8 1.8 0 0 1-1.9 1.8A15.5 15.5 0 0 1 3.7 5.9 1.8 1.8 0 0 1 5.5 4z"/></symbol>
+<symbol id="i-leads" viewBox="0 0 24 24"><circle cx="8.5" cy="8.5" r="3"/><path d="M3 19c0-3 2.5-5.2 5.5-5.2S14 16 14 19"/><path d="M15.5 6.5a3 3 0 0 1 0 6M17.5 19c0-2.2-1.1-3.9-2.8-4.8"/></symbol>
+<symbol id="i-opportunities" viewBox="0 0 24 24"><path d="M4 8l3.2 3L12 5l4.8 6L20 8l-1.4 9.5H5.4L4 8z"/><path d="M5.4 17.5h13.2"/></symbol>
+<symbol id="i-forecast" viewBox="0 0 24 24"><path d="M4 17l5-5 3 3 7-7"/><path d="M15.5 8H20v4.5"/></symbol>
+<symbol id="i-contacts" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="11" r="2.3"/><path d="M5.5 16.4c.6-1.6 2-2.5 3.5-2.5s2.9.9 3.5 2.5M15.5 9.5H19M15.5 12.5H19M15.5 15.5h2.5"/></symbol>
+<symbol id="i-accounts" viewBox="0 0 24 24"><path d="M5 20.5V5a1 1 0 0 1 1-1h7a1 1 0 0 1 1 1v15.5M14 20.5V9h4.5a1 1 0 0 1 1 1v10.5M3.5 20.5h17"/><path d="M7.5 8h2.5M7.5 11.5h2.5M7.5 15h2.5M16.5 12.5h1M16.5 16h1"/></symbol>
+<symbol id="i-resources" viewBox="0 0 24 24"><path d="M4 5.2A2 2 0 0 1 6 3.2h6v16.6H6a2 2 0 0 0-2 2V5.2z"/><path d="M20 5.2a2 2 0 0 0-2-2h-6v16.6h6a2 2 0 0 1 2 2V5.2z"/></symbol>
+<symbol id="i-crown" viewBox="0 0 24 24"><path d="M4 18h16M4 18l-1.5-9 5 4 4.5-7 4.5 7 5-4L20 18"/></symbol>
+<symbol id="i-report" viewBox="0 0 24 24"><rect x="4" y="3.5" width="16" height="17" rx="2"/><path d="M8 13v4M12 9v8M16 11v6"/></symbol>
+<symbol id="i-person" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c0-3.5 3-6 7-6s7 2.5 7 6"/></symbol>
+<symbol id="i-settings" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5 5l2.1 2.1M16.9 16.9 19 19M19 5l-2.1 2.1M7.1 16.9 5 19"/></symbol>
+<symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3z"/></symbol>
+<symbol id="i-events" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 9.5h17M8 3v4M16 3v4M8.5 14h2M13.5 14h2"/></symbol>
+<symbol id="i-cases" viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="11.5" rx="2"/><path d="M8 8V6.2A2.2 2.2 0 0 1 10.2 4h3.6A2.2 2.2 0 0 1 16 6.2V8"/><path d="M12 12v3"/></symbol>
+<symbol id="i-quote" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h4"/></symbol>
+<symbol id="i-order" viewBox="0 0 24 24"><path d="M6.5 7h11l-1 12.5H7.5L6.5 7z"/><path d="M9 7V5.5a3 3 0 0 1 6 0V7"/></symbol>
+<symbol id="i-invoice" viewBox="0 0 24 24"><path d="M6 3h12v18l-2-1.4L14 21l-2-1.4L10 21l-2-1.4L6 21V3z"/><path d="M9 8h6M9 12h6"/></symbol>
+<symbol id="i-product" viewBox="0 0 24 24"><path d="M12 3l8 4-8 4-8-4 8-4z"/><path d="M4 7v10l8 4 8-4V7M12 11v10"/></symbol>
+<symbol id="i-case" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5.5A2.5 2.5 0 0 1 10.5 3h3A2.5 2.5 0 0 1 16 5.5V7"/></symbol>
+</svg>
+
+<div class="app" id="app">
+  <div class="banner">
+    <span>Welcome to Business Suite! You have 30 days left in your free trial.</span>
+    <button class="btn btn--subtle btn--sm banner__cta">Compare plans</button>
+  </div>
+
+  <nav class="nav">
+    <div class="nav__top"><button class="btn btn--icon" id="hamburger" aria-label="Collapse"><svg class="ico"><use href="#i-menu"/></svg></button><a class="btn btn--icon" href="desktop-settings.html" aria-label="Settings"><svg class="ico"><use href="#i-settings"/></svg></a></div>
+    <div class="nav__group"><div class="nav__group-title">My work</div>
+      <a class="nav__item nav__item--active" href="desktop-home.html"><svg class="ico"><use href="#i-home"/></svg><span>Home</span></a>
+      <a class="nav__item" href="desktop-dashboard.html"><svg class="ico"><use href="#i-dashboard"/></svg><span>Dashboard</span></a>
+      <a class="nav__item" href="desktop-accelerator.html"><svg class="ico"><use href="#i-rocket"/></svg><span>Sales accelerator</span></a>
+    </div>
+    <div class="nav__group"><div class="nav__group-title">Activities</div>
+      <a class="nav__item" href="desktop-calendar.html"><svg class="ico"><use href="#i-calendar"/></svg><span>Calendar</span></a>
+      <a class="nav__item" href="desktop-tasks.html"><svg class="ico"><use href="#i-tasks"/></svg><span>Tasks</span></a>
+      <a class="nav__item" href="desktop-calls.html"><svg class="ico"><use href="#i-phone"/></svg><span>Calls</span></a>
+    </div>
+    <div class="nav__group"><div class="nav__group-title">Pipeline</div>
+      <a class="nav__item" href="desktop-leads.html"><svg class="ico"><use href="#i-leads"/></svg><span>Leads</span></a>
+      <a class="nav__item" href="desktop-grid.html"><svg class="ico"><use href="#i-opportunities"/></svg><span>Opportunities</span></a>
+      <a class="nav__item" href="desktop-forecasts.html"><svg class="ico"><use href="#i-forecast"/></svg><span>Forecasts</span></a>
+    </div>
+    <div class="nav__group"><div class="nav__group-title">Customers</div>
+      <a class="nav__item" href="desktop-contacts.html"><svg class="ico"><use href="#i-contacts"/></svg><span>Contacts</span></a>
+      <a class="nav__item" href="desktop-accounts.html"><svg class="ico"><use href="#i-accounts"/></svg><span>Accounts</span></a>
+    </div>
+    <div class="nav__group"><div class="nav__group-title">Collateral</div>
+      <a class="nav__item" href="desktop-quotes.html"><svg class="ico"><use href="#i-quote"/></svg><span>Quotes</span></a>
+      <a class="nav__item" href="desktop-orders.html"><svg class="ico"><use href="#i-order"/></svg><span>Orders</span></a>
+      <a class="nav__item" href="desktop-invoices.html"><svg class="ico"><use href="#i-invoice"/></svg><span>Invoices</span></a>
+      <a class="nav__item" href="desktop-products.html"><svg class="ico"><use href="#i-product"/></svg><span>Products</span></a>
+    </div>
+    <div class="nav__group"><div class="nav__group-title">Service</div>
+      <a class="nav__item" href="desktop-cases.html"><svg class="ico"><use href="#i-case"/></svg><span>Cases</span></a>
+    </div>
+    <div class="nav__group"><div class="nav__group-title">Learn</div>
+      <a class="nav__item" href="desktop-resources.html"><svg class="ico"><use href="#i-resources"/></svg><span>Resources</span></a>
+    </div>
+  </nav>
+
+  <div class="app__content">
+    <div class="cmdbar">
+      <button class="btn btn--subtle"><svg class="ico"><use href="#i-refresh"/></svg> Refresh All</button>
+      <span class="cmdbar__spacer"></span>
+      <button class="btn btn--subtle" id="add-card-btn" aria-haspopup="true" aria-expanded="false" aria-label="Add card"><svg class="ico"><use href="#i-plus"/></svg> Add card</button>
+      <button class="btn btn--subtle" id="edit-btn" aria-pressed="false" aria-label="Edit home layout"><svg class="ico"><use href="#i-pencil"/></svg> Edit</button>
+    </div>
+
+    <div class="home">
+
+      <!-- A) Welcome banner -->
+      <section class="home-welcome" id="welcome">
+        <button class="home-welcome__collapse" id="welcome-collapse" aria-label="Collapse welcome"><svg class="ico"><use href="#i-chev-down"/></svg></button>
+        <div class="home-welcome__head">
+          <div class="home-welcome__title">Welcome, Nguyen Tam</div>
+          <div class="home-welcome__sub">Check out these suggestions to kick off your day.</div>
+          <a class="home-welcome__viewall">View All Cards</a>
+        </div>
+        <div class="home-welcome__cards" id="suggest-row">
+          <article class="home-suggest">
+            <div class="home-suggest__icon"><svg class="ico"><use href="#i-spark"/></svg></div>
+            <div class="home-suggest__body">
+              <div class="home-suggest__title">Turn on marketing features</div>
+              <div class="home-suggest__desc">Access powerful tools to reach new audiences.</div>
+            </div>
+            <button class="home-suggest__x" aria-label="Dismiss suggestion"><svg class="ico"><use href="#i-x"/></svg></button>
+          </article>
+          <article class="home-suggest">
+            <div class="home-suggest__icon"><svg class="ico"><use href="#i-search"/></svg></div>
+            <div class="home-suggest__body">
+              <div class="home-suggest__title">See what you need, quickly</div>
+              <div class="home-suggest__desc">List views help you filter records fast.</div>
+            </div>
+            <button class="home-suggest__x" aria-label="Dismiss suggestion"><svg class="ico"><use href="#i-x"/></svg></button>
+          </article>
+          <article class="home-suggest">
+            <div class="home-suggest__icon"><svg class="ico"><use href="#i-leads"/></svg></div>
+            <div class="home-suggest__body">
+              <div class="home-suggest__title">Invite your team</div>
+              <div class="home-suggest__desc">Bring colleagues into your workspace.</div>
+            </div>
+            <button class="home-suggest__x" aria-label="Dismiss suggestion"><svg class="ico"><use href="#i-x"/></svg></button>
+          </article>
+        </div>
+      </section>
+
+      <!-- B) Home-card grid (rendered by JS) -->
+      <div class="home-grid" id="home-grid"></div>
+
+    </div>
+  </div>
+</div>
+
+<script>
+  /* keep the dashboard hamburger collapse working */
+  document.getElementById('hamburger').addEventListener('click', () =>
+    document.getElementById('app').classList.toggle('app--collapsed'));
+</script>
+
+<script>
+(function(){
+  'use strict';
+
+  /* ===== entity -> icon map ===== */
+  var ENTITY_ICON = {
+    Leads:'i-leads', Opportunities:'i-opportunities', Contacts:'i-contacts',
+    Accounts:'i-accounts', Cases:'i-cases', Events:'i-events'
+  };
+
+  /* ===== card registry ===== */
+  var CARD_REGISTRY = {
+    myLeads:{ id:'myLeads', title:'My Leads', type:'list', entity:'Leads',
+      columns:['Lead Status','First Name','Last Name'],
+      rows:[['Contacted','-','test'],['Won','Ismail','Gunaydin']] },
+    myOpps:{ id:'myOpps', title:'My Opportunities', type:'list', entity:'Opportunities',
+      columns:['Stage','Opportunity Name','Amount'],
+      rows:[['Qualify','New Business','200 d']] },
+    myContacts:{ id:'myContacts', title:'My Contacts', type:'list', entity:'Contacts',
+      empty:true, emptyText:'Add contacts and see who is new.' },
+    casesByPriority:{ id:'casesByPriority', title:'All New Cases By Priority', type:'list', entity:'Cases',
+      empty:true, emptyText:'Tackle service issues when cases come in.' },
+    recentRecords:{ id:'recentRecords', title:'Recent Records', type:'recent',
+      items:[
+        {name:'Open Cases for Accounts I Own', sub:'Report', tile:'teal'},
+        {name:'New Business', sub:'Opportunity', tile:'orange'},
+        {name:'Gunaydin Ismail', sub:'Contact', tile:'purple'},
+        {name:'Ismail', sub:'Account', tile:'blue'},
+        {name:'test', sub:'Lead', tile:'teal'}
+      ] },
+    myAccounts:{ id:'myAccounts', title:'My Accounts', type:'list', entity:'Accounts',
+      columns:['Account Name','City','Owner'],
+      rows:[['Proseware','Seattle','Nguyen Tam'],['Fabrikam','Austin','Nguyen Tam']] },
+    todaysEvents:{ id:'todaysEvents', title:'Todays Events', type:'list', entity:'Events',
+      empty:true, emptyText:'Looks like you have a clear day.' },
+    makeItHome:{ id:'makeItHome', title:'Make It Your Home', type:'howto' }
+  };
+
+  var defaultLayout = ['myLeads','myOpps','myContacts','recentRecords','casesByPriority','makeItHome'];
+  var LS_KEY = 'bizsuite.home.layout.v2'; /* bumped so the canonical default always renders for the reference build */
+  var TILE_ICON = { teal:'i-report', orange:'i-opportunities', purple:'i-contacts', blue:'i-accounts' };
+  var AS_OF = 'As of today at 10:01'; /* fixed static string */
+
+  var grid = document.getElementById('home-grid');
+  var editBtn = document.getElementById('edit-btn');
+  var addBtn = document.getElementById('add-card-btn');
+
+  /* ===== state ===== */
+  var layout = loadLayout();
+
+  function loadLayout(){
+    try{
+      var raw = localStorage.getItem(LS_KEY);
+      if(raw){
+        var arr = JSON.parse(raw);
+        if(Array.isArray(arr)){
+          var filtered = arr.filter(function(id){ return CARD_REGISTRY[id]; });
+          if(filtered.length) return filtered;
+        }
+      }
+    }catch(e){/* ignore */}
+    return defaultLayout.slice();
+  }
+
+  function saveLayout(){
+    try{ localStorage.setItem(LS_KEY, JSON.stringify(layout)); }catch(e){/* ignore */}
+  }
+
+  function esc(s){ return String(s).replace(/[&<>"]/g, function(c){
+    return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+
+  function ico(id, cls){ return '<svg class="ico'+(cls?' '+cls:'')+'"><use href="#'+id+'"/></svg>'; }
+
+  /* ===== card body builders ===== */
+  function buildList(card){
+    if(card.empty){
+      var entIcon = ENTITY_ICON[card.entity] || 'i-leads';
+      return '<div class="home-empty">'+
+        '<div class="home-empty__art">'+ico(entIcon)+'</div>'+
+        '<div class="home-empty__text">'+esc(card.emptyText||'')+'</div>'+
+        '<button class="btn btn--outline btn--sm" data-act="new">'+ico('i-plus')+' New</button>'+
+      '</div>';
+    }
+    var th = (card.columns||[]).map(function(c){ return '<th>'+esc(c)+'</th>'; }).join('');
+    var rows = (card.rows||[]).map(function(r){
+      return '<tr>'+ r.map(function(cell,i){
+        return i===0 ? '<td><a>'+esc(cell)+'</a></td>' : '<td>'+esc(cell)+'</td>';
+      }).join('') +'</tr>';
+    }).join('');
+    return '<table class="home-mini"><thead><tr>'+th+'</tr></thead><tbody>'+rows+'</tbody></table>';
+  }
+
+  function buildRecent(card){
+    var items = (card.items||[]).map(function(it){
+      var tIcon = TILE_ICON[it.tile] || 'i-report';
+      return '<div class="home-recent__item">'+
+        '<div class="home-recent__tile home-recent__tile--'+esc(it.tile)+'">'+ico(tIcon)+'</div>'+
+        '<div class="home-recent__body">'+
+          '<div class="home-recent__name">'+esc(it.name)+'</div>'+
+          '<div class="home-recent__sub">'+esc(it.sub)+'</div>'+
+        '</div>'+
+      '</div>';
+    }).join('');
+    return '<div class="home-recent">'+items+'</div>';
+  }
+
+  function buildHowto(){
+    return '<div class="home-howto">'+
+      '<div class="home-howto__text">Personalize this page so it works the way you do. '+
+      'Use <strong>Add card</strong> to drop in the lists and reports you check most, then '+
+      '<strong>Edit</strong> to rearrange or remove what you do not need. Your layout is saved automatically.</div>'+
+      '<div class="home-howto__mock">'+
+        '<div class="home-howto__mockhead"><span class="home-howto__mockdot"></span>'+
+          '<span class="home-howto__mockbar home-howto__mockbar--title"></span></div>'+
+        '<div class="home-howto__mockbody">'+
+          '<div class="home-howto__mockrow"><span class="home-howto__mockbar"></span><span class="home-howto__mockbar"></span></div>'+
+          '<div class="home-howto__mockrow"><span class="home-howto__mockbar"></span><span class="home-howto__mockbar"></span></div>'+
+          '<div class="home-howto__mockrow"><span class="home-howto__mockbar"></span><span class="home-howto__mockbar"></span></div>'+
+        '</div>'+
+      '</div>'+
+    '</div>';
+  }
+
+  /* ===== full card renderer ===== */
+  function renderCard(id){
+    var card = CARD_REGISTRY[id];
+    if(!card) return '';
+    var entIcon = ENTITY_ICON[card.entity] || 'i-home';
+    var body, head;
+
+    if(card.type==='list'){ body = buildList(card); }
+    else if(card.type==='recent'){ body = buildRecent(card); }
+    else if(card.type==='howto'){ body = buildHowto(card); }
+    else { body = ''; }
+
+    if(card.type==='list'){
+      head = '<div class="home-card__head">'+
+          '<button class="home-card__sel" type="button">'+
+            ico(entIcon,'ico-entity')+
+            '<span class="home-card__title">'+esc(card.title)+'</span>'+
+            ico('i-chev-down','ico-caret')+
+          '</button>'+
+          '<div class="home-card__tools">'+
+            '<button class="btn btn--icon btn--subtle" aria-label="Search card">'+ico('i-search')+'</button>'+
+          '</div>'+
+          '<div class="home-card__actions">'+
+            '<button class="btn btn--icon btn--subtle" data-act="new" aria-label="New record">'+ico('i-plus')+'</button>'+
+            '<button class="btn btn--icon btn--subtle" data-menu-btn aria-haspopup="true" aria-expanded="false" aria-label="Card actions">'+ico('i-more')+'</button>'+
+          '</div>'+
+        '</div>';
+    } else {
+      head = '<div class="home-card__head">'+
+          '<button class="home-card__sel" type="button">'+
+            ico(card.type==='recent'?'i-refresh':'i-home','ico-entity')+
+            '<span class="home-card__title">'+esc(card.title)+'</span>'+
+          '</button>'+
+          '<div class="home-card__actions" style="margin-left:auto">'+
+            '<button class="btn btn--icon btn--subtle" data-menu-btn aria-haspopup="true" aria-expanded="false" aria-label="Card actions">'+ico('i-more')+'</button>'+
+          '</div>'+
+        '</div>';
+    }
+
+    var foot = '<div class="home-card__foot">'+
+        '<a>View Report</a>'+
+        '<span class="home-card__asof">'+AS_OF+'</span>'+
+        '<button class="home-card__refresh" data-act="refresh" aria-label="Refresh card">'+ico('i-refresh')+'</button>'+
+      '</div>';
+
+    return '<section class="home-card" data-id="'+esc(id)+'">'+
+        '<button class="home-card__remove" data-act="remove" aria-label="Remove card">'+ico('i-x')+'</button>'+
+        head + '<div class="home-card__body">'+body+'</div>' + foot +
+        '<div class="home-menu" role="menu">'+
+          '<button class="home-menu__item" role="menuitem" data-act="change">'+ico('i-pencil')+' Change card</button>'+
+          '<button class="home-menu__item" role="menuitem" data-act="refresh">'+ico('i-refresh')+' Refresh</button>'+
+          '<button class="home-menu__item home-menu__item--danger" role="menuitem" data-act="remove">'+ico('i-x')+' Remove</button>'+
+        '</div>'+
+      '</section>';
+  }
+
+  /* ===== grid render ===== */
+  function render(){
+    var html = layout.map(renderCard).join('');
+    html += '<button class="home-add" id="home-add" aria-label="Add card">'+
+        '<span class="home-add__icon">'+ico('i-plus')+'</span>'+
+        '<span>Add card</span>'+
+      '</button>';
+    grid.innerHTML = html;
+  }
+
+  /* ===== popovers (menu + picker) ===== */
+  function closeAllPopovers(){
+    document.querySelectorAll('.home-menu.is-open').forEach(function(m){ m.classList.remove('is-open'); });
+    document.querySelectorAll('[data-menu-btn][aria-expanded="true"]').forEach(function(b){ b.setAttribute('aria-expanded','false'); });
+    removePicker();
+    addBtn.setAttribute('aria-expanded','false');
+  }
+
+  function removePicker(){
+    var p = document.getElementById('home-picker');
+    if(p) p.parentNode.removeChild(p);
+  }
+
+  /* picker — mode 'add' appends, mode 'change' replaces slotId */
+  function openPicker(anchor, mode, slotId){
+    closeAllPopovers();
+    var avail = Object.keys(CARD_REGISTRY).filter(function(id){
+      if(mode==='change' && id===slotId) return false;
+      return layout.indexOf(id)===-1;
+    });
+
+    var items = avail.length ? avail.map(function(id){
+      var c = CARD_REGISTRY[id];
+      var entIcon = c.entity ? (ENTITY_ICON[c.entity]||'i-home') : (c.type==='recent'?'i-refresh':'i-home');
+      return '<button class="home-picker__item" data-pick="'+esc(id)+'">'+
+          ico(entIcon,'ico-entity')+'<span>'+esc(c.title)+'</span></button>';
+    }).join('') : '<div class="home-picker__empty">All available cards are already on your home.</div>';
+
+    var pop = document.createElement('div');
+    pop.className = 'home-picker is-open';
+    pop.id = 'home-picker';
+    pop.setAttribute('data-mode', mode);
+    if(slotId) pop.setAttribute('data-slot', slotId);
+    pop.innerHTML =
+      '<div class="home-picker__head">'+(mode==='change'?'Change card':'Add a card')+'</div>'+
+      '<div class="home-picker__list">'+items+'</div>'+
+      '<div class="home-picker__foot">'+
+        '<button class="btn btn--subtle btn--sm" data-pick-reset>Reset to default</button>'+
+      '</div>';
+    document.body.appendChild(pop);
+
+    /* position under the anchor */
+    var r = anchor.getBoundingClientRect();
+    pop.style.position = 'fixed';
+    pop.style.top = (r.bottom + 4) + 'px';
+    var left = Math.min(r.left, window.innerWidth - pop.offsetWidth - 8);
+    pop.style.left = Math.max(8, left) + 'px';
+  }
+
+  /* ===== mutations ===== */
+  function addCard(id){
+    if(!CARD_REGISTRY[id] || layout.indexOf(id)!==-1) return;
+    layout.push(id);
+    saveLayout();
+    render();
+  }
+  function changeCard(slotId, newId){
+    var i = layout.indexOf(slotId);
+    if(i===-1 || !CARD_REGISTRY[newId]) return;
+    layout[i] = newId;
+    saveLayout();
+    render();
+  }
+  function removeCard(id){
+    var i = layout.indexOf(id);
+    if(i===-1) return;
+    layout.splice(i,1);
+    saveLayout();
+    render();
+  }
+  function resetLayout(){
+    layout = defaultLayout.slice();
+    saveLayout();
+    render();
+  }
+
+  /* ===== event delegation on the grid ===== */
+  grid.addEventListener('click', function(e){
+    var addTile = e.target.closest('#home-add');
+    if(addTile){ e.stopPropagation(); openPicker(addTile, 'add'); return; }
+
+    var menuBtn = e.target.closest('[data-menu-btn]');
+    if(menuBtn){
+      e.stopPropagation();
+      var card = menuBtn.closest('.home-card');
+      var menu = card.querySelector('.home-menu');
+      var isOpen = menu.classList.contains('is-open');
+      closeAllPopovers();
+      if(!isOpen){ menu.classList.add('is-open'); menuBtn.setAttribute('aria-expanded','true'); }
+      return;
+    }
+
+    var actBtn = e.target.closest('[data-act]');
+    if(actBtn){
+      var section = actBtn.closest('.home-card');
+      if(!section) return;
+      var id = section.getAttribute('data-id');
+      var act = actBtn.getAttribute('data-act');
+      if(act==='remove'){ closeAllPopovers(); removeCard(id); }
+      else if(act==='change'){
+        e.stopPropagation();
+        var sel = section.querySelector('.home-card__sel');
+        openPicker(sel || actBtn, 'change', id);
+      }
+      else if(act==='refresh'){ closeAllPopovers(); /* static mock — no-op refresh */ }
+      else if(act==='new'){ closeAllPopovers(); /* static mock */ }
+      return;
+    }
+  });
+
+  /* ===== picker clicks (delegated on document) ===== */
+  document.addEventListener('click', function(e){
+    var pick = e.target.closest('[data-pick]');
+    if(pick){
+      var pop = document.getElementById('home-picker');
+      var newId = pick.getAttribute('data-pick');
+      if(pop && pop.getAttribute('data-mode')==='change'){
+        changeCard(pop.getAttribute('data-slot'), newId);
+      } else {
+        addCard(newId);
+      }
+      closeAllPopovers();
+      return;
+    }
+    if(e.target.closest('[data-pick-reset]')){
+      resetLayout();
+      closeAllPopovers();
+      return;
+    }
+    /* outside click closes popovers */
+    if(!e.target.closest('.home-menu') && !e.target.closest('.home-picker') &&
+       !e.target.closest('[data-menu-btn]') && !e.target.closest('#add-card-btn')){
+      closeAllPopovers();
+    }
+  });
+
+  /* ===== cmdbar: Add card ===== */
+  addBtn.addEventListener('click', function(e){
+    e.stopPropagation();
+    var existing = document.getElementById('home-picker');
+    if(existing){ closeAllPopovers(); return; }
+    openPicker(addBtn, 'add');
+    addBtn.setAttribute('aria-expanded','true');
+  });
+
+  /* ===== cmdbar: Edit toggle ===== */
+  editBtn.addEventListener('click', function(){
+    var on = grid.classList.toggle('is-editing');
+    editBtn.classList.toggle('is-pressed', on);
+    editBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
+  });
+
+  /* ===== suggestion dismiss ===== */
+  document.getElementById('suggest-row').addEventListener('click', function(e){
+    var x = e.target.closest('.home-suggest__x');
+    if(x){ var s = x.closest('.home-suggest'); if(s) s.parentNode.removeChild(s); }
+  });
+
+  /* ===== welcome collapse ===== */
+  document.getElementById('welcome-collapse').addEventListener('click', function(){
+    document.getElementById('welcome').classList.toggle('is-collapsed');
+  });
+
+  /* initial paint */
+  render();
+})();
+</script>
+</body>
+</html>
