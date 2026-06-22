@@ -162,6 +162,13 @@
     if (key !== 'rating' && colIsNumeric(table, ci)) return null;   // spare money/number columns named "Status" etc.
     return key;
   }
+  // pipeline-progression columns get the guided "what advanced it?" dialog on change
+  function isPipelineKey(obj, key) {
+    if (key === 'stage') return true;
+    if (key === 'lead status') return true;
+    if (key === 'status' && (obj === 'leads' || obj === 'deals' || obj === 'opportunities')) return true;
+    return false;
+  }
 
   // {opts, key} for a status cell, or null if the cell's column isn't a status column.
   function statusMeta(td) {
@@ -241,9 +248,23 @@
 
     var done = false;
     function commit(save) {
-      if (done) return; done = true; td.__editing = false;
-      if (!save) { td.innerHTML = prev; return; }
+      if (done) return;
+      if (!save) { done = true; td.__editing = false; td.innerHTML = prev; return; }
       var v = editor.value;
+      // pipeline Stage / Lead-Status change → guided "what advanced it?" dialog (gates the change)
+      if (useSel && meta.key !== 'rating' && low(v) !== low(text) && isPipelineKey(objOf(), meta.key) && window.osStageAdvance) {
+        done = true; td.__editing = false;
+        var row = td.closest('tr'); var nameEl = row && row.querySelector('a');
+        window.osStageAdvance.open({
+          kit: kitOf(td.closest('.sf-table, .grid')), obj: objOf(), keyType: meta.key,
+          recordName: nameEl ? norm(nameEl.textContent) : '',
+          from: text, to: v,
+          apply: function () { td.innerHTML = ''; td.__tcChip = 1; td.appendChild(chip(v)); },
+          cancel: function () { td.innerHTML = prev; }
+        });
+        return;
+      }
+      done = true; td.__editing = false;
       if (link) { link.textContent = v; td.innerHTML = ''; td.appendChild(link); return; }
       if (useSel && meta.key !== 'rating') { td.innerHTML = ''; td.__tcChip = 1; td.appendChild(chip(v)); return; }
       td.textContent = v;
@@ -317,6 +338,9 @@
     var mo = new MutationObserver(function () { if (pend) return; pend = setTimeout(function () { pend = null; scan(); }, 150); });
     mo.observe(document.body || document.documentElement, { childList: true, subtree: true });
   } catch (e) { }
+
+  // load the guided stage-advance dialog (used when a pipeline Stage / Lead-Status cell changes)
+  (function () { var s = document.createElement('script'); s.src = '../stage-advance.js'; (document.head || document.documentElement).appendChild(s); })();
 
   window.osTableCells = { scan: scan };
 })();
