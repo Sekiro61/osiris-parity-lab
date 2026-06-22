@@ -1071,3 +1071,6 @@
 
 /* self-load persistent nav-collapse module */
 (function(){if(window.__navMini)return;var s=document.createElement("script");s.src="../nav-collapse.js";(document.head||document.documentElement).appendChild(s);})();
+
+/* self-load premium table-cells module */
+(function(){if(window.__tcCells)return;var s=document.createElement("script");s.src="../table-cells.js";(document.head||document.documentElement).appendChild(s);})();
